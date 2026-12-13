@@ -6,6 +6,22 @@
     <description>Post-Game Ergebnisse und Spieler-Stats</description>
     <lastBuildDate>Sun, 13 Dec 2026 12:00:00 +0000</lastBuildDate>
     <item>
+      <title>[ICEHL] VSV - Pioneers 6:3</title>
+      <link>https://www.ice.hockey/stats/spielstats?gameId=8356</link>
+      <guid isPermaLink="false">icehl-game-8356</guid>
+      <pubDate>Sun, 13 Dec 2026 12:00:00 +0000</pubDate>
+      <description>Drittel: 2:1, 1:0, 3:2</description>
+      <enclosure url="https://ice.hockey/images/logos/ligen/ice.svg" type="image/svg+xml" length="0" />
+    </item>
+    <item>
+      <title>[ICEHL ★] KAC - Black Wings 3:4 n.V.</title>
+      <link>https://www.ice.hockey/stats/spielstats?gameId=8357</link>
+      <guid isPermaLink="false">icehl-game-8357</guid>
+      <pubDate>Sun, 13 Dec 2026 12:00:00 +0000</pubDate>
+      <description>Drittel: 1:0, 1:1, 1:2, OT 0:1</description>
+      <enclosure url="https://ice.hockey/images/logos/teams/BWL.svg" type="image/svg+xml" length="0" />
+    </item>
+    <item>
       <title>[ATP] Next Gen ATP Finals: Martin Landaluce def. Darwin Blanch (4:0, 4:2, 3(4):4, 4:2)</title>
       <link>https://www.espn.com/tennis/scoreboard/_/tour/atp</link>
       <guid isPermaLink="false">tennis-atp-187768</guid>
@@ -292,22 +308,6 @@
       <guid isPermaLink="false">icehl-game-8349</guid>
       <pubDate>Sun, 06 Dec 2026 12:00:00 +0000</pubDate>
       <description>Drittel: 0:0, 1:0, 2:1</description>
-      <enclosure url="https://ice.hockey/images/logos/ligen/ice.svg" type="image/svg+xml" length="0" />
-    </item>
-    <item>
-      <title>[ICEHL] Innsbruck - Laibach 2:6</title>
-      <link>https://www.ice.hockey/stats/spielstats?gameId=8350</link>
-      <guid isPermaLink="false">icehl-game-8350</guid>
-      <pubDate>Sun, 06 Dec 2026 12:00:00 +0000</pubDate>
-      <description>Drittel: 1:2, 0:1, 1:3</description>
-      <enclosure url="https://ice.hockey/images/logos/ligen/ice.svg" type="image/svg+xml" length="0" />
-    </item>
-    <item>
-      <title>[ICEHL] Caps - 99ers 2:3</title>
-      <link>https://www.ice.hockey/stats/spielstats?gameId=8351</link>
-      <guid isPermaLink="false">icehl-game-8351</guid>
-      <pubDate>Sun, 06 Dec 2026 12:00:00 +0000</pubDate>
-      <description>Drittel: 1:1, 0:2, 1:0</description>
       <enclosure url="https://ice.hockey/images/logos/ligen/ice.svg" type="image/svg+xml" length="0" />
     </item>
     <item>
