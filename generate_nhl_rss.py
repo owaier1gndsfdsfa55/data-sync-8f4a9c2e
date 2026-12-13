@@ -174,11 +174,31 @@ def first_val(d, keys, default=None):
     return default
 
 
-def parse_icehl_score_line(m):
+def resolve_icehl_team_code(team_obj, team_map):
+    if not isinstance(team_obj, dict):
+        return "UNK"
+
+    full_name = str(team_obj.get("name", "")).strip()
+    api_short = str(
+        first_val(team_obj, ["shortcut", "short_name", "abbrev", "code"], "")
+    ).strip()
+
+    full_lower = full_name.lower()
+    for pattern, mapped_code in team_map.items():
+        if str(pattern).lower() in full_lower:
+            return str(mapped_code)
+
+    if api_short:
+        return api_short
+    return full_name[:3].upper() if full_name else "UNK"
+
+
+def parse_icehl_match(m, team_map):
     home_obj = m.get("home") if isinstance(m.get("home"), dict) else {}
     guest_obj = m.get("guest") if isinstance(m.get("guest"), dict) else {}
-    home_name = home_obj.get("name", "Home")
-    guest_name = guest_obj.get("name", "Guest")
+
+    home_code = resolve_icehl_team_code(home_obj, team_map)
+    guest_code = resolve_icehl_team_code(guest_obj, team_map)
 
     res = m.get("results") if isinstance(m.get("results"), dict) else {}
     sc_dict = res.get("score") if isinstance(res.get("score"), dict) else {}
@@ -208,8 +228,9 @@ def parse_icehl_score_line(m):
         if oh or og:
             parts.append(f"OT {oh}:{og}")
 
-    p_str = f" ({', '.join(parts)})" if len(parts) >= 3 else ""
-    return f"{home_name} {sh}:{sg}{suffix} {guest_name}{p_str}"
+    headline = f"{home_code} - {guest_code} {sh}:{sg}{suffix}"
+    periods_str = ", ".join(parts) if len(parts) >= 3 else ""
+    return home_code, guest_code, headline, periods_str
 
 
 def get_icehl_items(icehl_cfg):
@@ -237,76 +258,36 @@ def get_icehl_items(icehl_cfg):
     )
     print(f"ICEHL: {len(matches)} Spiele geladen, {len(finished)} beendet.")
 
+    all_lookback = icehl_cfg.get("lookback_all_games", 6)
+    team_map = icehl_cfg.get("team_map") or {}
+    star_teams = {str(s).upper() for s in (icehl_cfg.get("star_teams") or [])}
+
     items = []
-    team_lookback = icehl_cfg.get("lookback_games", 3)
+    for m in finished[:all_lookback]:
+        mid = first_val(m, ["id", "match_id"], "0")
+        sdate = str(first_val(m, ["start_date", "date"], "2026-01-01"))
+        gdate = sdate.split(" ")[0].split("T")[0]
 
-    for t_cfg in icehl_cfg.get("teams", []):
-        sc = str(t_cfg.get("shortcut", "")).upper()
-        t_name = t_cfg["name"]
-        team_matches = []
-        for m in finished:
-            h_obj = m.get("home") if isinstance(m.get("home"), dict) else {}
-            g_obj = m.get("guest") if isinstance(m.get("guest"), dict) else {}
-            haystack = (
-                f"{h_obj.get('name', '')} {h_obj.get('shortcut', '')} "
-                f"{g_obj.get('name', '')} {g_obj.get('shortcut', '')}"
-            ).upper()
-            if (sc and sc in haystack) or (t_name.upper() in haystack):
-                team_matches.append(m)
+        home_code, guest_code, headline, periods_str = parse_icehl_match(m, team_map)
+        is_star = (
+            home_code.upper() in star_teams
+            or guest_code.upper() in star_teams
+        )
+        tag = "[ICEHL ★]" if is_star else "[ICEHL]"
 
-        for m in team_matches[:team_lookback]:
-            mid = first_val(m, ["id", "match_id"], "0")
-            sdate = str(first_val(m, ["start_date", "date"], "2026-01-01"))
-            gdate = sdate.split(" ")[0].split("T")[0]
-            round_str = str(m.get("round", "")).lstrip("\ufeff")
-            score_line = parse_icehl_score_line(m)
+        stats_url = f"https://www.ice.hockey/stats/spielstats?gameId={mid}"
+        desc = f"Drittel: {periods_str}" if periods_str else ""
 
-            hl_url = m.get("highlights")
-            hl_html = f'<br><a href="{hl_url}">Video-Highlights</a>' if hl_url else ""
-            stats_url = f"https://www.ice.hockey/stats/spielstats?gameId={mid}"
-            link_url = hl_url if hl_url else stats_url
-
-            items.append({
-                "guid": f"icehl-team-{mid}-{sc or 'team'}",
-                "title": f"[ICEHL] {t_name}: {score_line}",
-                "link": link_url,
-                "description": (
-                    f"<b>win2day ICE Hockey League – Runde {round_str} ({gdate}):</b><br>"
-                    f"{score_line}{hl_html}"
-                ),
-                "image_url": None,
-                "image_type": None,
-                "pubDate": format_rss_date(gdate),
-                "sort_date": sdate
-            })
-
-    if icehl_cfg.get("include_all_games", False):
-        all_lookback = icehl_cfg.get("lookback_all_games", 10)
-        for m in finished[:all_lookback]:
-            mid = first_val(m, ["id", "match_id"], "0")
-            sdate = str(first_val(m, ["start_date", "date"], "2026-01-01"))
-            gdate = sdate.split(" ")[0].split("T")[0]
-            round_str = str(m.get("round", "")).lstrip("\ufeff")
-            score_line = parse_icehl_score_line(m)
-
-            hl_url = m.get("highlights")
-            hl_html = f'<br><a href="{hl_url}">Video-Highlights</a>' if hl_url else ""
-            stats_url = f"https://www.ice.hockey/stats/spielstats?gameId={mid}"
-            link_url = hl_url if hl_url else stats_url
-
-            items.append({
-                "guid": f"icehl-game-{mid}",
-                "title": f"[ICEHL] {score_line}",
-                "link": link_url,
-                "description": (
-                    f"<b>win2day ICE Hockey League – Runde {round_str} ({gdate}):</b><br>"
-                    f"{score_line}{hl_html}"
-                ),
-                "image_url": None,
-                "image_type": None,
-                "pubDate": format_rss_date(gdate),
-                "sort_date": sdate
-            })
+        items.append({
+            "guid": f"icehl-game-{mid}",
+            "title": f"{tag} {headline}",
+            "link": stats_url,
+            "description": desc,
+            "image_url": None,
+            "image_type": None,
+            "pubDate": format_rss_date(gdate),
+            "sort_date": sdate
+        })
 
     return items
 
