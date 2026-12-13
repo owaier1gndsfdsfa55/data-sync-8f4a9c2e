@@ -6,6 +6,14 @@
     <description>Post-Game Ergebnisse und Spieler-Stats</description>
     <lastBuildDate>Sun, 13 Dec 2026 12:00:00 +0000</lastBuildDate>
     <item>
+      <title>[ICEHL] Bozen - Pustertal 5:3</title>
+      <link>https://www.ice.hockey/stats/spielstats?gameId=8358</link>
+      <guid isPermaLink="false">icehl-game-8358</guid>
+      <pubDate>Sun, 13 Dec 2026 12:00:00 +0000</pubDate>
+      <description>Drittel: 1:0, 2:0, 2:3</description>
+      <enclosure url="https://ice.hockey/images/logos/ligen/ice.svg" type="image/svg+xml" length="0" />
+    </item>
+    <item>
       <title>[ICEHL] VSV - Pioneers 6:3</title>
       <link>https://www.ice.hockey/stats/spielstats?gameId=8356</link>
       <guid isPermaLink="false">icehl-game-8356</guid>
@@ -300,14 +308,6 @@
       <guid isPermaLink="false">icehl-game-8348</guid>
       <pubDate>Sun, 06 Dec 2026 12:00:00 +0000</pubDate>
       <description>Drittel: 4:1, 1:2, 0:2, OT 1:0</description>
-      <enclosure url="https://ice.hockey/images/logos/ligen/ice.svg" type="image/svg+xml" length="0" />
-    </item>
-    <item>
-      <title>[ICEHL] KAC - Bozen 3:1</title>
-      <link>https://www.ice.hockey/stats/spielstats?gameId=8349</link>
-      <guid isPermaLink="false">icehl-game-8349</guid>
-      <pubDate>Sun, 06 Dec 2026 12:00:00 +0000</pubDate>
-      <description>Drittel: 0:0, 1:0, 2:1</description>
       <enclosure url="https://ice.hockey/images/logos/ligen/ice.svg" type="image/svg+xml" length="0" />
     </item>
     <item>
