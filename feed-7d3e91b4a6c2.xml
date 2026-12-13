@@ -1,0 +1,105 @@
+<?xml version='1.0' encoding='utf-8'?>
+<rss version="2.0">
+  <channel>
+    <title>NHL Custom Tracker (Teams &amp; Spieler)</title>
+    <link>https://www.nhl.com</link>
+    <description>Post-Game Ergebnisse und Spieler-Stats</description>
+    <lastBuildDate>Sat, 12 Dec 2026 12:00:00 +0000</lastBuildDate>
+    <item>
+      <title>[Team] Minnesota Wild: WPG 1 : 3 MIN</title>
+      <link>https://www.nhl.com/gamecenter/2026020517</link>
+      <guid isPermaLink="false">nhl-team-2026020517-MIN</guid>
+      <pubDate>Sat, 12 Dec 2026 12:00:00 +0000</pubDate>
+      <description>&lt;p&gt;&lt;img src="https://assets.nhle.com/logos/nhl/svg/WPG_light.svg" height="48" alt="WPG"&gt; &lt;img src="https://assets.nhle.com/logos/nhl/svg/MIN_light.svg" height="48" alt="MIN"&gt;&lt;/p&gt;&lt;b&gt;Endergebnis (2026-12-12):&lt;/b&gt; WPG 1 : 3 MIN&lt;br&gt;Spiel-ID: 2026020517</description>
+      <enclosure url="https://assets.nhle.com/logos/nhl/svg/MIN_light.svg" type="image/svg+xml" length="0" />
+    </item>
+    <item>
+      <title>[Team] Detroit Red Wings: FLA 5 : 4 DET (SO)</title>
+      <link>https://www.nhl.com/gamecenter/2026020521</link>
+      <guid isPermaLink="false">nhl-team-2026020521-DET</guid>
+      <pubDate>Sat, 12 Dec 2026 12:00:00 +0000</pubDate>
+      <description>&lt;p&gt;&lt;img src="https://assets.nhle.com/logos/nhl/svg/FLA_light.svg" height="48" alt="FLA"&gt; &lt;img src="https://assets.nhle.com/logos/nhl/svg/DET_light.svg" height="48" alt="DET"&gt;&lt;/p&gt;&lt;b&gt;Endergebnis (2026-12-12):&lt;/b&gt; FLA 5 : 4 DET (SO)&lt;br&gt;Spiel-ID: 2026020521</description>
+      <enclosure url="https://assets.nhle.com/logos/nhl/svg/DET_light.svg" type="image/svg+xml" length="0" />
+    </item>
+    <item>
+      <title>[Spieler] Marco Rossi: 1G, 0A (1 Pkt) | VAN @ LAK (VAN 3 : 2 LAK)</title>
+      <link>https://www.nhl.com/gamecenter/2026020525</link>
+      <guid isPermaLink="false">nhl-player-2026020525-8482079</guid>
+      <pubDate>Sat, 12 Dec 2026 12:00:00 +0000</pubDate>
+      <description>&lt;p&gt;&lt;img src="https://assets.nhle.com/mugs/nhl/20262027/VAN/8482079.png" width="96" alt="Marco Rossi"&gt;&lt;/p&gt;&lt;b&gt;Endergebnis:&lt;/b&gt; VAN 3 : 2 LAK (2026-12-12)&lt;br&gt;&lt;b&gt;Marco Rossi:&lt;/b&gt; 1 Tore, 0 Assists, 1 Punkte&lt;br&gt;&lt;b&gt;Details:&lt;/b&gt; +/- 0 | Schüsse: 1 | Eiszeit (TOI): 19:30</description>
+      <enclosure url="https://assets.nhle.com/mugs/nhl/20262027/VAN/8482079.png" type="image/png" length="0" />
+    </item>
+    <item>
+      <title>[Spieler] Marco Kasper: 0G, 1A (1 Pkt) | DET vs FLA (FLA 5 : 4 DET)</title>
+      <link>https://www.nhl.com/gamecenter/2026020521</link>
+      <guid isPermaLink="false">nhl-player-2026020521-8483464</guid>
+      <pubDate>Sat, 12 Dec 2026 12:00:00 +0000</pubDate>
+      <description>&lt;p&gt;&lt;img src="https://assets.nhle.com/mugs/nhl/20262027/DET/8483464.png" width="96" alt="Marco Kasper"&gt;&lt;/p&gt;&lt;b&gt;Endergebnis:&lt;/b&gt; FLA 5 : 4 DET (2026-12-12)&lt;br&gt;&lt;b&gt;Marco Kasper:&lt;/b&gt; 0 Tore, 1 Assists, 1 Punkte&lt;br&gt;&lt;b&gt;Details:&lt;/b&gt; +/- -1 | Schüsse: 0 | Eiszeit (TOI): 13:11</description>
+      <enclosure url="https://assets.nhle.com/mugs/nhl/20262027/DET/8483464.png" type="image/png" length="0" />
+    </item>
+    <item>
+      <title>[Team] Detroit Red Wings: NYR 5 : 4 DET (OT)</title>
+      <link>https://www.nhl.com/gamecenter/2026020510</link>
+      <guid isPermaLink="false">nhl-team-2026020510-DET</guid>
+      <pubDate>Fri, 11 Dec 2026 12:00:00 +0000</pubDate>
+      <description>&lt;p&gt;&lt;img src="https://assets.nhle.com/logos/nhl/svg/NYR_light.svg" height="48" alt="NYR"&gt; &lt;img src="https://assets.nhle.com/logos/nhl/svg/DET_light.svg" height="48" alt="DET"&gt;&lt;/p&gt;&lt;b&gt;Endergebnis (2026-12-11):&lt;/b&gt; NYR 5 : 4 DET (OT)&lt;br&gt;Spiel-ID: 2026020510</description>
+      <enclosure url="https://assets.nhle.com/logos/nhl/svg/DET_light.svg" type="image/svg+xml" length="0" />
+    </item>
+    <item>
+      <title>[Spieler] Marco Kasper: 0G, 1A (1 Pkt) | DET vs NYR (NYR 5 : 4 DET)</title>
+      <link>https://www.nhl.com/gamecenter/2026020510</link>
+      <guid isPermaLink="false">nhl-player-2026020510-8483464</guid>
+      <pubDate>Fri, 11 Dec 2026 12:00:00 +0000</pubDate>
+      <description>&lt;p&gt;&lt;img src="https://assets.nhle.com/mugs/nhl/20262027/DET/8483464.png" width="96" alt="Marco Kasper"&gt;&lt;/p&gt;&lt;b&gt;Endergebnis:&lt;/b&gt; NYR 5 : 4 DET (2026-12-11)&lt;br&gt;&lt;b&gt;Marco Kasper:&lt;/b&gt; 0 Tore, 1 Assists, 1 Punkte&lt;br&gt;&lt;b&gt;Details:&lt;/b&gt; +/- 0 | Schüsse: 1 | Eiszeit (TOI): 11:34</description>
+      <enclosure url="https://assets.nhle.com/mugs/nhl/20262027/DET/8483464.png" type="image/png" length="0" />
+    </item>
+    <item>
+      <title>[Team] Minnesota Wild: MIN 4 : 7 CBJ</title>
+      <link>https://www.nhl.com/gamecenter/2026020505</link>
+      <guid isPermaLink="false">nhl-team-2026020505-MIN</guid>
+      <pubDate>Thu, 10 Dec 2026 12:00:00 +0000</pubDate>
+      <description>&lt;p&gt;&lt;img src="https://assets.nhle.com/logos/nhl/svg/MIN_light.svg" height="48" alt="MIN"&gt; &lt;img src="https://assets.nhle.com/logos/nhl/svg/CBJ_light.svg" height="48" alt="CBJ"&gt;&lt;/p&gt;&lt;b&gt;Endergebnis (2026-12-10):&lt;/b&gt; MIN 4 : 7 CBJ&lt;br&gt;Spiel-ID: 2026020505</description>
+      <enclosure url="https://assets.nhle.com/logos/nhl/svg/MIN_light.svg" type="image/svg+xml" length="0" />
+    </item>
+    <item>
+      <title>[Spieler] Marco Rossi: 0G, 0A (0 Pkt) | VAN vs NSH (NSH 5 : 1 VAN)</title>
+      <link>https://www.nhl.com/gamecenter/2026020508</link>
+      <guid isPermaLink="false">nhl-player-2026020508-8482079</guid>
+      <pubDate>Thu, 10 Dec 2026 12:00:00 +0000</pubDate>
+      <description>&lt;p&gt;&lt;img src="https://assets.nhle.com/mugs/nhl/20262027/VAN/8482079.png" width="96" alt="Marco Rossi"&gt;&lt;/p&gt;&lt;b&gt;Endergebnis:&lt;/b&gt; NSH 5 : 1 VAN (2026-12-10)&lt;br&gt;&lt;b&gt;Marco Rossi:&lt;/b&gt; 0 Tore, 0 Assists, 0 Punkte&lt;br&gt;&lt;b&gt;Details:&lt;/b&gt; +/- -2 | Schüsse: 0 | Eiszeit (TOI): 16:06</description>
+      <enclosure url="https://assets.nhle.com/mugs/nhl/20262027/VAN/8482079.png" type="image/png" length="0" />
+    </item>
+    <item>
+      <title>[Team] Detroit Red Wings: DET 1 : 7 NJD</title>
+      <link>https://www.nhl.com/gamecenter/2026020496</link>
+      <guid isPermaLink="false">nhl-team-2026020496-DET</guid>
+      <pubDate>Wed, 09 Dec 2026 12:00:00 +0000</pubDate>
+      <description>&lt;p&gt;&lt;img src="https://assets.nhle.com/logos/nhl/svg/DET_light.svg" height="48" alt="DET"&gt; &lt;img src="https://assets.nhle.com/logos/nhl/svg/NJD_light.svg" height="48" alt="NJD"&gt;&lt;/p&gt;&lt;b&gt;Endergebnis (2026-12-09):&lt;/b&gt; DET 1 : 7 NJD&lt;br&gt;Spiel-ID: 2026020496</description>
+      <enclosure url="https://assets.nhle.com/logos/nhl/svg/DET_light.svg" type="image/svg+xml" length="0" />
+    </item>
+    <item>
+      <title>[Spieler] Marco Kasper: 0G, 0A (0 Pkt) | DET @ NJD (DET 1 : 7 NJD)</title>
+      <link>https://www.nhl.com/gamecenter/2026020496</link>
+      <guid isPermaLink="false">nhl-player-2026020496-8483464</guid>
+      <pubDate>Wed, 09 Dec 2026 12:00:00 +0000</pubDate>
+      <description>&lt;p&gt;&lt;img src="https://assets.nhle.com/mugs/nhl/20262027/DET/8483464.png" width="96" alt="Marco Kasper"&gt;&lt;/p&gt;&lt;b&gt;Endergebnis:&lt;/b&gt; DET 1 : 7 NJD (2026-12-09)&lt;br&gt;&lt;b&gt;Marco Kasper:&lt;/b&gt; 0 Tore, 0 Assists, 0 Punkte&lt;br&gt;&lt;b&gt;Details:&lt;/b&gt; +/- 0 | Schüsse: 4 | Eiszeit (TOI): 18:44</description>
+      <enclosure url="https://assets.nhle.com/mugs/nhl/20262027/DET/8483464.png" type="image/png" length="0" />
+    </item>
+    <item>
+      <title>[Team] Minnesota Wild: EDM 5 : 1 MIN</title>
+      <link>https://www.nhl.com/gamecenter/2026020494</link>
+      <guid isPermaLink="false">nhl-team-2026020494-MIN</guid>
+      <pubDate>Tue, 08 Dec 2026 12:00:00 +0000</pubDate>
+      <description>&lt;p&gt;&lt;img src="https://assets.nhle.com/logos/nhl/svg/EDM_light.svg" height="48" alt="EDM"&gt; &lt;img src="https://assets.nhle.com/logos/nhl/svg/MIN_light.svg" height="48" alt="MIN"&gt;&lt;/p&gt;&lt;b&gt;Endergebnis (2026-12-08):&lt;/b&gt; EDM 5 : 1 MIN&lt;br&gt;Spiel-ID: 2026020494</description>
+      <enclosure url="https://assets.nhle.com/logos/nhl/svg/MIN_light.svg" type="image/svg+xml" length="0" />
+    </item>
+    <item>
+      <title>[Spieler] Marco Rossi: 0G, 2A (2 Pkt) | VAN vs WSH (WSH 4 : 2 VAN)</title>
+      <link>https://www.nhl.com/gamecenter/2026020485</link>
+      <guid isPermaLink="false">nhl-player-2026020485-8482079</guid>
+      <pubDate>Mon, 07 Dec 2026 12:00:00 +0000</pubDate>
+      <description>&lt;p&gt;&lt;img src="https://assets.nhle.com/mugs/nhl/20262027/VAN/8482079.png" width="96" alt="Marco Rossi"&gt;&lt;/p&gt;&lt;b&gt;Endergebnis:&lt;/b&gt; WSH 4 : 2 VAN (2026-12-07)&lt;br&gt;&lt;b&gt;Marco Rossi:&lt;/b&gt; 0 Tore, 2 Assists, 2 Punkte&lt;br&gt;&lt;b&gt;Details:&lt;/b&gt; +/- +1 | Schüsse: 2 | Eiszeit (TOI): 25:22</description>
+      <enclosure url="https://assets.nhle.com/mugs/nhl/20262027/VAN/8482079.png" type="image/png" length="0" />
+    </item>
+  </channel>
+</rss>
