@@ -19,17 +19,19 @@ def format_rss_date(date_str):
     dt = datetime.strptime(date_str, "%Y-%m-%d").replace(hour=12, tzinfo=timezone.utc)
     return format_datetime(dt)
 
-def get_team_items(team_cfg, season, game_type, lookback):
+def get_team_items(team_cfg, lookback):
     abbrev = team_cfg["abbrev"]
     name = team_cfg["name"]
-    url = f"https://api-web.nhle.com/v1/club-schedule-season/{abbrev}/{season}"
+    # "/now" lädt automatisch die aktuell laufende Saison inkl. Playoffs
+    url = f"https://api-web.nhle.com/v1/club-schedule-season/{abbrev}/now"
     sched = fetch_json(url)
     if not sched or "games" not in sched:
         return []
 
+    # gameType 2 = Regular Season, 3 = Playoffs (1 = Preseason wird ignoriert)
     finished = [
         g for g in sched["games"]
-        if g.get("gameType") == game_type and g.get("gameState") in ("OFF", "FINAL")
+        if g.get("gameType") in (2, 3) and g.get("gameState") in ("OFF", "FINAL")
     ]
     finished.sort(key=lambda x: x.get("gameDate", ""), reverse=True)
 
@@ -43,6 +45,7 @@ def get_team_items(team_cfg, season, game_type, lookback):
         
         period_type = g.get("gameOutcome", {}).get("lastPeriodType", "REG")
         suffix = f" ({period_type})" if period_type and period_type != "REG" else ""
+        stage_tag = " [Playoffs]" if g.get("gameType") == 3 else ""
         
         team_logo = f"https://assets.nhle.com/logos/nhl/svg/{abbrev}_light.svg"
         away_logo = away.get("logo", f"https://assets.nhle.com/logos/nhl/svg/{away['abbrev']}_light.svg")
@@ -51,12 +54,12 @@ def get_team_items(team_cfg, season, game_type, lookback):
         desc = (
             f'<p><img src="{away_logo}" height="48" alt="{away["abbrev"]}"> '
             f'<img src="{home_logo}" height="48" alt="{home["abbrev"]}"></p>'
-            f"<b>Endergebnis ({gdate}):</b> {score_str}{suffix}<br>Spiel-ID: {gid}"
+            f"<b>Endergebnis ({gdate}){stage_tag}:</b> {score_str}{suffix}<br>Spiel-ID: {gid}"
         )
 
         items.append({
             "guid": f"nhl-team-{gid}-{abbrev}",
-            "title": f"[Team] {name}: {score_str}{suffix}",
+            "title": f"[Team]{stage_tag} {name}: {score_str}{suffix}",
             "link": f"https://www.nhl.com/gamecenter/{gid}",
             "description": desc,
             "image_url": team_logo,
@@ -66,13 +69,17 @@ def get_team_items(team_cfg, season, game_type, lookback):
         })
     return items
 
-def get_player_items(player_cfg, season, game_type, lookback):
+def get_player_items(player_cfg, lookback):
     pid = player_cfg["id"]
     name = player_cfg["name"]
-    url = f"https://api-web.nhle.com/v1/player/{pid}/game-log/{season}/{game_type}"
+    # "/now" springt automatisch auf die aktuelle Saison & aktive Phase (Regular Season / Playoffs)
+    url = f"https://api-web.nhle.com/v1/player/{pid}/game-log/now"
     log_data = fetch_json(url)
     if not log_data or "gameLog" not in log_data:
         return []
+
+    current_season = log_data.get("seasonId", "")
+    stage_tag = " [Playoffs]" if log_data.get("gameTypeId") == 3 else ""
 
     items = []
     for g in log_data["gameLog"][:lookback]:
@@ -89,7 +96,10 @@ def get_player_items(player_cfg, season, game_type, lookback):
         home_road = "vs" if g.get("homeRoadFlag") == "H" else "@"
         team_abbr = g.get("teamAbbrev")
         
-        headshot_url = f"https://assets.nhle.com/mugs/nhl/{season}/{team_abbr}/{pid}.png"
+        if current_season:
+            headshot_url = f"https://assets.nhle.com/mugs/nhl/{current_season}/{team_abbr}/{pid}.png"
+        else:
+            headshot_url = f"https://cms.nhl.bamgrid.com/images/headshots/current/168x168/{pid}.jpg"
         
         goals = g.get("goals", 0)
         assists = g.get("assists", 0)
@@ -100,12 +110,12 @@ def get_player_items(player_cfg, season, game_type, lookback):
         toi = g.get("toi", "00:00")
 
         title = (
-            f"[Spieler] {name}: {goals}G, {assists}A ({points} Pkt) | "
+            f"[Spieler]{stage_tag} {name}: {goals}G, {assists}A ({points} Pkt) | "
             f"{team_abbr} {home_road} {g.get('opponentAbbrev')} ({score_str})"
         )
         desc = (
             f'<p><img src="{headshot_url}" width="96" alt="{name}"></p>'
-            f"<b>Endergebnis:</b> {score_str} ({gdate})<br>"
+            f"<b>Endergebnis ({gdate}){stage_tag}:</b> {score_str}<br>"
             f"<b>{name}:</b> {goals} Tore, {assists} Assists, {points} Punkte<br>"
             f"<b>Details:</b> +/- {pm_str} | Schüsse: {shots} | Eiszeit (TOI): {toi}"
         )
@@ -129,11 +139,13 @@ def build_rss_feed(config_path="config.yml"):
     with open(full_cfg_path, "r", encoding="utf-8") as f:
         cfg = yaml.safe_load(f)
 
+    lookback = cfg.get("lookback_games", 3)
+
     all_items = []
     for team in cfg.get("teams", []):
-        all_items.extend(get_team_items(team, cfg["season"], cfg["game_type"], cfg["lookback_games"]))
+        all_items.extend(get_team_items(team, lookback))
     for player in cfg.get("players", []):
-        all_items.extend(get_player_items(player, cfg["season"], cfg["game_type"], cfg["lookback_games"]))
+        all_items.extend(get_player_items(player, lookback))
 
     seen = set()
     unique_items = []
