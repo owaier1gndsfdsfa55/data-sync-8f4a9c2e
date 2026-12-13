@@ -19,7 +19,7 @@ def fetch_json(url):
 
 
 def format_rss_date(date_str):
-    clean_date = date_str.split(" ")[0].split("T")[0]
+    clean_date = str(date_str).split(" ")[0].split("T")[0]
     dt = datetime.strptime(clean_date, "%Y-%m-%d")
     dt = dt.replace(hour=12, tzinfo=timezone.utc)
     return format_datetime(dt)
@@ -161,26 +161,42 @@ def get_icehl_season_start_year():
     return now.year if now.month >= 8 else now.year - 1
 
 
+def is_icehl_finished(m):
+    st = str(m.get("status", "")).upper()
+    return st in ("K", "AFTER_MATCH", "FINAL", "FINISHED")
+
+
+def first_val(d, keys, default=0):
+    for k in keys:
+        if d.get(k) is not None:
+            return d[k]
+    return default
+
+
 def format_icehl_score_line(m):
-    home = m.get("home_name", m.get("home_shortcut", "Home"))
-    guest = m.get("guest_name", m.get("guest_shortcut", "Guest"))
-    sh = m.get("final_score_home", 0)
-    sg = m.get("final_score_guest", 0)
+    home = first_val(m, ["home_name", "home_team_name", "home_shortcut"], "Home")
+    guest = first_val(m, ["guest_name", "guest_team_name", "guest_shortcut"], "Guest")
+    sh = first_val(m, ["final_score_home", "score_home", "home_score"], 0)
+    sg = first_val(m, ["final_score_guest", "score_guest", "guest_score"], 0)
 
     suffix = ""
-    if m.get("shooting"):
+    if m.get("shooting") or m.get("shootout") or m.get("so"):
         suffix = " n.P."
-    elif m.get("extra_time"):
+    elif m.get("extra_time") or m.get("overtime") or m.get("ot"):
         suffix = " n.V."
 
-    p1h = m.get("first_period_score_home", 0)
-    p1g = m.get("first_period_score_guest", 0)
-    p2h = m.get("second_period_score_home", 0)
-    p2g = m.get("second_period_score_guest", 0)
-    p3h = m.get("third_period_score_home", 0)
-    p3g = m.get("third_period_score_guest", 0)
-    periods = f"({p1h}:{p1g}, {p2h}:{p2g}, {p3h}:{p3g})"
-    return f"{home} {sh}:{sg}{suffix} {guest} {periods}"
+    p1h = first_val(m, ["first_period_score_home", "p1_home"], None)
+    p1g = first_val(m, ["first_period_score_guest", "p1_guest"], None)
+    p2h = first_val(m, ["second_period_score_home", "p2_home"], None)
+    p2g = first_val(m, ["second_period_score_guest", "p2_guest"], None)
+    p3h = first_val(m, ["third_period_score_home", "p3_home"], None)
+    p3g = first_val(m, ["third_period_score_guest", "p3_guest"], None)
+
+    periods = ""
+    if None not in (p1h, p1g, p2h, p2g, p3h, p3g):
+        periods = f" ({p1h}:{p1g}, {p2h}:{p2g}, {p3h}:{p3g})"
+
+    return f"{home} {sh}:{sg}{suffix} {guest}{periods}"
 
 
 def get_icehl_items(icehl_cfg):
@@ -190,27 +206,41 @@ def get_icehl_items(icehl_cfg):
     year = get_icehl_season_start_year()
     base_s3 = "https://s3.eu-west-1.amazonaws.com/icehl.hokejovyzapis.cz"
     url = f"{base_s3}/league-matches/{year}/1.json"
-    matches = fetch_json(url)
-    if not matches or not isinstance(matches, list):
+    raw_data = fetch_json(url)
+    if not raw_data:
         return []
 
-    finished = [m for m in matches if m.get("status") == "AFTER_MATCH"]
-    finished.sort(key=lambda x: x.get("start_date", ""), reverse=True)
+    # Falls S3 eine Liste direkt oder unter "matches" liefert
+    if isinstance(raw_data, list):
+        matches = raw_data
+    elif isinstance(raw_data, dict):
+        matches = raw_data.get("matches", [])
+    else:
+        return []
+
+    finished = [m for m in matches if is_icehl_finished(m)]
+    finished.sort(
+        key=lambda x: str(first_val(x, ["start_date", "date"], "")),
+        reverse=True
+    )
+    print(f"ICEHL: {len(matches)} Spiele geladen, {len(finished)} beendet.")
 
     items = []
     team_lookback = icehl_cfg.get("lookback_games", 3)
 
+    # 3a. Ausgewählte ICEHL-Teams (z. B. Black Wings Linz)
     for t_cfg in icehl_cfg.get("teams", []):
         sc = t_cfg["shortcut"].upper()
         t_name = t_cfg["name"]
         team_matches = [
             m for m in finished
-            if m.get("home_shortcut", "").upper() == sc
-            or m.get("guest_shortcut", "").upper() == sc
+            if str(first_val(m, ["home_shortcut", "home_abbr"], "")).upper() == sc
+            or str(first_val(m, ["guest_shortcut", "guest_abbr"], "")).upper() == sc
         ]
         for m in team_matches[:team_lookback]:
-            mid = m["match_id"]
-            gdate = m["start_date"].split(" ")[0]
+            mid = first_val(m, ["id", "match_id"], "0")
+            sdate = str(first_val(m, ["start_date", "date"], "2026-01-01"))
+            gdate = sdate.split(" ")[0].split("T")[0]
             round_str = str(m.get("round", "")).lstrip("\ufeff")
             score_line = format_icehl_score_line(m)
 
@@ -230,33 +260,38 @@ def get_icehl_items(icehl_cfg):
                 "image_url": None,
                 "image_type": None,
                 "pubDate": format_rss_date(gdate),
-                "sort_date": m.get("start_date", gdate)
+                "sort_date": sdate
             })
 
+    # 3b. Komplette ICEHL-Spieltage
     if icehl_cfg.get("include_matchdays", False):
         by_date = defaultdict(list)
         for m in matches:
-            d = m.get("start_date", "").split(" ")[0]
+            sdate = str(first_val(m, ["start_date", "date"], ""))
+            d = sdate.split(" ")[0].split("T")[0]
             if d and d != "0000-00-00":
                 by_date[d].append(m)
 
         completed_days = []
         for d in sorted(by_date.keys(), reverse=True):
             day_games = by_date[d]
-            done_games = [g for g in day_games if g.get("status") == "AFTER_MATCH"]
+            done_games = [g for g in day_games if is_icehl_finished(g)]
             if done_games:
                 completed_days.append((d, day_games, done_games))
 
         md_lookback = icehl_cfg.get("lookback_matchdays", 2)
         for d, day_games, done_games in completed_days[:md_lookback]:
-            day_games.sort(key=lambda x: x.get("start_date", ""))
+            day_games.sort(key=lambda x: str(first_val(x, ["start_date", "date"], "")))
             lines = []
             for g in day_games:
-                if g.get("status") == "AFTER_MATCH":
+                if is_icehl_finished(g):
                     lines.append(f"• <b>{format_icehl_score_line(g)}</b>")
                 else:
-                    t_part = g.get("start_date", "").split(" ")[1][:5]
-                    lines.append(f"• {g.get('home_name')} vs. {g.get('guest_name')} (ab {t_part})")
+                    sd = str(first_val(g, ["start_date", "date"], ""))
+                    t_part = sd.split(" ")[1][:5] if " " in sd else ""
+                    hn = first_val(g, ["home_name", "home_shortcut"], "Home")
+                    gn = first_val(g, ["guest_name", "guest_shortcut"], "Guest")
+                    lines.append(f"• {hn} vs. {gn} (ab {t_part})")
 
             guid = f"icehl-matchday-{d}-{len(done_games)}of{len(day_games)}"
             title = f"[ICEHL Spieltag {d}] Ergebnisse ({len(done_games)}/{len(day_games)} beendet)"
@@ -273,11 +308,13 @@ def get_icehl_items(icehl_cfg):
                 "sort_date": d
             })
 
+    # 3c. Alle beendeten ICEHL-Spiele einzeln
     if icehl_cfg.get("include_all_games", False):
         all_lookback = icehl_cfg.get("lookback_all_games", 10)
         for m in finished[:all_lookback]:
-            mid = m["match_id"]
-            gdate = m["start_date"].split(" ")[0]
+            mid = first_val(m, ["id", "match_id"], "0")
+            sdate = str(first_val(m, ["start_date", "date"], "2026-01-01"))
+            gdate = sdate.split(" ")[0].split("T")[0]
             round_str = str(m.get("round", "")).lstrip("\ufeff")
             score_line = format_icehl_score_line(m)
 
@@ -297,7 +334,7 @@ def get_icehl_items(icehl_cfg):
                 "image_url": None,
                 "image_type": None,
                 "pubDate": format_rss_date(gdate),
-                "sort_date": m.get("start_date", gdate)
+                "sort_date": sdate
             })
 
     return items
