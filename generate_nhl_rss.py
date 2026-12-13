@@ -29,7 +29,6 @@ def format_rss_date(date_str):
 # ==========================================
 def get_team_items(team_cfg, lookback):
     abbrev = team_cfg["abbrev"]
-    name = team_cfg["name"]
     url = f"https://api-web.nhle.com/v1/club-schedule-season/{abbrev}/now"
     sched = fetch_json(url)
     if not sched or "games" not in sched:
@@ -50,12 +49,11 @@ def get_team_items(team_cfg, lookback):
         home = g["homeTeam"]
         a_abbr = away["abbrev"]
         h_abbr = home["abbrev"]
-        score_str = f"{a_abbr} {away['score']} : {home['score']} {h_abbr}"
+        score_str = f"{a_abbr} - {h_abbr} {away['score']}:{home['score']}"
 
         outcome = g.get("gameOutcome", {})
         ptype = outcome.get("lastPeriodType", "REG")
         suffix = f" ({ptype})" if ptype and ptype != "REG" else ""
-        stage = " [Playoffs]" if g.get("gameType") == 3 else ""
 
         base_svg = "https://assets.nhle.com/logos/nhl/svg"
         team_logo = f"{base_svg}/{abbrev}_light.svg"
@@ -65,13 +63,13 @@ def get_team_items(team_cfg, lookback):
         desc = (
             f'<p><img src="{away_logo}" height="48" alt="{a_abbr}"> '
             f'<img src="{home_logo}" height="48" alt="{h_abbr}"></p>'
-            f"<b>NHL Endergebnis ({gdate}){stage}:</b> "
+            f"<b>NHL Endergebnis ({gdate}):</b> "
             f"{score_str}{suffix}<br>Spiel-ID: {gid}"
         )
 
         items.append({
             "guid": f"nhl-team-{gid}-{abbrev}",
-            "title": f"[NHL Team]{stage} {name}: {score_str}{suffix}",
+            "title": f"[NHL ★] {score_str}{suffix}",
             "link": f"https://www.nhl.com/gamecenter/{gid}",
             "description": desc,
             "image_url": team_logo,
@@ -94,7 +92,6 @@ def get_player_items(player_cfg, lookback):
         return []
 
     season = log_data.get("seasonId", "")
-    stage = " [Playoffs]" if log_data.get("gameTypeId") == 3 else ""
 
     items = []
     for g in log_data["gameLog"][:lookback]:
@@ -110,7 +107,7 @@ def get_player_items(player_cfg, lookback):
         home = box["homeTeam"]
         a_abbr = away["abbrev"]
         h_abbr = home["abbrev"]
-        score_str = f"{a_abbr} {away['score']} : {home['score']} {h_abbr}"
+        score_str = f"{a_abbr} - {h_abbr} {away['score']}:{home['score']}"
         home_road = "vs" if g.get("homeRoadFlag") == "H" else "@"
         t_abbr = g.get("teamAbbrev")
         opp = g.get("opponentAbbrev")
@@ -129,12 +126,12 @@ def get_player_items(player_cfg, lookback):
         toi = g.get("toi", "00:00")
 
         title = (
-            f"[NHL Spieler]{stage} {name}: {goals}G, {assists}A ({points} Pkt) | "
+            f"{name}: {goals}G, {assists}A ({points} Pkt) | "
             f"{t_abbr} {home_road} {opp} ({score_str})"
         )
         desc = (
             f'<p><img src="{headshot}" width="96" alt="{name}"></p>'
-            f"<b>Endergebnis ({gdate}){stage}:</b> {score_str}<br>"
+            f"<b>Endergebnis ({gdate}):</b> {score_str}<br>"
             f"<b>{name}:</b> {goals} Tore, {assists} Assists, {points} Punkte<br>"
             f"<b>Details:</b> +/- {pm_str} | Schüsse: {shots} | Eiszeit: {toi}"
         )
