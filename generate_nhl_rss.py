@@ -166,7 +166,7 @@ def is_icehl_finished(m):
     return st in ("K", "AFTER_MATCH", "FINAL", "FINISHED")
 
 
-def first_val(d, keys, default=0):
+def first_val(d, keys, default=None):
     if not isinstance(d, dict):
         return default
     for k in keys:
@@ -185,37 +185,40 @@ def extract_team_info(m, side):
     for p in prefixes:
         sub = m.get(p)
         if isinstance(sub, dict):
-            name = name or first_val(
-                sub, ["name", "full_name", "team_name", "shortcut", "short_name"], None
-            )
-            shortcut = shortcut or first_val(
-                sub, ["shortcut", "short_name", "abbr", "code"], None
-            )
+            name = name or first_val(sub, ["name", "full_name", "team_name", "shortcut"])
+            shortcut = shortcut or first_val(sub, ["shortcut", "short_name", "abbr"])
             if score is None:
-                score = first_val(
-                    sub, ["score", "goals", "final_score", "points"], None
-                )
+                score = first_val(sub, ["score", "goals", "final_score"])
 
-        name = name or first_val(
-            m, [f"{p}_name", f"{p}_team_name", f"{p}_team"], None
-        )
-        shortcut = shortcut or first_val(
-            m, [f"{p}_shortcut", f"{p}_abbr", f"{p}_short"], None
-        )
+        name = name or first_val(m, [f"{p}_name", f"{p}_team_name"])
+        shortcut = shortcut or first_val(m, [f"{p}_shortcut", f"{p}_abbr"])
         if score is None:
-            score = first_val(
-                m,
-                [f"final_score_{p}", f"score_{p}", f"{p}_score", f"goals_{p}", f"{p}_goals"],
-                None
-            )
+            score = first_val(m, [f"final_score_{p}", f"score_{p}", f"{p}_score", f"goals_{p}"])
 
-    for container_key in ("score", "result", "scores"):
-        sc_obj = m.get(container_key)
-        if isinstance(sc_obj, dict) and score is None:
-            for p in prefixes:
-                val = first_val(sc_obj, [p, f"{p}_score", f"final_{p}"], None)
-                if val is not None:
-                    score = val
+    # Scores aus "results" (Hokejový zápis Standard-Container)
+    res = m.get("results")
+    if isinstance(res, dict) and score is None:
+        # 1. Direkt in results (z.B. final_score_home, score_home, home_score)
+        for p in prefixes:
+            val = first_val(res, [f"final_score_{p}", f"score_{p}", f"{p}_score", f"goals_{p}", p])
+            if isinstance(val, (int, float, str)):
+                score = val
+                break
+            elif isinstance(val, dict):
+                score = first_val(val, ["final", "score", "goals", "total"])
+                if score is not None:
+                    break
+
+        # 2. Falls in results unter "final_score": {"home": X, "guest": Y}
+        if score is None:
+            for sub_key in ("final_score", "score", "total"):
+                sub_sc = res.get(sub_key)
+                if isinstance(sub_sc, dict):
+                    for p in prefixes:
+                        val = first_val(sub_sc, [p, f"{p}_score"])
+                        if val is not None:
+                            score = val
+                            break
 
     label = name or shortcut or ("Home" if side == "home" else "Guest")
     return label, (shortcut or ""), (score if score is not None else 0)
@@ -224,29 +227,34 @@ def extract_team_info(m, side):
 def format_icehl_score_line(m):
     home, _, sh = extract_team_info(m, "home")
     guest, _, sg = extract_team_info(m, "guest")
+    res = m.get("results") if isinstance(m.get("results"), dict) else {}
 
     suffix = ""
-    if m.get("shooting") or m.get("shootout") or m.get("so"):
+    if m.get("shooting") or res.get("shooting") or res.get("shootout"):
         suffix = " n.P."
-    elif m.get("extra_time") or m.get("overtime") or m.get("ot"):
+    elif m.get("extra_time") or res.get("extra_time") or res.get("overtime"):
         suffix = " n.V."
 
-    p1h = first_val(m, ["first_period_score_home", "p1_home"], None)
-    p1g = first_val(
-        m, ["first_period_score_guest", "first_period_score_visitor", "p1_guest"], None
-    )
-    p2h = first_val(m, ["second_period_score_home", "p2_home"], None)
-    p2g = first_val(
-        m, ["second_period_score_guest", "second_period_score_visitor", "p2_guest"], None
-    )
-    p3h = first_val(m, ["third_period_score_home", "p3_home"], None)
-    p3g = first_val(
-        m, ["third_period_score_guest", "third_period_score_visitor", "p3_guest"], None
-    )
+    p1h = first_val(res, ["first_period_score_home", "p1_home"])
+    p1g = first_val(res, ["first_period_score_guest", "first_period_score_visitor", "p1_guest"])
+    p2h = first_val(res, ["second_period_score_home", "p2_home"])
+    p2g = first_val(res, ["second_period_score_guest", "second_period_score_visitor", "p2_guest"])
+    p3h = first_val(res, ["third_period_score_home", "p3_home"])
+    p3g = first_val(res, ["third_period_score_guest", "third_period_score_visitor", "p3_guest"])
 
+    # Falls Perioden als Liste in res["periods"] liegen: [{"home": 1, "guest": 0}, ...]
     periods = ""
     if None not in (p1h, p1g, p2h, p2g, p3h, p3g):
         periods = f" ({p1h}:{p1g}, {p2h}:{p2g}, {p3h}:{p3g})"
+    elif isinstance(res.get("periods"), list) and len(res["periods"]) >= 3:
+        p_parts = []
+        for p in res["periods"][:3]:
+            if isinstance(p, dict):
+                ph = first_val(p, ["home", "home_score", "score_home"], 0)
+                pg = first_val(p, ["guest", "visitor", "guest_score", "score_guest"], 0)
+                p_parts.append(f"{ph}:{pg}")
+        if len(p_parts) == 3:
+            periods = f" ({', '.join(p_parts)})"
 
     return f"{home} {sh}:{sg}{suffix} {guest}{periods}"
 
@@ -276,7 +284,7 @@ def get_icehl_items(icehl_cfg):
     )
     print(f"ICEHL: {len(matches)} Spiele geladen, {len(finished)} beendet.")
     if finished:
-        print("ICEHL Sample-Objekt:", json.dumps(finished[0], ensure_ascii=False)[:600])
+        print("ICEHL results:", json.dumps(finished[0].get("results"), ensure_ascii=False))
 
     items = []
     team_lookback = icehl_cfg.get("lookback_games", 3)
