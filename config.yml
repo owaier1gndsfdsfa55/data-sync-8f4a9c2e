@@ -35,22 +35,11 @@ icehl:
     - name: "Steinbach Black Wings Linz"
       shortcut: "BWL"
 
-# --- Elite Prospects Transfers & Rumours ---
-eliteprospects:
-  lookback_items: 5
-  only_rumours: false         # true = nur Gerüchte ("Rumour"); false = Gerüchte + bestätigte Transfers
-  team_feeds:
-    - name: "Black Wings Linz"
-      team_id: 148
-  rumour_keywords:
-    - "Black Wings Linz"
-
-# --- ATP & WTA Tennis ---
+# --- ATP & WTA Tennis (ESPN) ---
 tennis:
   tours:
     - "atp"
     - "wta"
-  include_sackmann_stats: true    # Lädt Match-Stats (Asse, 1st Serve %, Breakpoints) aus Tennis Abstract CSVs, sobald verfügbar
   players:
     - "Jannik Sinner"
     - "Carlos Alcaraz"
