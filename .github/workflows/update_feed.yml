@@ -1,0 +1,39 @@
+name: Update Custom Feed
+
+on:
+  schedule:
+    - cron: '*/30 * * * *'
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  build-feed:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Repository auschecken
+        uses: actions/checkout@v4
+
+      - name: Python einrichten
+        uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+
+      - name: PyYAML installieren
+        run: pip install pyyaml
+
+      - name: RSS-Feed generieren
+        run: python generate_nhl_rss.py
+
+      - name: Nur bei Änderungen committen & pushen
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "github-actions[bot]@users.noreply.github.com"
+          git add feed-7d3e91b4a6c2.xml
+          if ! git diff --staged --quiet; then
+            git commit -m "Update feed"
+            git push
+          else
+            echo "Keine neuen Spiele - kein Commit nötig."
+          fi
