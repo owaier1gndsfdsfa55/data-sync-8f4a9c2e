@@ -31,6 +31,22 @@ icehl:
   include_matchdays: false    # true = fasst komplette Spieltage zusammen
   lookback_matchdays: 2
   teams: []
+  star_teams:
+    - "BWL"
+  team_map:
+    "Black Wings": "BWL"
+    "Salzburg": "RBS"
+    "KAC": "KAC"
+    "Caps": "VIC"
+    "99ers": "G99"
+    "VSV": "VSV"
+    "Bozen": "HCB"
+    "Pustertal": "PUS"
+    "Fehérvár": "AVS"
+    "Budapest": "FTC"
+    "Laibach": "OLL"
+    "Pioneers": "PIO"
+    "Innsbruck": "HCI"
 
 # --- ATP & WTA Tennis (ESPN) ---
 tennis:
