@@ -175,83 +175,66 @@ def first_val(d, keys, default=None):
     return default
 
 
-def extract_team_info(m, side):
-    prefixes = ["home"] if side == "home" else ["guest", "visitor", "away"]
-
-    name = None
-    shortcut = None
-    score = None
-
-    for p in prefixes:
-        sub = m.get(p)
-        if isinstance(sub, dict):
-            name = name or first_val(
-                sub, ["name", "full_name", "team_name", "shortcut"]
-            )
-            shortcut = shortcut or first_val(
-                sub, ["shortcut", "short_name", "abbr"]
-            )
-            if score is None:
-                score = first_val(sub, ["score", "goals", "final_score"])
-
-        name = name or first_val(m, [f"{p}_name", f"{p}_team_name"])
-        shortcut = shortcut or first_val(m, [f"{p}_shortcut", f"{p}_abbr"])
-        if score is None:
-            score = first_val(
-                m, [f"final_score_{p}", f"score_{p}", f"{p}_score", f"goals_{p}"]
-            )
-
-    res = m.get("results")
-    if isinstance(res, dict) and score is None:
-        for p in prefixes:
-            val = first_val(
-                res,
-                [
-                    f"final_score_{p}",
-                    f"{p}_final_score",
-                    f"score_{p}",
-                    f"{p}_score",
-                    f"goals_{p}",
-                    f"{p}_goals",
-                    f"result_{p}",
-                    f"{p}_result",
-                    p,
-                ],
-            )
-            if isinstance(val, (int, float, str)) and str(val).isdigit():
-                score = int(val)
-                break
-            elif isinstance(val, dict):
-                sub_val = first_val(
-                    val, ["final", "score", "goals", "total", "value"]
-                )
-                if sub_val is not None:
-                    score = sub_val
-                    break
-
-        if score is None:
-            sub_keys = ("final_score", "final", "score", "scores", "result", "total")
-            for sub_key in sub_keys:
-                sub_sc = res.get(sub_key)
-                if isinstance(sub_sc, dict):
-                    for p in prefixes:
-                        val = first_val(
-                            sub_sc, [p, f"{p}_score", f"final_{p}", f"goals_{p}"]
-                        )
-                        if val is not None:
-                            score = val
-                            break
-                if score is not None:
-                    break
-
-    label = name or shortcut or ("Home" if side == "home" else "Guest")
-    return label, (shortcut or ""), (score if score is not None else 0)
+def fetch_icehl_match_detail(mid):
+    base_s3 = "https://s3.eu-west-1.amazonaws.com/icehl.hokejovyzapis.cz"
+    for fname in ("match.json", "game.json", "boxscore.json"):
+        url = f"{base_s3}/matches/{mid}/{fname}"
+        try:
+            req = urllib.request.Request(url, headers={"User-Agent": "Mozilla/5.0"})
+            with urllib.request.urlopen(req, timeout=8) as resp:
+                return json.loads(resp.read().decode("utf-8"))
+        except Exception:
+            continue
+    return None
 
 
-def format_icehl_score_line(m):
-    home, _, sh = extract_team_info(m, "home")
-    guest, _, sg = extract_team_info(m, "guest")
-    res = m.get("results") if isinstance(m.get("results"), dict) else {}
+def extract_icehl_detail_stats(m, detail):
+    # Liest Score, Drittel, Torschützen & Schüsse aus match.json (oder m["results"])
+    src = detail if isinstance(detail, dict) else m
+    res = src.get("results") if isinstance(src.get("results"), dict) else src
+
+    home_obj = m.get("home") if isinstance(m.get("home"), dict) else {}
+    guest_obj = m.get("guest") if isinstance(m.get("guest"), dict) else {}
+    home_name = home_obj.get("name", "Home")
+    guest_name = guest_obj.get("name", "Guest")
+
+    # Endstand aus Detail-JSON oder results
+    sh = first_val(
+        res,
+        ["final_score_home", "home_score", "score_home", "goals_home"],
+        first_val(src.get("home", {}), ["score", "goals"], None),
+    )
+    sg = first_val(
+        res,
+        ["final_score_guest", "guest_score", "score_guest", "goals_guest"],
+        first_val(src.get("guest", {}), ["score", "goals"], None),
+    )
+
+    # Falls Tore nur als Goal-Events-Liste vorhanden sind -> Tore zählen
+    goals_list = first_val(src, ["goals", "goal_events", "events"], None)
+    if (sh is None or sg is None) and isinstance(goals_list, list):
+        h_id = home_obj.get("id")
+        g_id = guest_obj.get("id")
+        h_cnt, g_cnt = 0, 0
+        for ev in goals_list:
+            if not isinstance(ev, dict):
+                continue
+            ev_type = str(ev.get("type", "goal")).lower()
+            if "goal" not in ev_type and ev.get("scorer") is None and ev.get("player") is None:
+                continue
+            tid = first_val(ev, ["team_id", "club_id"])
+            side = str(ev.get("side", ev.get("team", ""))).lower()
+            if (h_id is not None and tid == h_id) or side == "home":
+                h_cnt += 1
+            elif (g_id is not None and tid == g_id) or side in ("guest", "visitor", "away"):
+                g_cnt += 1
+        if sh is None:
+            sh = h_cnt
+        if sg is None:
+            sg = g_cnt
+
+    sh = sh if sh is not None else 0
+    sg = sg if sg is not None else 0
 
     suffix = ""
     if m.get("shooting") or res.get("shooting") or res.get("shootout"):
@@ -259,35 +242,49 @@ def format_icehl_score_line(m):
     elif m.get("extra_time") or res.get("extra_time") or res.get("overtime"):
         suffix = " n.V."
 
-    p1h = first_val(res, ["first_period_score_home", "p1_home"])
-    p1g = first_val(
-        res, ["first_period_score_guest", "first_period_score_visitor", "p1_guest"]
-    )
-    p2h = first_val(res, ["second_period_score_home", "p2_home"])
-    p2g = first_val(
-        res, ["second_period_score_guest", "second_period_score_visitor", "p2_guest"]
-    )
-    p3h = first_val(res, ["third_period_score_home", "p3_home"])
-    p3g = first_val(
-        res, ["third_period_score_guest", "third_period_score_visitor", "p3_guest"]
-    )
-
-    periods = ""
-    if None not in (p1h, p1g, p2h, p2g, p3h, p3g):
-        periods = f" ({p1h}:{p1g}, {p2h}:{p2g}, {p3h}:{p3g})"
-    elif isinstance(res.get("periods"), list) and len(res["periods"]) >= 3:
-        p_parts = []
+    # Drittelstände
+    p_str = ""
+    if isinstance(res.get("periods"), list) and len(res["periods"]) >= 3:
+        parts = []
         for p in res["periods"][:3]:
             if isinstance(p, dict):
                 ph = first_val(p, ["home", "home_score", "score_home"], 0)
-                pg = first_val(
-                    p, ["guest", "visitor", "guest_score", "score_guest"], 0
-                )
-                p_parts.append(f"{ph}:{pg}")
-        if len(p_parts) == 3:
-            periods = f" ({', '.join(p_parts)})"
+                pg = first_val(p, ["guest", "visitor", "guest_score", "score_guest"], 0)
+                parts.append(f"{ph}:{pg}")
+        if len(parts) == 3:
+            p_str = f" ({', '.join(parts)})"
 
-    return f"{home} {sh}:{sg}{suffix} {guest}{periods}"
+    score_line = f"{home_name} {sh}:{sg}{suffix} {guest_name}{p_str}"
+
+    # Detail-Statistiken für den Textkörper aufbereiten
+    stat_lines = []
+    if isinstance(detail, dict):
+        # Schüsse aufs Tor
+        sog_h = first_val(res, ["shots_home", "sog_home", "shots_on_goal_home"])
+        sog_g = first_val(res, ["shots_guest", "sog_guest", "shots_on_goal_guest"])
+        if sog_h is not None and sog_g is not None:
+            stat_lines.append(f"<b>Torschüsse:</b> {sog_h} : {sog_g}")
+
+        # Torschützenliste
+        if isinstance(goals_list, list) and goals_list:
+            g_texts = []
+            for ev in goals_list:
+                if not isinstance(ev, dict):
+                    continue
+                minute = first_val(ev, ["time", "minute", "game_time"], "")
+                scorer = first_val(ev, ["scorer_name", "player_name", "scorer", "player"], "")
+                if isinstance(scorer, dict):
+                    scorer = scorer.get("name", "")
+                sc_str = first_val(ev, ["score", "current_score"], "")
+                if scorer:
+                    prefix = f"{minute}' " if minute else ""
+                    sc_tag = f" ({sc_str})" if sc_str else ""
+                    g_texts.append(f"{prefix}{scorer}{sc_tag}")
+            if g_texts:
+                stat_lines.append("<b>Tore:</b> " + ", ".join(g_texts))
+
+    stats_html = ("<br>" + "<br>".join(stat_lines)) if stat_lines else ""
+    return score_line, stats_html
 
 
 def get_icehl_items(icehl_cfg):
@@ -314,21 +311,35 @@ def get_icehl_items(icehl_cfg):
         reverse=True
     )
     print(f"ICEHL: {len(matches)} Spiele geladen, {len(finished)} beendet.")
-    if finished:
-        print("ICEHL results:", json.dumps(finished[0].get("results"), ensure_ascii=False))
+
+    detail_cache = {}
+    sample_logged = False
+
+    def get_detail_cached(mid):
+        nonlocal sample_logged
+        if mid not in detail_cache:
+            det = fetch_icehl_match_detail(mid)
+            detail_cache[mid] = det
+            if det and not sample_logged:
+                sample_logged = True
+                print("ICEHL Detail-Keys:", list(det.keys()))
+        return detail_cache[mid]
 
     items = []
     team_lookback = icehl_cfg.get("lookback_games", 3)
 
-    # 3a. Ausgewählte ICEHL-Teams (z. B. Black Wings Linz)
+    # 3a. Optionale Team-Filter
     for t_cfg in icehl_cfg.get("teams", []):
         sc = str(t_cfg.get("shortcut", "")).upper()
         t_name = t_cfg["name"]
         team_matches = []
         for m in finished:
-            h_lbl, h_sc, _ = extract_team_info(m, "home")
-            g_lbl, g_sc, _ = extract_team_info(m, "guest")
-            haystack = f"{h_lbl} {h_sc} {g_lbl} {g_sc}".upper()
+            h_obj = m.get("home") if isinstance(m.get("home"), dict) else {}
+            g_obj = m.get("guest") if isinstance(m.get("guest"), dict) else {}
+            haystack = (
+                f"{h_obj.get('name', '')} {h_obj.get('shortcut', '')} "
+                f"{g_obj.get('name', '')} {g_obj.get('shortcut', '')}"
+            ).upper()
             if (sc and sc in haystack) or (t_name.upper() in haystack):
                 team_matches.append(m)
 
@@ -337,12 +348,14 @@ def get_icehl_items(icehl_cfg):
             sdate = str(first_val(m, ["start_date", "date"], "2026-01-01"))
             gdate = sdate.split(" ")[0].split("T")[0]
             round_str = str(m.get("round", "")).lstrip("\ufeff")
-            score_line = format_icehl_score_line(m)
+
+            det = get_detail_cached(mid)
+            score_line, stats_html = extract_icehl_detail_stats(m, det)
 
             hl_url = m.get("highlights")
             hl_html = f'<br><a href="{hl_url}">Video-Highlights</a>' if hl_url else ""
-            detail_url = f"https://www.ice.hockey/spiele-ergebnisse/spielcenter?gameId={mid}"
-            link_url = hl_url if hl_url else detail_url
+            stats_url = f"https://www.ice.hockey/stats/spielstats?gameId={mid}"
+            link_url = hl_url if hl_url else stats_url
 
             items.append({
                 "guid": f"icehl-team-{mid}-{sc or 'team'}",
@@ -350,7 +363,7 @@ def get_icehl_items(icehl_cfg):
                 "link": link_url,
                 "description": (
                     f"<b>win2day ICE Hockey League – Runde {round_str} ({gdate}):</b><br>"
-                    f"{score_line}{hl_html}"
+                    f"{score_line}{stats_html}{hl_html}"
                 ),
                 "image_url": None,
                 "image_type": None,
@@ -358,52 +371,7 @@ def get_icehl_items(icehl_cfg):
                 "sort_date": sdate
             })
 
-    # 3b. Komplette ICEHL-Spieltage
-    if icehl_cfg.get("include_matchdays", False):
-        by_date = defaultdict(list)
-        for m in matches:
-            sdate = str(first_val(m, ["start_date", "date"], ""))
-            d = sdate.split(" ")[0].split("T")[0]
-            if d and d != "0000-00-00":
-                by_date[d].append(m)
-
-        completed_days = []
-        for d in sorted(by_date.keys(), reverse=True):
-            day_games = by_date[d]
-            done_games = [g for g in day_games if is_icehl_finished(g)]
-            if done_games:
-                completed_days.append((d, day_games, done_games))
-
-        md_lookback = icehl_cfg.get("lookback_matchdays", 2)
-        for d, day_games, done_games in completed_days[:md_lookback]:
-            day_games.sort(key=lambda x: str(first_val(x, ["start_date", "date"], "")))
-            lines = []
-            for g in day_games:
-                if is_icehl_finished(g):
-                    lines.append(f"• <b>{format_icehl_score_line(g)}</b>")
-                else:
-                    sd = str(first_val(g, ["start_date", "date"], ""))
-                    t_part = sd.split(" ")[1][:5] if " " in sd else ""
-                    hn, _, _ = extract_team_info(g, "home")
-                    gn, _, _ = extract_team_info(g, "guest")
-                    lines.append(f"• {hn} vs. {gn} (ab {t_part})")
-
-            guid = f"icehl-matchday-{d}-{len(done_games)}of{len(day_games)}"
-            title = f"[ICEHL Spieltag {d}] Ergebnisse ({len(done_games)}/{len(day_games)} beendet)"
-            desc = f"<b>win2day ICE Hockey League – {d}:</b><br><br>" + "<br>".join(lines)
-
-            items.append({
-                "guid": guid,
-                "title": title,
-                "link": "https://www.ice.hockey/spiele-ergebnisse",
-                "description": desc,
-                "image_url": None,
-                "image_type": None,
-                "pubDate": format_rss_date(d),
-                "sort_date": d
-            })
-
-    # 3c. Alle beendeten ICEHL-Spiele einzeln
+    # 3b. Alle beendeten ICEHL-Spiele einzeln
     if icehl_cfg.get("include_all_games", False):
         all_lookback = icehl_cfg.get("lookback_all_games", 10)
         for m in finished[:all_lookback]:
@@ -411,12 +379,14 @@ def get_icehl_items(icehl_cfg):
             sdate = str(first_val(m, ["start_date", "date"], "2026-01-01"))
             gdate = sdate.split(" ")[0].split("T")[0]
             round_str = str(m.get("round", "")).lstrip("\ufeff")
-            score_line = format_icehl_score_line(m)
+
+            det = get_detail_cached(mid)
+            score_line, stats_html = extract_icehl_detail_stats(m, det)
 
             hl_url = m.get("highlights")
             hl_html = f'<br><a href="{hl_url}">Video-Highlights</a>' if hl_url else ""
-            detail_url = f"https://www.ice.hockey/spiele-ergebnisse/spielcenter?gameId={mid}"
-            link_url = hl_url if hl_url else detail_url
+            stats_url = f"https://www.ice.hockey/stats/spielstats?gameId={mid}"
+            link_url = hl_url if hl_url else stats_url
 
             items.append({
                 "guid": f"icehl-game-{mid}",
@@ -424,7 +394,7 @@ def get_icehl_items(icehl_cfg):
                 "link": link_url,
                 "description": (
                     f"<b>win2day ICE Hockey League – Runde {round_str} ({gdate}):</b><br>"
-                    f"{score_line}{hl_html}"
+                    f"{score_line}{stats_html}{hl_html}"
                 ),
                 "image_url": None,
                 "image_type": None,
