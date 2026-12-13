@@ -2,12 +2,9 @@ import urllib.request
 import json
 import yaml
 import os
-import csv
-import io
-import unicodedata
 import xml.etree.ElementTree as ET
 from datetime import datetime, timezone
-from email.utils import format_datetime, parsedate_to_datetime
+from email.utils import format_datetime
 from collections import defaultdict
 
 
@@ -307,206 +304,8 @@ def get_icehl_items(icehl_cfg):
 
 
 # ==========================================
-# 4. ELITE PROSPECTS (TRANSFERS & RUMOURS)
+# 4. ATP & WTA TENNIS (NUR ESPN)
 # ==========================================
-def parse_ep_pubdate(pub_str):
-    try:
-        dt = parsedate_to_datetime(pub_str)
-        return dt.strftime("%Y-%m-%d"), pub_str
-    except Exception:
-        today = datetime.now(timezone.utc).strftime("%Y-%m-%d")
-        return today, format_rss_date(today)
-
-
-def get_eliteprospects_items(ep_cfg):
-    if not ep_cfg:
-        return []
-
-    items = []
-    lookback = ep_cfg.get("lookback_items", 5)
-    only_rumours = ep_cfg.get("only_rumours", False)
-
-    for t_cfg in ep_cfg.get("team_feeds", []):
-        tid = t_cfg["team_id"]
-        t_name = t_cfg["name"]
-        rss_url = f"https://www.eliteprospects.com/rss/team/{tid}"
-
-        try:
-            req = urllib.request.Request(rss_url, headers={"User-Agent": "Mozilla/5.0"})
-            with urllib.request.urlopen(req, timeout=12) as resp:
-                xml_bytes = resp.read()
-            root = ET.fromstring(xml_bytes)
-        except Exception as e:
-            print(f"Hinweis: EP-Feed {rss_url} nicht erreichbar ({e})")
-            continue
-
-        count = 0
-        for item in root.findall("./channel/item"):
-            if count >= lookback:
-                break
-            raw_title = (item.findtext("title") or "").strip()
-            default_link = f"https://www.eliteprospects.com/team/{tid}"
-            link = (item.findtext("link") or default_link).strip()
-            desc = (item.findtext("description") or "").strip()
-            raw_pub = (item.findtext("pubDate") or "").strip()
-            guid_raw = (item.findtext("guid") or link or raw_title).strip()
-
-            is_rumour = "rumour" in raw_title.lower() or "rumour" in desc.lower()
-            if only_rumours and not is_rumour:
-                continue
-
-            tag = "[EP Rumour]" if is_rumour else "[EP Transfer]"
-            sort_date, pub_date = parse_ep_pubdate(raw_pub)
-
-            items.append({
-                "guid": f"ep-team-{tid}-{guid_raw}",
-                "title": f"{tag} {t_name}: {raw_title}",
-                "link": link,
-                "description": f"<b>Elite Prospects ({t_name}):</b><br>{desc}",
-                "image_url": None,
-                "image_type": None,
-                "pubDate": pub_date,
-                "sort_date": sort_date
-            })
-            count += 1
-
-    keywords = [k.lower() for k in ep_cfg.get("rumour_keywords", [])]
-    if keywords:
-        rumour_url = "https://www.eliteprospects.com/rss/transfers/rumour"
-        try:
-            req = urllib.request.Request(rumour_url, headers={"User-Agent": "Mozilla/5.0"})
-            with urllib.request.urlopen(req, timeout=12) as resp:
-                xml_bytes = resp.read()
-            root = ET.fromstring(xml_bytes)
-
-            for item in root.findall("./channel/item"):
-                raw_title = (item.findtext("title") or "").strip()
-                desc = (item.findtext("description") or "").strip()
-                combined = f"{raw_title} {desc}".lower()
-
-                if any(kw in combined for kw in keywords):
-                    default_r = "https://www.eliteprospects.com/transfers/rumour"
-                    link = (item.findtext("link") or default_r).strip()
-                    raw_pub = (item.findtext("pubDate") or "").strip()
-                    guid_raw = (item.findtext("guid") or link or raw_title).strip()
-                    sort_date, pub_date = parse_ep_pubdate(raw_pub)
-
-                    items.append({
-                        "guid": f"ep-rumour-{guid_raw}",
-                        "title": f"[EP Rumour] {raw_title}",
-                        "link": link,
-                        "description": f"<b>Elite Prospects Gerücht:</b><br>{desc}",
-                        "image_url": None,
-                        "image_type": None,
-                        "pubDate": pub_date,
-                        "sort_date": sort_date
-                    })
-        except Exception as e:
-            print(f"Hinweis: EP-Rumours {rumour_url} nicht erreichbar ({e})")
-
-    return items
-
-
-# ==========================================
-# 5. ATP & WTA TENNIS (ESPN + TENNIS ABSTRACT)
-# ==========================================
-def fetch_sackmann_matches(tour, year):
-    repo = "tennis_atp" if tour == "atp" else "tennis_wta"
-    base = "https://raw.githubusercontent.com/JeffSackmann"
-    url = f"{base}/{repo}/master/{tour}_matches_{year}.csv"
-    try:
-        req = urllib.request.Request(url, headers={"User-Agent": "Mozilla/5.0"})
-        with urllib.request.urlopen(req, timeout=15) as resp:
-            text = resp.read().decode("utf-8", errors="replace")
-        return list(csv.DictReader(io.StringIO(text)))
-    except Exception as e:
-        print(f"Hinweis: Sackmann CSV {tour.upper()} {year} noch nicht verfügbar ({e})")
-        return []
-
-
-def normalize_tennis_name(name):
-    nfkd = unicodedata.normalize("NFKD", name or "")
-    ascii_str = "".join(c for c in nfkd if not unicodedata.combining(c))
-    return " ".join(ascii_str.lower().replace("-", " ").split())
-
-
-def calc_pct(num_str, den_str):
-    try:
-        num = float(num_str)
-        den = float(den_str)
-        if den <= 0:
-            return "-"
-        pct = round((num / den) * 100)
-        return f"{pct}% ({int(num)}/{int(den)})"
-    except Exception:
-        return "-"
-
-
-def find_sackmann_stat_block(rows, winner_name, loser_name, match_date_str):
-    if not rows:
-        return ""
-
-    w_norm = normalize_tennis_name(winner_name)
-    l_norm = normalize_tennis_name(loser_name)
-    w_last = w_norm.split(" ")[-1] if w_norm else ""
-    l_last = l_norm.split(" ")[-1] if l_norm else ""
-
-    try:
-        target_dt = datetime.strptime(match_date_str, "%Y-%m-%d")
-    except Exception:
-        target_dt = None
-
-    for row in reversed(rows):
-        rw = normalize_tennis_name(row.get("winner_name", ""))
-        rl = normalize_tennis_name(row.get("loser_name", ""))
-
-        w_match = bool(w_last and w_last in rw)
-        l_match = bool(l_last and l_last in rl)
-        if not (w_match and l_match):
-            continue
-
-        t_date_raw = row.get("tourney_date", "")
-        if target_dt and len(t_date_raw) == 8:
-            try:
-                t_dt = datetime.strptime(t_date_raw, "%Y%m%d")
-                diff_days = (target_dt - t_dt).days
-                if diff_days < -2 or diff_days > 16:
-                    continue
-            except Exception:
-                pass
-
-        w_ace = row.get("w_ace", "-")
-        l_ace = row.get("l_ace", "-")
-        w_df = row.get("w_df", "-")
-        l_df = row.get("l_df", "-")
-
-        w_1st_in = calc_pct(row.get("w_1stIn"), row.get("w_svpt"))
-        l_1st_in = calc_pct(row.get("l_1stIn"), row.get("l_svpt"))
-
-        w_1st_won = calc_pct(row.get("w_1stWon"), row.get("w_1stIn"))
-        l_1st_won = calc_pct(row.get("l_1stWon"), row.get("l_1stIn"))
-
-        w_bp = calc_pct(row.get("w_bpSaved"), row.get("w_bpFaced"))
-        l_bp = calc_pct(row.get("l_bpSaved"), row.get("l_bpFaced"))
-
-        mins = row.get("minutes", "")
-        dur_str = f" | Dauer: {mins} Min." if mins and mins.isdigit() else ""
-        surface = row.get("surface", "")
-        surf_str = f"Belag: {surface}" if surface else ""
-        meta = f" ({surf_str}{dur_str})" if (surf_str or dur_str) else ""
-
-        return (
-            f"<br><br><b>Match-Statistiken (Tennis Abstract):</b>{meta}<br>"
-            f"• <b>Asse:</b> {winner_name} {w_ace} – {l_ace} {loser_name}<br>"
-            f"• <b>Doppelfehler:</b> {winner_name} {w_df} – {l_df} {loser_name}<br>"
-            f"• <b>1. Aufschlag im Feld:</b> {w_1st_in} vs. {l_1st_in}<br>"
-            f"• <b>Punkte bei 1. Aufschlag:</b> {w_1st_won} vs. {l_1st_won}<br>"
-            f"• <b>Abgewehrte Breakbälle:</b> {w_bp} vs. {l_bp}"
-        )
-
-    return ""
-
-
 def get_tennis_items(tennis_cfg):
     if not tennis_cfg:
         return []
@@ -514,9 +313,7 @@ def get_tennis_items(tennis_cfg):
     tours = [t.lower() for t in tennis_cfg.get("tours", ["atp", "wta"])]
     tracked = [p.lower() for p in tennis_cfg.get("players", [])]
     include_late = tennis_cfg.get("include_late_rounds_all", False)
-    use_sackmann = tennis_cfg.get("include_sackmann_stats", True)
     late_kws = ("quarterfinal", "semifinal", "final")
-    current_year = datetime.now(timezone.utc).year
 
     items = []
     for tour in tours:
@@ -525,7 +322,6 @@ def get_tennis_items(tennis_cfg):
         if not data or "events" not in data:
             continue
 
-        sackmann_rows = fetch_sackmann_matches(tour, current_year) if use_sackmann else []
         tour_label = tour.upper()
 
         for event in data["events"]:
@@ -590,12 +386,6 @@ def get_tennis_items(tennis_cfg):
                     links = comp.get("links", [{}])
                     match_link = links[0].get("href", default_link) if links else default_link
 
-                    stats_html = ""
-                    if use_sackmann:
-                        stats_html = find_sackmann_stat_block(
-                            sackmann_rows, name1, name2, gdate
-                        )
-
                     imgs_html = ""
                     if img1:
                         imgs_html += f'<img src="{img1}" width="80" alt="{name1}"> '
@@ -611,7 +401,6 @@ def get_tennis_items(tennis_cfg):
                         f"<b>{t_name}</b> ({r_prefix}{gdate})<br>"
                         f"<b>Sieger:</b> {name1} vs. {name2}<br>"
                         f"<b>Ergebnis:</b> {score_line}"
-                        f"{stats_html}"
                     )
 
                     items.append({
@@ -629,7 +418,7 @@ def get_tennis_items(tennis_cfg):
 
 
 # ==========================================
-# 6. RSS-FEED GENERIEREN & SPEICHERN
+# 5. RSS-FEED GENERIEREN & SPEICHERN
 # ==========================================
 def build_rss_feed(config_path="config.yml"):
     base_dir = os.path.dirname(os.path.abspath(__file__))
@@ -647,8 +436,6 @@ def build_rss_feed(config_path="config.yml"):
         all_items.extend(get_player_items(player, lookback))
     if "icehl" in cfg:
         all_items.extend(get_icehl_items(cfg["icehl"]))
-    if "eliteprospects" in cfg:
-        all_items.extend(get_eliteprospects_items(cfg["eliteprospects"]))
     if "tennis" in cfg:
         all_items.extend(get_tennis_items(cfg["tennis"]))
 
@@ -663,7 +450,7 @@ def build_rss_feed(config_path="config.yml"):
     channel = ET.SubElement(rss, "channel")
     ET.SubElement(channel, "title").text = "Sports Custom Tracker (NHL, ICEHL & Tennis)"
     ET.SubElement(channel, "link").text = "https://www.nhl.com"
-    ET.SubElement(channel, "description").text = "Post-Game Ergebnisse, Spieler-Stats & Transfers"
+    ET.SubElement(channel, "description").text = "Post-Game Ergebnisse und Spieler-Stats"
 
     fallback_date = format_rss_date("2026-01-01")
     latest_pub = unique_items[0]["pubDate"] if unique_items else fallback_date
