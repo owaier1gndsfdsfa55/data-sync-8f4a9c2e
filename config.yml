@@ -27,6 +27,7 @@ players:
 # --- win2day ICE Hockey League (ICEHL) ---
 icehl:
   lookback_all_games: 10
+  default_logo: "https://ice.hockey/images/logos/ligen/ice.svg"
   star_teams:
     - "Black Wings"
   team_map:
@@ -58,6 +59,20 @@ icehl:
     "Pioneers": "Pioneers"
     "Vorarlberg": "Pioneers"
     "Innsbruck": "Innsbruck"
+  logo_map:
+    "Black Wings": "https://ice.hockey/images/teams/bwl.png"
+    "Salzburg": "https://ice.hockey/images/teams/rbs.png"
+    "KAC": "https://ice.hockey/images/teams/kac.png"
+    "Caps": "https://ice.hockey/images/teams/vic.png"
+    "99ers": "https://ice.hockey/images/teams/g99.png"
+    "VSV": "https://ice.hockey/images/teams/vsv.png"
+    "Bozen": "https://ice.hockey/images/teams/hcb.png"
+    "Pustertal": "https://ice.hockey/images/teams/pus.png"
+    "Fehérvár": "https://ice.hockey/images/teams/avs.png"
+    "Budapest": "https://ice.hockey/images/teams/ftc.png"
+    "Laibach": "https://ice.hockey/images/teams/oll.png"
+    "Pioneers": "https://ice.hockey/images/teams/pio.png"
+    "Innsbruck": "https://ice.hockey/images/teams/hci.png"
 
 # --- ATP & WTA Tennis (ESPN) ---
 tennis:
