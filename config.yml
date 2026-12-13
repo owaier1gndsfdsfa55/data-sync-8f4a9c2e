@@ -30,7 +30,6 @@ icehl:
   lookback_all_games: 10      # Anzahl der zuletzt beendeten Liga-Spiele im Feed
   include_matchdays: false    # true = fasst komplette Spieltage zusammen
   lookback_matchdays: 2
-  lookback_games: 3
   teams: []
 
 # --- ATP & WTA Tennis (ESPN) ---
@@ -44,7 +43,6 @@ tennis:
     - "Alexander Zverev"
     - "Filip Misolic"
     - "Sebastian Ofner"
-    - "Aryna Sabalenka"
     - "Iga Swiatek"
     - "Julia Grabher"
   include_late_rounds_all: true   # true = zeigt ab Viertelfinale (QF, SF, F) alle Matches
