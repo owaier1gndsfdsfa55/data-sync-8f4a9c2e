@@ -1,16 +1,24 @@
-season: "20262027"
-game_type: 2          # 2 = Regular Season, 3 = Playoffs
 lookback_games: 3     # Anzahl der letzten Spiele pro Team/Spieler
-output_file: "feed-7d3e91b4a6c2.xml"
+output_file: "feed-7d3e91b4a6c2.xml" # <-- Hier deinen eigenen XML-Dateinamen belassen!
 
 teams:
-  - name: "Minnesota Wild"
-    abbrev: "MIN"
-  - name: "Detroit Red Wings"
-    abbrev: "DET"
+  - name: "Vegas Golden Knights"
+    abbrev: "VGK"
 
 players:
   - name: "Marco Rossi"
     id: 8482079
+  - name: "Gregor Biber"
+    id: 8484950
+  - name: "Macklin Celebrini"
+    id: 8484801
+  - name: "Cale Makar"
+    id: 8480069
+  - name: "Rasmus Dahlin"
+    id: 8480839
+  - name: "David Reinbacher"
+    id: 8484145
   - name: "Marco Kasper"
     id: 8483464
+  - name: "Connor McDavid"
+    id: 8478402
