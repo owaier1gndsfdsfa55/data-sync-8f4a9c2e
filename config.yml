@@ -1,6 +1,7 @@
-lookback_games: 3     # Anzahl der letzten Spiele pro Team/Spieler
+lookback_games: 3     # Anzahl der letzten Spiele pro NHL-Team/Spieler
 output_file: "feed-7d3e91b4a6c2.xml" # <-- Hier deinen eigenen XML-Dateinamen belassen!
 
+# --- NHL ---
 teams:
   - name: "Vegas Golden Knights"
     abbrev: "VGK"
@@ -22,3 +23,41 @@ players:
     id: 8483464
   - name: "Connor McDavid"
     id: 8478402
+
+# --- win2day ICE Hockey League (ICEHL) ---
+icehl:
+  include_all_games: true     # true = jedes beendete ICEHL-Spiel einzeln nach Spielende
+  lookback_all_games: 10      # Anzahl der zuletzt beendeten Liga-Spiele im Feed
+  include_matchdays: false    # true = fasst komplette Spieltage zusammen
+  lookback_matchdays: 2
+  lookback_games: 3
+  teams:
+    - name: "Steinbach Black Wings Linz"
+      shortcut: "BWL"
+
+# --- Elite Prospects Transfers & Rumours ---
+eliteprospects:
+  lookback_items: 5
+  only_rumours: false         # true = nur Gerüchte ("Rumour"); false = Gerüchte + bestätigte Transfers
+  team_feeds:
+    - name: "Black Wings Linz"
+      team_id: 148
+  rumour_keywords:
+    - "Black Wings Linz"
+
+# --- ATP & WTA Tennis ---
+tennis:
+  tours:
+    - "atp"
+    - "wta"
+  include_sackmann_stats: true    # Lädt Match-Stats (Asse, 1st Serve %, Breakpoints) aus Tennis Abstract CSVs, sobald verfügbar
+  players:
+    - "Jannik Sinner"
+    - "Carlos Alcaraz"
+    - "Alexander Zverev"
+    - "Filip Misolic"
+    - "Sebastian Ofner"
+    - "Aryna Sabalenka"
+    - "Iga Swiatek"
+    - "Julia Grabher"
+  include_late_rounds_all: true   # true = zeigt ab Viertelfinale (QF, SF, F) alle Matches
