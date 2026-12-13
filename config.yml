@@ -31,9 +31,7 @@ icehl:
   include_matchdays: false    # true = fasst komplette Spieltage zusammen
   lookback_matchdays: 2
   lookback_games: 3
-  teams:
-    - name: "Steinbach Black Wings Linz"
-      shortcut: "BWL"
+  teams: []
 
 # --- ATP & WTA Tennis (ESPN) ---
 tennis:
