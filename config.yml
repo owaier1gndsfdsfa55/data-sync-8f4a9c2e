@@ -60,7 +60,19 @@ icehl:
     "Vorarlberg": "Pioneers"
     "Innsbruck": "Innsbruck"
   logo_map:
-    "Black Wings": "https://www.blackwings.at/media/logo-black-wings-linz.svg"
+    "Black Wings": "https://ice.hockey/images/logos/teams/BWL.svg"
+    "Salzburg": "https://ice.hockey/images/logos/teams/RBS.svg"
+    "KAC": "https://ice.hockey/images/logos/teams/KAC.svg"
+    "Caps": "https://ice.hockey/images/logos/teams/VIC.svg"
+    "99ers": "https://ice.hockey/images/logos/teams/G99.svg"
+    "VSV": "https://ice.hockey/images/logos/teams/VSV.svg"
+    "Bozen": "https://ice.hockey/images/logos/teams/HCB.svg"
+    "Pustertal": "https://ice.hockey/images/logos/teams/PUS.svg"
+    "Fehérvár": "https://ice.hockey/images/logos/teams/AVS.svg"
+    "Budapest": "https://ice.hockey/images/logos/teams/FTC.svg"
+    "Laibach": "https://ice.hockey/images/logos/teams/OLL.svg"
+    "Pioneers": "https://ice.hockey/images/logos/teams/PIV.svg"
+    "Innsbruck": "https://ice.hockey/images/logos/teams/HCI.svg"
 
 # --- ATP & WTA Tennis (ESPN) ---
 tennis:
