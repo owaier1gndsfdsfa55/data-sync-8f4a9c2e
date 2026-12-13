@@ -189,7 +189,6 @@ def get_icehl_items(icehl_cfg):
     items = []
     team_lookback = icehl_cfg.get("lookback_games", 3)
 
-    # 3a. Ausgewählte ICEHL-Teams
     for t_cfg in icehl_cfg.get("teams", []):
         sc = t_cfg["shortcut"].upper()
         t_name = t_cfg["name"]
@@ -221,7 +220,6 @@ def get_icehl_items(icehl_cfg):
                 "sort_date": m.get("start_date", gdate)
             })
 
-    # 3b. Komplette ICEHL-Spieltage
     if icehl_cfg.get("include_matchdays", False):
         by_date = defaultdict(list)
         for m in matches:
@@ -262,7 +260,6 @@ def get_icehl_items(icehl_cfg):
                 "sort_date": d
             })
 
-    # 3c. Alle beendeten ICEHL-Spiele einzeln
     if icehl_cfg.get("include_all_games", False):
         all_lookback = icehl_cfg.get("lookback_all_games", 10)
         for m in finished[:all_lookback]:
@@ -431,103 +428,4 @@ def find_sackmann_stat_block(sackmann_rows, winner_name, loser_name, match_date_
         rw = normalize_tennis_name(row.get("winner_name", ""))
         rl = normalize_tennis_name(row.get("loser_name", ""))
 
-        if not (w_last and l_last and w_last in rw and l_last in rl):
-            continue
-
-        t_date_raw = row.get("tourney_date", "")
-        if target_dt and len(t_date_raw) == 8:
-            try:
-                t_dt = datetime.strptime(t_date_raw, "%Y%m%d")
-                diff_days = (target_dt - t_dt).days
-                if diff_days < -2 or diff_days > 16:
-                    continue
-            except Exception:
-                pass
-
-        def calc_pct(num_str, den_str):
-            try:
-                num, den = float(num_str), float(den_str)
-                return f"{round((num / den) * 100)}% ({int(num)}/{int(den)})" if den > 0 else "-"
-            except Exception:
-                return "-"
-
-        w_ace = row.get("w_ace", "-")
-        l_ace = row.get("l_ace", "-")
-        w_df = row.get("w_df", "-")
-        l_df = row.get("l_df", "-")
-
-        w_1st_in = calc_pct(row.get("w_1stIn"), row.get("w_svpt"))
-        l_1st_in = calc_pct(row.get("l_1stIn"), row.get("l_svpt"))
-
-        w_1st_won = calc_pct(row.get("w_1stWon"), row.get("w_1stIn"))
-        l_1st_won = calc_pct(row.get("l_1stWon"), row.get("l_1stIn"))
-
-        w_bp = calc_pct(row.get("w_bpSaved"), row.get("w_bpFaced"))
-        l_bp = calc_pct(row.get("l_bpSaved"), row.get("l_bpFaced"))
-
-        mins = row.get("minutes", "")
-        dur_str = f" | Dauer: {mins} Min." if mins and mins.isdigit() else ""
-        surface = row.get("surface", "")
-        surf_str = f"Belag: {surface}" if surface else ""
-
-        return (
-            f"<br><br><b>Match-Statistiken (Tennis Abstract):</b>"
-            f"{' (' + surf_str + dur_str + ')' if (surf_str or dur_str) else ''}<br>"
-            f"• <b>Asse:</b> {winner_name} {w_ace} – {l_ace} {loser_name}<br>"
-            f"• <b>Doppelfehler:</b> {winner_name} {w_df} – {l_df} {loser_name}<br>"
-            f"• <b>1. Aufschlag im Feld:</b> {w_1st_in} vs. {l_1st_in}<br>"
-            f"• <b>Punkte bei 1. Aufschlag:</b> {w_1st_won} vs. {l_1st_won}<br>"
-            f"• <b>Abgewehrte Breakbälle:</b> {w_bp} vs. {l_bp}"
-        )
-
-    return ""
-
-
-def get_tennis_items(tennis_cfg):
-    if not tennis_cfg:
-        return []
-
-    tours = [t.lower() for t in tennis_cfg.get("tours", ["atp", "wta"])]
-    tracked_players = [p.lower() for p in tennis_cfg.get("players", [])]
-    include_late = tennis_cfg.get("include_late_rounds_all", False)
-    use_sackmann = tennis_cfg.get("include_sackmann_stats", True)
-    late_round_keywords = ("quarterfinal", "semifinal", "final")
-    current_year = datetime.now(timezone.utc).year
-
-    items = []
-    for tour in tours:
-        url = f"https://site.api.espn.com/apis/site/v2/sports/tennis/{tour}/scoreboard"
-        data = fetch_json(url)
-        if not data or "events" not in data:
-            continue
-
-        sackmann_rows = fetch_sackmann_matches(tour, current_year) if use_sackmann else []
-        tour_label = tour.upper()
-
-        for event in data["events"]:
-            tournament_name = event.get("name", tour_label)
-            for grouping in event.get("groupings", []):
-                for comp in grouping.get("competitions", []):
-                    status_type = comp.get("status", {}).get("type", {})
-                    if not status_type.get("completed", False):
-                        continue
-
-                    competitors = comp.get("competitors", [])
-                    if len(competitors) < 2:
-                        continue
-
-                    competitors.sort(key=lambda c: not c.get("winner", False))
-                    p1, p2 = competitors[0], competitors[1]
-
-                    a1 = p1.get("athlete", {})
-                    a2 = p2.get("athlete", {})
-                    name1 = a1.get("displayName", "Player 1")
-                    name2 = a2.get("displayName", "Player 2")
-                    round_name = comp.get("round", {}).get("displayName", "")
-
-                    is_tracked = any(
-                        tp in name1.lower() or tp in name2.lower()
-                        for tp in tracked_players
-                    )
-                    is_late_round = include_late and any(
-                        kw in round_name.lower() for kw in late_round
+        if not (w_last and l_last and w_last in rw and l_last
