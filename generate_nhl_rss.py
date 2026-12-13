@@ -184,46 +184,31 @@ def parse_icehl_score_line(m):
     sc_dict = res.get("score") if isinstance(res.get("score"), dict) else {}
     fin_dict = sc_dict.get("final") if isinstance(sc_dict.get("final"), dict) else sc_dict
 
-    sh = first_val(
-        fin_dict,
-        ["home", "score_home", "home_score"],
-        first_val(res, ["final_score_home", "score_home", "home_score", "goals_home"], 0),
-    )
-    sg = first_val(
-        fin_dict,
-        ["guest", "visitor", "away", "score_guest", "guest_score"],
-        first_val(res, ["final_score_guest", "score_guest", "guest_score", "goals_guest"], 0),
-    )
+    sh = first_val(fin_dict, ["score_home", "home", "home_score"], 0)
+    sg = first_val(fin_dict, ["score_guest", "guest", "visitor", "guest_score"], 0)
 
     suffix = ""
-    if m.get("shooting") or res.get("shooting") or res.get("shootout"):
+    if m.get("shooting") or res.get("shooting"):
         suffix = " n.P."
-    elif m.get("extra_time") or res.get("extra_time") or res.get("overtime"):
+    elif m.get("extra_time") or res.get("extra_time"):
         suffix = " n.V."
 
-    # Drittelstände aus res["score"]["periods"] oder res["periods"]
-    periods_src = sc_dict.get("periods") or res.get("periods")
-    p_str = ""
-    if isinstance(periods_src, dict):
-        parts = []
-        for pk in ("1", "2", "3", "p1", "p2", "p3", "first", "second", "third"):
-            p_item = periods_src.get(pk)
-            if isinstance(p_item, dict):
-                ph = first_val(p_item, ["home", "score_home", "home_score"], 0)
-                pg = first_val(p_item, ["guest", "visitor", "away", "score_guest"], 0)
-                parts.append(f"{ph}:{pg}")
-        if len(parts) >= 3:
-            p_str = f" ({', '.join(parts[:3])})"
-    elif isinstance(periods_src, list) and len(periods_src) >= 3:
-        parts = []
-        for p_item in periods_src[:3]:
-            if isinstance(p_item, dict):
-                ph = first_val(p_item, ["home", "score_home", "home_score"], 0)
-                pg = first_val(p_item, ["guest", "visitor", "away", "score_guest"], 0)
-                parts.append(f"{ph}:{pg}")
-        if len(parts) == 3:
-            p_str = f" ({', '.join(parts)})"
+    parts = []
+    for pk in ("first_period", "second_period", "third_period"):
+        p_item = sc_dict.get(pk)
+        if isinstance(p_item, dict):
+            ph = first_val(p_item, ["score_home", "home"], 0)
+            pg = first_val(p_item, ["score_guest", "guest"], 0)
+            parts.append(f"{ph}:{pg}")
 
+    ot_item = sc_dict.get("overtime")
+    if isinstance(ot_item, dict) and res.get("extra_time") and not res.get("shooting"):
+        oh = first_val(ot_item, ["score_home", "home"], 0)
+        og = first_val(ot_item, ["score_guest", "guest"], 0)
+        if oh or og:
+            parts.append(f"OT {oh}:{og}")
+
+    p_str = f" ({', '.join(parts)})" if len(parts) >= 3 else ""
     return f"{home_name} {sh}:{sg}{suffix} {guest_name}{p_str}"
 
 
@@ -251,8 +236,6 @@ def get_icehl_items(icehl_cfg):
         reverse=True
     )
     print(f"ICEHL: {len(matches)} Spiele geladen, {len(finished)} beendet.")
-    if finished:
-        print("ICEHL results:", json.dumps(finished[0].get("results"), ensure_ascii=False))
 
     items = []
     team_lookback = icehl_cfg.get("lookback_games", 3)
