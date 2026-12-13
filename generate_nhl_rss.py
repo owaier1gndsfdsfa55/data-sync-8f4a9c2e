@@ -185,40 +185,64 @@ def extract_team_info(m, side):
     for p in prefixes:
         sub = m.get(p)
         if isinstance(sub, dict):
-            name = name or first_val(sub, ["name", "full_name", "team_name", "shortcut"])
-            shortcut = shortcut or first_val(sub, ["shortcut", "short_name", "abbr"])
+            name = name or first_val(
+                sub, ["name", "full_name", "team_name", "shortcut"]
+            )
+            shortcut = shortcut or first_val(
+                sub, ["shortcut", "short_name", "abbr"]
+            )
             if score is None:
                 score = first_val(sub, ["score", "goals", "final_score"])
 
         name = name or first_val(m, [f"{p}_name", f"{p}_team_name"])
         shortcut = shortcut or first_val(m, [f"{p}_shortcut", f"{p}_abbr"])
         if score is None:
-            score = first_val(m, [f"final_score_{p}", f"score_{p}", f"{p}_score", f"goals_{p}"])
+            score = first_val(
+                m, [f"final_score_{p}", f"score_{p}", f"{p}_score", f"goals_{p}"]
+            )
 
-    # Scores aus "results" (Hokejový zápis Standard-Container)
     res = m.get("results")
     if isinstance(res, dict) and score is None:
-        # 1. Direkt in results (z.B. final_score_home, score_home, home_score)
         for p in prefixes:
-            val = first_val(res, [f"final_score_{p}", f"score_{p}", f"{p}_score", f"goals_{p}", p])
-            if isinstance(val, (int, float, str)):
-                score = val
+            val = first_val(
+                res,
+                [
+                    f"final_score_{p}",
+                    f"{p}_final_score",
+                    f"score_{p}",
+                    f"{p}_score",
+                    f"goals_{p}",
+                    f"{p}_goals",
+                    f"result_{p}",
+                    f"{p}_result",
+                    p,
+                ],
+            )
+            if isinstance(val, (int, float, str)) and str(val).isdigit():
+                score = int(val)
                 break
             elif isinstance(val, dict):
-                score = first_val(val, ["final", "score", "goals", "total"])
-                if score is not None:
+                sub_val = first_val(
+                    val, ["final", "score", "goals", "total", "value"]
+                )
+                if sub_val is not None:
+                    score = sub_val
                     break
 
-        # 2. Falls in results unter "final_score": {"home": X, "guest": Y}
         if score is None:
-            for sub_key in ("final_score", "score", "total"):
+            sub_keys = ("final_score", "final", "score", "scores", "result", "total")
+            for sub_key in sub_keys:
                 sub_sc = res.get(sub_key)
                 if isinstance(sub_sc, dict):
                     for p in prefixes:
-                        val = first_val(sub_sc, [p, f"{p}_score"])
+                        val = first_val(
+                            sub_sc, [p, f"{p}_score", f"final_{p}", f"goals_{p}"]
+                        )
                         if val is not None:
                             score = val
                             break
+                if score is not None:
+                    break
 
     label = name or shortcut or ("Home" if side == "home" else "Guest")
     return label, (shortcut or ""), (score if score is not None else 0)
@@ -236,13 +260,18 @@ def format_icehl_score_line(m):
         suffix = " n.V."
 
     p1h = first_val(res, ["first_period_score_home", "p1_home"])
-    p1g = first_val(res, ["first_period_score_guest", "first_period_score_visitor", "p1_guest"])
+    p1g = first_val(
+        res, ["first_period_score_guest", "first_period_score_visitor", "p1_guest"]
+    )
     p2h = first_val(res, ["second_period_score_home", "p2_home"])
-    p2g = first_val(res, ["second_period_score_guest", "second_period_score_visitor", "p2_guest"])
+    p2g = first_val(
+        res, ["second_period_score_guest", "second_period_score_visitor", "p2_guest"]
+    )
     p3h = first_val(res, ["third_period_score_home", "p3_home"])
-    p3g = first_val(res, ["third_period_score_guest", "third_period_score_visitor", "p3_guest"])
+    p3g = first_val(
+        res, ["third_period_score_guest", "third_period_score_visitor", "p3_guest"]
+    )
 
-    # Falls Perioden als Liste in res["periods"] liegen: [{"home": 1, "guest": 0}, ...]
     periods = ""
     if None not in (p1h, p1g, p2h, p2g, p3h, p3g):
         periods = f" ({p1h}:{p1g}, {p2h}:{p2g}, {p3h}:{p3g})"
@@ -251,7 +280,9 @@ def format_icehl_score_line(m):
         for p in res["periods"][:3]:
             if isinstance(p, dict):
                 ph = first_val(p, ["home", "home_score", "score_home"], 0)
-                pg = first_val(p, ["guest", "visitor", "guest_score", "score_guest"], 0)
+                pg = first_val(
+                    p, ["guest", "visitor", "guest_score", "score_guest"], 0
+                )
                 p_parts.append(f"{ph}:{pg}")
         if len(p_parts) == 3:
             periods = f" ({', '.join(p_parts)})"
@@ -310,7 +341,7 @@ def get_icehl_items(icehl_cfg):
 
             hl_url = m.get("highlights")
             hl_html = f'<br><a href="{hl_url}">Video-Highlights</a>' if hl_url else ""
-            detail_url = f"https://www.ice.hockey/spiele-ergebnisse/spiel-detail?gameId={mid}"
+            detail_url = f"https://www.ice.hockey/spiele-ergebnisse/spielcenter?gameId={mid}"
             link_url = hl_url if hl_url else detail_url
 
             items.append({
@@ -384,7 +415,7 @@ def get_icehl_items(icehl_cfg):
 
             hl_url = m.get("highlights")
             hl_html = f'<br><a href="{hl_url}">Video-Highlights</a>' if hl_url else ""
-            detail_url = f"https://www.ice.hockey/spiele-ergebnisse/spiel-detail?gameId={mid}"
+            detail_url = f"https://www.ice.hockey/spiele-ergebnisse/spielcenter?gameId={mid}"
             link_url = hl_url if hl_url else detail_url
 
             items.append({
