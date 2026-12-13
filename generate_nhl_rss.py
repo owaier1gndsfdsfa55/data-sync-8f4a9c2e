@@ -5,7 +5,6 @@ import os
 import xml.etree.ElementTree as ET
 from datetime import datetime, timezone
 from email.utils import format_datetime
-from collections import defaultdict
 
 
 def fetch_json(url):
@@ -175,10 +174,15 @@ def first_val(d, keys, default=None):
     return default
 
 
-def fetch_icehl_match_detail(mid):
+def fetch_icehl_match_detail(mid, season_year):
     base_s3 = "https://s3.eu-west-1.amazonaws.com/icehl.hokejovyzapis.cz"
-    for fname in ("match.json", "game.json", "boxscore.json"):
-        url = f"{base_s3}/matches/{mid}/{fname}"
+    urls = [
+        f"{base_s3}/matches/{season_year}/{mid}/match.json",
+        f"{base_s3}/matches/{mid}/match.json",
+        f"{base_s3}/matches/{season_year}/{mid}/game.json",
+        f"{base_s3}/matches/{mid}/game.json",
+    ]
+    for url in urls:
         try:
             req = urllib.request.Request(url, headers={"User-Agent": "Mozilla/5.0"})
             with urllib.request.urlopen(req, timeout=8) as resp:
@@ -189,7 +193,6 @@ def fetch_icehl_match_detail(mid):
 
 
 def extract_icehl_detail_stats(m, detail):
-    # Liest Score, Drittel, Torschützen & Schüsse aus match.json (oder m["results"])
     src = detail if isinstance(detail, dict) else m
     res = src.get("results") if isinstance(src.get("results"), dict) else src
 
@@ -198,7 +201,6 @@ def extract_icehl_detail_stats(m, detail):
     home_name = home_obj.get("name", "Home")
     guest_name = guest_obj.get("name", "Guest")
 
-    # Endstand aus Detail-JSON oder results
     sh = first_val(
         res,
         ["final_score_home", "home_score", "score_home", "goals_home"],
@@ -210,7 +212,6 @@ def extract_icehl_detail_stats(m, detail):
         first_val(src.get("guest", {}), ["score", "goals"], None),
     )
 
-    # Falls Tore nur als Goal-Events-Liste vorhanden sind -> Tore zählen
     goals_list = first_val(src, ["goals", "goal_events", "events"], None)
     if (sh is None or sg is None) and isinstance(goals_list, list):
         h_id = home_obj.get("id")
@@ -242,7 +243,6 @@ def extract_icehl_detail_stats(m, detail):
     elif m.get("extra_time") or res.get("extra_time") or res.get("overtime"):
         suffix = " n.V."
 
-    # Drittelstände
     p_str = ""
     if isinstance(res.get("periods"), list) and len(res["periods"]) >= 3:
         parts = []
@@ -256,16 +256,13 @@ def extract_icehl_detail_stats(m, detail):
 
     score_line = f"{home_name} {sh}:{sg}{suffix} {guest_name}{p_str}"
 
-    # Detail-Statistiken für den Textkörper aufbereiten
     stat_lines = []
     if isinstance(detail, dict):
-        # Schüsse aufs Tor
         sog_h = first_val(res, ["shots_home", "sog_home", "shots_on_goal_home"])
         sog_g = first_val(res, ["shots_guest", "sog_guest", "shots_on_goal_guest"])
         if sog_h is not None and sog_g is not None:
             stat_lines.append(f"<b>Torschüsse:</b> {sog_h} : {sog_g}")
 
-        # Torschützenliste
         if isinstance(goals_list, list) and goals_list:
             g_texts = []
             for ev in goals_list:
@@ -315,20 +312,22 @@ def get_icehl_items(icehl_cfg):
     detail_cache = {}
     sample_logged = False
 
-    def get_detail_cached(mid):
+    def get_detail_cached(mid, s_year):
         nonlocal sample_logged
         if mid not in detail_cache:
-            det = fetch_icehl_match_detail(mid)
+            det = fetch_icehl_match_detail(mid, s_year)
             detail_cache[mid] = det
-            if det and not sample_logged:
+            if not sample_logged:
                 sample_logged = True
-                print("ICEHL Detail-Keys:", list(det.keys()))
+                if det:
+                    print("ICEHL Detail-JSON:", json.dumps(det, ensure_ascii=False)[:700])
+                else:
+                    print("ICEHL Detail-JSON nicht unter Standard-Pfaden gefunden.")
         return detail_cache[mid]
 
     items = []
     team_lookback = icehl_cfg.get("lookback_games", 3)
 
-    # 3a. Optionale Team-Filter
     for t_cfg in icehl_cfg.get("teams", []):
         sc = str(t_cfg.get("shortcut", "")).upper()
         t_name = t_cfg["name"]
@@ -345,11 +344,12 @@ def get_icehl_items(icehl_cfg):
 
         for m in team_matches[:team_lookback]:
             mid = first_val(m, ["id", "match_id"], "0")
+            s_year = m.get("season", year)
             sdate = str(first_val(m, ["start_date", "date"], "2026-01-01"))
             gdate = sdate.split(" ")[0].split("T")[0]
             round_str = str(m.get("round", "")).lstrip("\ufeff")
 
-            det = get_detail_cached(mid)
+            det = get_detail_cached(mid, s_year)
             score_line, stats_html = extract_icehl_detail_stats(m, det)
 
             hl_url = m.get("highlights")
@@ -371,16 +371,16 @@ def get_icehl_items(icehl_cfg):
                 "sort_date": sdate
             })
 
-    # 3b. Alle beendeten ICEHL-Spiele einzeln
     if icehl_cfg.get("include_all_games", False):
         all_lookback = icehl_cfg.get("lookback_all_games", 10)
         for m in finished[:all_lookback]:
             mid = first_val(m, ["id", "match_id"], "0")
+            s_year = m.get("season", year)
             sdate = str(first_val(m, ["start_date", "date"], "2026-01-01"))
             gdate = sdate.split(" ")[0].split("T")[0]
             round_str = str(m.get("round", "")).lstrip("\ufeff")
 
-            det = get_detail_cached(mid)
+            det = get_detail_cached(mid, s_year)
             score_line, stats_html = extract_icehl_detail_stats(m, det)
 
             hl_url = m.get("highlights")
