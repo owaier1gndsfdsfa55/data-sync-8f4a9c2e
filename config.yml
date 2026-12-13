@@ -1,5 +1,5 @@
 lookback_games: 3     # Anzahl der letzten Spiele pro NHL-Team/Spieler
-output_file: "feed-7d3e91b4a6c2.xml" # <-- Hier deinen eigenen XML-Dateinamen belassen!
+output_file: "feed-7d3e91b4a6c2.xml"
 
 # --- NHL ---
 teams:
@@ -26,27 +26,38 @@ players:
 
 # --- win2day ICE Hockey League (ICEHL) ---
 icehl:
-  include_all_games: true     # true = jedes beendete ICEHL-Spiel einzeln nach Spielende
-  lookback_all_games: 10      # Anzahl der zuletzt beendeten Liga-Spiele im Feed
-  include_matchdays: false    # true = fasst komplette Spieltage zusammen
-  lookback_matchdays: 2
-  teams: []
+  lookback_all_games: 10
   star_teams:
-    - "BWL"
+    - "Black Wings"
   team_map:
-    "Black Wings": "BWL"
-    "Salzburg": "RBS"
+    "Black Wings": "Black Wings"
+    "Linz": "Black Wings"
+    "Salzburg": "Salzburg"
     "KAC": "KAC"
-    "Caps": "VIC"
-    "99ers": "G99"
+    "Capitals": "Caps"
+    "Vienna": "Caps"
+    "Caps": "Caps"
+    "99ers": "99ers"
+    "Graz": "99ers"
     "VSV": "VSV"
-    "Bozen": "HCB"
-    "Pustertal": "PUS"
-    "Fehérvár": "AVS"
-    "Budapest": "FTC"
-    "Laibach": "OLL"
-    "Pioneers": "PIO"
-    "Innsbruck": "HCI"
+    "Villach": "VSV"
+    "Bozen": "Bozen"
+    "Bolzano": "Bozen"
+    "Südtirol": "Bozen"
+    "Pustertal": "Pustertal"
+    "Val Pusteria": "Pustertal"
+    "Fehérvár": "Fehérvár"
+    "Fehervar": "Fehérvár"
+    "Ferencváros": "Budapest"
+    "Ferencvaros": "Budapest"
+    "FTC": "Budapest"
+    "Budapest": "Budapest"
+    "Olimpija": "Laibach"
+    "Ljubljana": "Laibach"
+    "Laibach": "Laibach"
+    "Pioneers": "Pioneers"
+    "Vorarlberg": "Pioneers"
+    "Innsbruck": "Innsbruck"
 
 # --- ATP & WTA Tennis (ESPN) ---
 tennis:
@@ -61,4 +72,4 @@ tennis:
     - "Sebastian Ofner"
     - "Iga Swiatek"
     - "Julia Grabher"
-  include_late_rounds_all: true   # true = zeigt ab Viertelfinale (QF, SF, F) alle Matches
+  include_late_rounds_all: true
