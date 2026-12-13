@@ -35,5 +35,5 @@ jobs:
             git commit -m "Update feed"
             git push
           else
-            echo "Keine neuen Spiele - kein Commit nötig."
+            echo "Keine neuen Ergebnisse - kein Commit nötig."
           fi
