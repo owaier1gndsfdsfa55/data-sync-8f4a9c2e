@@ -17,6 +17,19 @@ def fetch_json(url):
         return None
 
 
+def url_exists(url):
+    if not url:
+        return False
+    try:
+        req = urllib.request.Request(
+            url, method="HEAD", headers={"User-Agent": "Mozilla/5.0"}
+        )
+        with urllib.request.urlopen(req, timeout=6) as resp:
+            return resp.status == 200
+    except Exception:
+        return False
+
+
 def format_rss_date(date_str):
     clean_date = str(date_str).split(" ")[0].split("T")[0]
     dt = datetime.strptime(clean_date, "%Y-%m-%d")
@@ -215,6 +228,16 @@ def resolve_icehl_team_code(team_obj, team_map):
 
 
 def resolve_icehl_team_logo(team_obj, mapped_name, logo_map):
+    base_s3 = "https://s3.eu-west-1.amazonaws.com/icehl.hokejovyzapis.cz"
+
+    # 1. Explizite URLs aus deiner config.yml (mit Erreichbarkeits-Check)
+    for key, url in logo_map.items():
+        if str(key).strip().lower() == mapped_name.strip().lower():
+            clean_url = str(url).strip()
+            if clean_url and url_exists(clean_url):
+                return clean_url
+
+    # 2. Direktes Logo-Feld aus dem ICEHL-JSON
     if isinstance(team_obj, dict):
         raw_logo = first_val(
             team_obj, ["logo", "image", "logo_url", "img", "icon"], ""
@@ -223,16 +246,24 @@ def resolve_icehl_team_logo(team_obj, mapped_name, logo_map):
             raw_logo = first_val(raw_logo, ["url", "src", "path"], "")
         raw_logo = str(raw_logo).strip()
         if raw_logo:
-            if raw_logo.startswith("http://") or raw_logo.startswith("https://"):
-                return raw_logo
-            if raw_logo.startswith("//"):
-                return f"https:{raw_logo}"
-            base_s3 = "https://s3.eu-west-1.amazonaws.com/icehl.hokejovyzapis.cz"
-            return f"{base_s3}/{raw_logo.lstrip('/')}"
+            full_url = (
+                raw_logo
+                if raw_logo.startswith(("http://", "https://"))
+                else f"https:{raw_logo}"
+                if raw_logo.startswith("//")
+                else f"{base_s3}/{raw_logo.lstrip('/')}"
+            )
+            if url_exists(full_url):
+                return full_url
 
-    for key, url in logo_map.items():
-        if str(key).strip().lower() == mapped_name.strip().lower():
-            return str(url).strip()
+        # 3. Fallback über API-Kürzel auf ice.hockey/images/logos/teams/<SHORTCUT>.svg
+        api_short = str(
+            first_val(team_obj, ["shortcut", "short_name", "abbrev", "code"], "")
+        ).strip().upper()
+        if api_short:
+            candidate = f"https://ice.hockey/images/logos/teams/{api_short}.svg"
+            if url_exists(candidate):
+                return candidate
 
     return None
 
@@ -253,8 +284,6 @@ def parse_icehl_match(m, team_map, logo_map):
 
     sh = int(first_val(fin_dict, ["score_home", "home", "home_score"], 0))
     sg = int(first_val(fin_dict, ["score_guest", "guest", "visitor", "guest_score"], 0))
-
-    winner_logo = guest_logo if sg > sh else home_logo
 
     suffix = ""
     if m.get("shooting") or res.get("shooting"):
@@ -279,7 +308,7 @@ def parse_icehl_match(m, team_map, logo_map):
 
     headline = f"{home_code} - {guest_code} {sh}:{sg}{suffix}"
     periods_str = ", ".join(parts) if len(parts) >= 3 else ""
-    return home_code, guest_code, headline, periods_str, winner_logo
+    return home_code, guest_code, headline, periods_str, home_logo, guest_logo
 
 
 def get_icehl_items(icehl_cfg, root_cfg):
@@ -320,20 +349,23 @@ def get_icehl_items(icehl_cfg, root_cfg):
         sdate = str(first_val(m, ["start_date", "date"], "2026-01-01"))
         gdate = sdate.split(" ")[0].split("T")[0]
 
-        home_code, guest_code, headline, periods_str, winner_logo = parse_icehl_match(
+        home_code, guest_code, headline, periods_str, home_logo, guest_logo = parse_icehl_match(
             m, team_map, logo_map
         )
-        is_star = (
-            home_code.upper() in star_teams
-            or guest_code.upper() in star_teams
-        )
+
+        home_is_star = home_code.upper() in star_teams
+        guest_is_star = guest_code.upper() in star_teams
+        is_star = home_is_star or guest_is_star
         tag = "[ICEHL ★]" if is_star else "[ICEHL]"
 
-        # Variante B: Star-Spiele nutzen das Sieger-Teamlogo, alle anderen das Liga-Logo
-        if is_star:
-            final_logo = winner_logo or default_logo
+        # Star-Team-Spiele (z. B. Black Wings) erhalten immer das Logo des Star-Teams;
+        # alle anderen ICEHL-Spiele erhalten das ICEHL-Ligalogo (default_logo).
+        if home_is_star:
+            final_logo = home_logo or default_logo
+        elif guest_is_star:
+            final_logo = guest_logo or default_logo
         else:
-            final_logo = default_logo or winner_logo
+            final_logo = default_logo
 
         stats_url = f"https://www.ice.hockey/stats/spielstats?gameId={mid}"
         desc = f"Drittel: {periods_str}" if periods_str else ""
