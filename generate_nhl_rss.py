@@ -24,6 +24,19 @@ def format_rss_date(date_str):
     return format_datetime(dt)
 
 
+def guess_image_mime(url):
+    if not url:
+        return None
+    clean = url.split("?")[0].lower()
+    if clean.endswith(".svg"):
+        return "image/svg+xml"
+    if clean.endswith((".jpg", ".jpeg")):
+        return "image/jpeg"
+    if clean.endswith(".webp"):
+        return "image/webp"
+    return "image/png"
+
+
 # ==========================================
 # 1. NHL TEAMS
 # ==========================================
@@ -49,16 +62,18 @@ def get_team_items(team_cfg, lookback):
         home = g["homeTeam"]
         a_abbr = away["abbrev"]
         h_abbr = home["abbrev"]
-        score_str = f"{a_abbr} - {h_abbr} {away['score']}:{home['score']}"
+        a_score = int(away.get("score", 0))
+        h_score = int(home.get("score", 0))
+        score_str = f"{a_abbr} - {h_abbr} {a_score}:{h_score}"
 
         outcome = g.get("gameOutcome", {})
         ptype = outcome.get("lastPeriodType", "REG")
         suffix = f" ({ptype})" if ptype and ptype != "REG" else ""
 
         base_svg = "https://assets.nhle.com/logos/nhl/svg"
-        team_logo = f"{base_svg}/{abbrev}_light.svg"
         away_logo = away.get("logo", f"{base_svg}/{a_abbr}_light.svg")
         home_logo = home.get("logo", f"{base_svg}/{h_abbr}_light.svg")
+        winner_logo = away_logo if a_score > h_score else home_logo
 
         desc = (
             f'<p><img src="{away_logo}" height="48" alt="{a_abbr}"> '
@@ -72,8 +87,8 @@ def get_team_items(team_cfg, lookback):
             "title": f"[NHL ★] {score_str}{suffix}",
             "link": f"https://www.nhl.com/gamecenter/{gid}",
             "description": desc,
-            "image_url": team_logo,
-            "image_type": "image/svg+xml",
+            "image_url": winner_logo,
+            "image_type": guess_image_mime(winner_logo),
             "pubDate": format_rss_date(gdate),
             "sort_date": gdate
         })
@@ -175,34 +190,71 @@ def resolve_icehl_team_code(team_obj, team_map):
     if not isinstance(team_obj, dict):
         return "UNK"
 
-    full_name = str(team_obj.get("name", "")).strip()
+    candidates = [
+        str(team_obj.get("name", "")).strip(),
+        str(team_obj.get("full_name", "")).strip(),
+        str(team_obj.get("short_name", "")).strip(),
+        str(team_obj.get("shortcut", "")).strip(),
+    ]
+    combined = " ".join(c for c in candidates if c)
+    norm_combined = combined.lower().replace("-", " ")
+
+    for pattern, mapped_code in team_map.items():
+        norm_pat = str(pattern).lower().replace("-", " ").strip()
+        if norm_pat and norm_pat in norm_combined:
+            return str(mapped_code).strip()
+
     api_short = str(
         first_val(team_obj, ["shortcut", "short_name", "abbrev", "code"], "")
     ).strip()
-
-    full_lower = full_name.lower()
-    for pattern, mapped_code in team_map.items():
-        if str(pattern).lower() in full_lower:
-            return str(mapped_code)
-
+    full_name = candidates[0]
+    print(f"ICEHL Mapping-Hinweis: '{full_name}' (API: '{api_short}') nicht in team_map gefunden.")
     if api_short:
         return api_short
     return full_name[:3].upper() if full_name else "UNK"
 
 
-def parse_icehl_match(m, team_map):
+def resolve_icehl_team_logo(team_obj, mapped_name, logo_map):
+    if isinstance(team_obj, dict):
+        raw_logo = first_val(
+            team_obj, ["logo", "image", "logo_url", "img", "icon"], ""
+        )
+        if isinstance(raw_logo, dict):
+            raw_logo = first_val(raw_logo, ["url", "src", "path"], "")
+        raw_logo = str(raw_logo).strip()
+        if raw_logo:
+            if raw_logo.startswith("http://") or raw_logo.startswith("https://"):
+                return raw_logo
+            if raw_logo.startswith("//"):
+                return f"https:{raw_logo}"
+            base_s3 = "https://s3.eu-west-1.amazonaws.com/icehl.hokejovyzapis.cz"
+            return f"{base_s3}/{raw_logo.lstrip('/')}"
+
+    for key, url in logo_map.items():
+        if str(key).strip().lower() == mapped_name.strip().lower():
+            return str(url).strip()
+
+    return None
+
+
+def parse_icehl_match(m, team_map, logo_map):
     home_obj = m.get("home") if isinstance(m.get("home"), dict) else {}
     guest_obj = m.get("guest") if isinstance(m.get("guest"), dict) else {}
 
     home_code = resolve_icehl_team_code(home_obj, team_map)
     guest_code = resolve_icehl_team_code(guest_obj, team_map)
 
+    home_logo = resolve_icehl_team_logo(home_obj, home_code, logo_map)
+    guest_logo = resolve_icehl_team_logo(guest_obj, guest_code, logo_map)
+
     res = m.get("results") if isinstance(m.get("results"), dict) else {}
     sc_dict = res.get("score") if isinstance(res.get("score"), dict) else {}
     fin_dict = sc_dict.get("final") if isinstance(sc_dict.get("final"), dict) else sc_dict
 
-    sh = first_val(fin_dict, ["score_home", "home", "home_score"], 0)
-    sg = first_val(fin_dict, ["score_guest", "guest", "visitor", "guest_score"], 0)
+    sh = int(first_val(fin_dict, ["score_home", "home", "home_score"], 0))
+    sg = int(first_val(fin_dict, ["score_guest", "guest", "visitor", "guest_score"], 0))
+
+    winner_logo = guest_logo if sg > sh else home_logo
 
     suffix = ""
     if m.get("shooting") or res.get("shooting"):
@@ -227,10 +279,10 @@ def parse_icehl_match(m, team_map):
 
     headline = f"{home_code} - {guest_code} {sh}:{sg}{suffix}"
     periods_str = ", ".join(parts) if len(parts) >= 3 else ""
-    return home_code, guest_code, headline, periods_str
+    return home_code, guest_code, headline, periods_str, winner_logo
 
 
-def get_icehl_items(icehl_cfg):
+def get_icehl_items(icehl_cfg, root_cfg):
     if not icehl_cfg:
         return []
 
@@ -255,9 +307,12 @@ def get_icehl_items(icehl_cfg):
     )
     print(f"ICEHL: {len(matches)} Spiele geladen, {len(finished)} beendet.")
 
-    all_lookback = icehl_cfg.get("lookback_all_games", 6)
-    team_map = icehl_cfg.get("team_map") or {}
-    star_teams = {str(s).upper() for s in (icehl_cfg.get("star_teams") or [])}
+    all_lookback = icehl_cfg.get("lookback_all_games", 10)
+    team_map = icehl_cfg.get("team_map") or root_cfg.get("team_map") or {}
+    logo_map = icehl_cfg.get("logo_map") or root_cfg.get("logo_map") or {}
+    default_logo = str(icehl_cfg.get("default_logo") or "").strip() or None
+    raw_stars = icehl_cfg.get("star_teams") or root_cfg.get("star_teams") or []
+    star_teams = {str(s).upper().strip() for s in raw_stars}
 
     items = []
     for m in finished[:all_lookback]:
@@ -265,12 +320,20 @@ def get_icehl_items(icehl_cfg):
         sdate = str(first_val(m, ["start_date", "date"], "2026-01-01"))
         gdate = sdate.split(" ")[0].split("T")[0]
 
-        home_code, guest_code, headline, periods_str = parse_icehl_match(m, team_map)
+        home_code, guest_code, headline, periods_str, winner_logo = parse_icehl_match(
+            m, team_map, logo_map
+        )
         is_star = (
             home_code.upper() in star_teams
             or guest_code.upper() in star_teams
         )
         tag = "[ICEHL ★]" if is_star else "[ICEHL]"
+
+        # Variante B: Star-Spiele nutzen das Sieger-Teamlogo, alle anderen das Liga-Logo
+        if is_star:
+            final_logo = winner_logo or default_logo
+        else:
+            final_logo = default_logo or winner_logo
 
         stats_url = f"https://www.ice.hockey/stats/spielstats?gameId={mid}"
         desc = f"Drittel: {periods_str}" if periods_str else ""
@@ -280,8 +343,8 @@ def get_icehl_items(icehl_cfg):
             "title": f"{tag} {headline}",
             "link": stats_url,
             "description": desc,
-            "image_url": None,
-            "image_type": None,
+            "image_url": final_logo,
+            "image_type": guess_image_mime(final_logo),
             "pubDate": format_rss_date(gdate),
             "sort_date": sdate
         })
@@ -421,7 +484,7 @@ def build_rss_feed(config_path="config.yml"):
     for player in cfg.get("players", []):
         all_items.extend(get_player_items(player, lookback))
     if "icehl" in cfg:
-        all_items.extend(get_icehl_items(cfg["icehl"]))
+        all_items.extend(get_icehl_items(cfg["icehl"], cfg))
     if "tennis" in cfg:
         all_items.extend(get_tennis_items(cfg["tennis"]))
 
