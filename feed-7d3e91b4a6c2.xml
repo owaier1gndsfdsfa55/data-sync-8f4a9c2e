@@ -6,6 +6,22 @@
     <description>Post-Game Ergebnisse und Spieler-Stats</description>
     <lastBuildDate>Wed, 16 Dec 2026 12:00:00 +0000</lastBuildDate>
     <item>
+      <title>[ICEHL] Laibach - MHC 1:4</title>
+      <link>https://www.ice.hockey/stats/spielstats?gameId=8362</link>
+      <guid isPermaLink="false">icehl-game-8362</guid>
+      <pubDate>Wed, 16 Dec 2026 12:00:00 +0000</pubDate>
+      <description>Drittel: 0:0, 1:2, 0:2</description>
+      <enclosure url="https://ice.hockey/images/logos/ligen/ice.svg" type="image/svg+xml" length="0" />
+    </item>
+    <item>
+      <title>[ICEHL] Pioneers - Caps 5:2</title>
+      <link>https://www.ice.hockey/stats/spielstats?gameId=8363</link>
+      <guid isPermaLink="false">icehl-game-8363</guid>
+      <pubDate>Wed, 16 Dec 2026 12:00:00 +0000</pubDate>
+      <description>Drittel: 2:0, 2:1, 1:1</description>
+      <enclosure url="https://ice.hockey/images/logos/ligen/ice.svg" type="image/svg+xml" length="0" />
+    </item>
+    <item>
       <title>[ICEHL ★] 99ers - Black Wings 3:4 n.P.</title>
       <link>https://www.ice.hockey/stats/spielstats?gameId=8359</link>
       <guid isPermaLink="false">icehl-game-8359</guid>
@@ -284,14 +300,6 @@
       <enclosure url="https://assets.nhle.com/mugs/nhl/20262027/DET/8483464.png" type="image/png" length="0" />
     </item>
     <item>
-      <title>[ICEHL] Salzburg - Laibach 3:1</title>
-      <link>https://www.ice.hockey/stats/spielstats?gameId=8368</link>
-      <guid isPermaLink="false">icehl-game-8368</guid>
-      <pubDate>Thu, 10 Dec 2026 12:00:00 +0000</pubDate>
-      <description>Drittel: 1:0, 2:0, 0:1</description>
-      <enclosure url="https://ice.hockey/images/logos/ligen/ice.svg" type="image/svg+xml" length="0" />
-    </item>
-    <item>
       <title>[NHL ★] VGK - OTT 2:5</title>
       <link>https://www.nhl.com/gamecenter/2026020501</link>
       <guid isPermaLink="false">nhl-team-2026020501-VGK</guid>
@@ -338,14 +346,6 @@
       <pubDate>Tue, 08 Dec 2026 12:00:00 +0000</pubDate>
       <description>&lt;p&gt;&lt;img src="https://assets.nhle.com/mugs/nhl/20262027/COL/8480069.png" width="96" alt="Cale Makar"&gt;&lt;/p&gt;&lt;b&gt;Endergebnis (2026-12-08):&lt;/b&gt; COL - STL 2:5&lt;br&gt;&lt;b&gt;Cale Makar:&lt;/b&gt; 0 Tore, 1 Assists, 1 Punkte&lt;br&gt;&lt;b&gt;Details:&lt;/b&gt; +/- -2 | Schüsse: 4 | Eiszeit: 23:08</description>
       <enclosure url="https://assets.nhle.com/mugs/nhl/20262027/COL/8480069.png" type="image/png" length="0" />
-    </item>
-    <item>
-      <title>[ICEHL] Pustertal - Pioneers 4:2</title>
-      <link>https://www.ice.hockey/stats/spielstats?gameId=8352</link>
-      <guid isPermaLink="false">icehl-game-8352</guid>
-      <pubDate>Sun, 06 Dec 2026 12:00:00 +0000</pubDate>
-      <description>Drittel: 1:0, 0:2, 3:0</description>
-      <enclosure url="https://ice.hockey/images/logos/ligen/ice.svg" type="image/svg+xml" length="0" />
     </item>
   </channel>
 </rss>
