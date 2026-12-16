@@ -6,6 +6,14 @@
     <description>Post-Game Ergebnisse und Spieler-Stats</description>
     <lastBuildDate>Wed, 16 Dec 2026 12:00:00 +0000</lastBuildDate>
     <item>
+      <title>[ICEHL ★] 99ers - Black Wings 3:4 n.P.</title>
+      <link>https://www.ice.hockey/stats/spielstats?gameId=8359</link>
+      <guid isPermaLink="false">icehl-game-8359</guid>
+      <pubDate>Wed, 16 Dec 2026 12:00:00 +0000</pubDate>
+      <description>Drittel: 0:2, 1:1, 2:0</description>
+      <enclosure url="https://ice.hockey/images/logos/teams/BWL.svg" type="image/svg+xml" length="0" />
+    </item>
+    <item>
       <title>[WTA] Open BLS de Limoges: Player 1 def. Player 2 (6:2, 6:3)</title>
       <link>https://www.espn.com/tennis/scoreboard/_/tour/wta</link>
       <guid isPermaLink="false">tennis-wta-187581</guid>
@@ -337,14 +345,6 @@
       <guid isPermaLink="false">icehl-game-8352</guid>
       <pubDate>Sun, 06 Dec 2026 12:00:00 +0000</pubDate>
       <description>Drittel: 1:0, 0:2, 3:0</description>
-      <enclosure url="https://ice.hockey/images/logos/ligen/ice.svg" type="image/svg+xml" length="0" />
-    </item>
-    <item>
-      <title>[ICEHL] VSV - Salzburg 6:5 n.V.</title>
-      <link>https://www.ice.hockey/stats/spielstats?gameId=8348</link>
-      <guid isPermaLink="false">icehl-game-8348</guid>
-      <pubDate>Sun, 06 Dec 2026 12:00:00 +0000</pubDate>
-      <description>Drittel: 4:1, 1:2, 0:2, OT 1:0</description>
       <enclosure url="https://ice.hockey/images/logos/ligen/ice.svg" type="image/svg+xml" length="0" />
     </item>
   </channel>
