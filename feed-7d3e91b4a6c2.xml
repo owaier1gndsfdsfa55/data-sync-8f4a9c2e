@@ -4,7 +4,14 @@
     <title>Sports Custom Tracker (NHL, ICEHL &amp; Tennis)</title>
     <link>https://www.nhl.com</link>
     <description>Post-Game Ergebnisse und Spieler-Stats</description>
-    <lastBuildDate>Wed, 16 Dec 2026 12:00:00 +0000</lastBuildDate>
+    <lastBuildDate>Thu, 17 Dec 2026 12:00:00 +0000</lastBuildDate>
+    <item>
+      <title>[WTA] Open BLS de Limoges: Player 1 def. Player 2 (6:2, 2:1)</title>
+      <link>https://www.espn.com/tennis/scoreboard/_/tour/wta</link>
+      <guid isPermaLink="false">tennis-wta-187584</guid>
+      <pubDate>Thu, 17 Dec 2026 12:00:00 +0000</pubDate>
+      <description>&lt;b&gt;Open BLS de Limoges&lt;/b&gt; (Quarterfinal – 2026-12-17)&lt;br&gt;&lt;b&gt;Sieger:&lt;/b&gt; Player 1 vs. Player 2&lt;br&gt;&lt;b&gt;Ergebnis:&lt;/b&gt; 6:2, 2:1</description>
+    </item>
     <item>
       <title>[ICEHL] Pustertal - Salzburg 5:0</title>
       <link>https://www.ice.hockey/stats/spielstats?gameId=8364</link>
