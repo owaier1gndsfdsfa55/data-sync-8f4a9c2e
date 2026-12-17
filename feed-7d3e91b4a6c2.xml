@@ -62,6 +62,30 @@
       <enclosure url="https://ice.hockey/images/logos/teams/BWL.svg" type="image/svg+xml" length="0" />
     </item>
     <item>
+      <title>[NHL ★] SJS - VGK 4:3 (SO)</title>
+      <link>https://www.nhl.com/gamecenter/2026020550</link>
+      <guid isPermaLink="false">nhl-team-2026020550-VGK</guid>
+      <pubDate>Wed, 16 Dec 2026 12:00:00 +0000</pubDate>
+      <description>&lt;p&gt;&lt;img src="https://assets.nhle.com/logos/nhl/svg/SJS_light.svg" height="48" alt="SJS"&gt; &lt;img src="https://assets.nhle.com/logos/nhl/svg/VGK_light.svg" height="48" alt="VGK"&gt;&lt;/p&gt;&lt;b&gt;NHL Endergebnis (2026-12-16):&lt;/b&gt; SJS - VGK 4:3 (SO)&lt;br&gt;Spiel-ID: 2026020550</description>
+      <enclosure url="https://assets.nhle.com/logos/nhl/svg/SJS_light.svg" type="image/svg+xml" length="0" />
+    </item>
+    <item>
+      <title>Marco Rossi: 0G, 0A (0 Pkt) | VAN @ ANA (VAN - ANA 2:4)</title>
+      <link>https://www.nhl.com/gamecenter/2026020549</link>
+      <guid isPermaLink="false">nhl-player-2026020549-8482079</guid>
+      <pubDate>Wed, 16 Dec 2026 12:00:00 +0000</pubDate>
+      <description>&lt;p&gt;&lt;img src="https://assets.nhle.com/mugs/nhl/20262027/VAN/8482079.png" width="96" alt="Marco Rossi"&gt;&lt;/p&gt;&lt;b&gt;Endergebnis (2026-12-16):&lt;/b&gt; VAN - ANA 2:4&lt;br&gt;&lt;b&gt;Marco Rossi:&lt;/b&gt; 0 Tore, 0 Assists, 0 Punkte&lt;br&gt;&lt;b&gt;Details:&lt;/b&gt; +/- -2 | Schüsse: 0 | Eiszeit: 19:51</description>
+      <enclosure url="https://assets.nhle.com/mugs/nhl/20262027/VAN/8482079.png" type="image/png" length="0" />
+    </item>
+    <item>
+      <title>Cale Makar: 0G, 3A (3 Pkt) | COL vs NYI (NYI - COL 3:5)</title>
+      <link>https://www.nhl.com/gamecenter/2026020548</link>
+      <guid isPermaLink="false">nhl-player-2026020548-8480069</guid>
+      <pubDate>Wed, 16 Dec 2026 12:00:00 +0000</pubDate>
+      <description>&lt;p&gt;&lt;img src="https://assets.nhle.com/mugs/nhl/20262027/COL/8480069.png" width="96" alt="Cale Makar"&gt;&lt;/p&gt;&lt;b&gt;Endergebnis (2026-12-16):&lt;/b&gt; NYI - COL 3:5&lt;br&gt;&lt;b&gt;Cale Makar:&lt;/b&gt; 0 Tore, 3 Assists, 3 Punkte&lt;br&gt;&lt;b&gt;Details:&lt;/b&gt; +/- +2 | Schüsse: 5 | Eiszeit: 25:05</description>
+      <enclosure url="https://assets.nhle.com/mugs/nhl/20262027/COL/8480069.png" type="image/png" length="0" />
+    </item>
+    <item>
       <title>[WTA] Open BLS de Limoges: Player 1 def. Player 2 (6:2, 6:3)</title>
       <link>https://www.espn.com/tennis/scoreboard/_/tour/wta</link>
       <guid isPermaLink="false">tennis-wta-187581</guid>
@@ -308,14 +332,6 @@
       <enclosure url="https://assets.nhle.com/logos/nhl/svg/OTT_light.svg" type="image/svg+xml" length="0" />
     </item>
     <item>
-      <title>Marco Rossi: 0G, 0A (0 Pkt) | VAN vs NSH (NSH - VAN 5:1)</title>
-      <link>https://www.nhl.com/gamecenter/2026020508</link>
-      <guid isPermaLink="false">nhl-player-2026020508-8482079</guid>
-      <pubDate>Thu, 10 Dec 2026 12:00:00 +0000</pubDate>
-      <description>&lt;p&gt;&lt;img src="https://assets.nhle.com/mugs/nhl/20262027/VAN/8482079.png" width="96" alt="Marco Rossi"&gt;&lt;/p&gt;&lt;b&gt;Endergebnis (2026-12-10):&lt;/b&gt; NSH - VAN 5:1&lt;br&gt;&lt;b&gt;Marco Rossi:&lt;/b&gt; 0 Tore, 0 Assists, 0 Punkte&lt;br&gt;&lt;b&gt;Details:&lt;/b&gt; +/- -2 | Schüsse: 0 | Eiszeit: 16:06</description>
-      <enclosure url="https://assets.nhle.com/mugs/nhl/20262027/VAN/8482079.png" type="image/png" length="0" />
-    </item>
-    <item>
       <title>Connor McDavid: 2G, 1A (3 Pkt) | EDM @ BUF (EDM - BUF 3:1)</title>
       <link>https://www.nhl.com/gamecenter/2026020499</link>
       <guid isPermaLink="false">nhl-player-2026020499-8478402</guid>
@@ -330,22 +346,6 @@
       <pubDate>Wed, 09 Dec 2026 12:00:00 +0000</pubDate>
       <description>&lt;p&gt;&lt;img src="https://assets.nhle.com/mugs/nhl/20262027/SJS/8484801.png" width="96" alt="Macklin Celebrini"&gt;&lt;/p&gt;&lt;b&gt;Endergebnis (2026-12-09):&lt;/b&gt; SJS - LAK 3:6&lt;br&gt;&lt;b&gt;Macklin Celebrini:&lt;/b&gt; 0 Tore, 1 Assists, 1 Punkte&lt;br&gt;&lt;b&gt;Details:&lt;/b&gt; +/- 0 | Schüsse: 2 | Eiszeit: 17:25</description>
       <enclosure url="https://assets.nhle.com/mugs/nhl/20262027/SJS/8484801.png" type="image/png" length="0" />
-    </item>
-    <item>
-      <title>[NHL ★] VGK - MTL 5:3</title>
-      <link>https://www.nhl.com/gamecenter/2026020486</link>
-      <guid isPermaLink="false">nhl-team-2026020486-VGK</guid>
-      <pubDate>Tue, 08 Dec 2026 12:00:00 +0000</pubDate>
-      <description>&lt;p&gt;&lt;img src="https://assets.nhle.com/logos/nhl/svg/VGK_light.svg" height="48" alt="VGK"&gt; &lt;img src="https://assets.nhle.com/logos/nhl/svg/MTL_light.svg" height="48" alt="MTL"&gt;&lt;/p&gt;&lt;b&gt;NHL Endergebnis (2026-12-08):&lt;/b&gt; VGK - MTL 5:3&lt;br&gt;Spiel-ID: 2026020486</description>
-      <enclosure url="https://assets.nhle.com/logos/nhl/svg/VGK_light.svg" type="image/svg+xml" length="0" />
-    </item>
-    <item>
-      <title>Cale Makar: 0G, 1A (1 Pkt) | COL @ STL (COL - STL 2:5)</title>
-      <link>https://www.nhl.com/gamecenter/2026020491</link>
-      <guid isPermaLink="false">nhl-player-2026020491-8480069</guid>
-      <pubDate>Tue, 08 Dec 2026 12:00:00 +0000</pubDate>
-      <description>&lt;p&gt;&lt;img src="https://assets.nhle.com/mugs/nhl/20262027/COL/8480069.png" width="96" alt="Cale Makar"&gt;&lt;/p&gt;&lt;b&gt;Endergebnis (2026-12-08):&lt;/b&gt; COL - STL 2:5&lt;br&gt;&lt;b&gt;Cale Makar:&lt;/b&gt; 0 Tore, 1 Assists, 1 Punkte&lt;br&gt;&lt;b&gt;Details:&lt;/b&gt; +/- -2 | Schüsse: 4 | Eiszeit: 23:08</description>
-      <enclosure url="https://assets.nhle.com/mugs/nhl/20262027/COL/8480069.png" type="image/png" length="0" />
     </item>
   </channel>
 </rss>
