@@ -6,6 +6,14 @@
     <description>Post-Game Ergebnisse und Spieler-Stats</description>
     <lastBuildDate>Fri, 18 Dec 2026 12:00:00 +0000</lastBuildDate>
     <item>
+      <title>[ICEHL] Budapest - Pustertal 4:1</title>
+      <link>https://www.ice.hockey/stats/spielstats?gameId=8366</link>
+      <guid isPermaLink="false">icehl-game-8366</guid>
+      <pubDate>Fri, 18 Dec 2026 12:00:00 +0000</pubDate>
+      <description>Drittel: 1:0, 1:1, 2:0</description>
+      <enclosure url="https://ice.hockey/images/logos/ligen/ice.svg" type="image/svg+xml" length="0" />
+    </item>
+    <item>
       <title>[WTA] Open BLS de Limoges: Greet Minnen def. Lisa Pigato (7:5, 6:4)</title>
       <link>https://www.espn.com/tennis/scoreboard/_/tour/wta</link>
       <guid isPermaLink="false">tennis-wta-187604</guid>
@@ -39,6 +47,13 @@
       <guid isPermaLink="false">tennis-wta-187586</guid>
       <pubDate>Fri, 18 Dec 2026 12:00:00 +0000</pubDate>
       <description>&lt;b&gt;Open BLS de Limoges&lt;/b&gt; (Semifinal – 2026-12-18)&lt;br&gt;&lt;b&gt;Sieger:&lt;/b&gt; Player 1 vs. Player 2&lt;br&gt;&lt;b&gt;Ergebnis:&lt;/b&gt; 6:3, 3:6, 1:0(4)</description>
+    </item>
+    <item>
+      <title>[WTA] Open BLS de Limoges: Player 1 def. Player 2 (2:6, 6:1, 1:0(5))</title>
+      <link>https://www.espn.com/tennis/scoreboard/_/tour/wta</link>
+      <guid isPermaLink="false">tennis-wta-187585</guid>
+      <pubDate>Fri, 18 Dec 2026 12:00:00 +0000</pubDate>
+      <description>&lt;b&gt;Open BLS de Limoges&lt;/b&gt; (Semifinal – 2026-12-18)&lt;br&gt;&lt;b&gt;Sieger:&lt;/b&gt; Player 1 vs. Player 2&lt;br&gt;&lt;b&gt;Ergebnis:&lt;/b&gt; 2:6, 6:1, 1:0(5)</description>
     </item>
     <item>
       <title>Marco Kasper: 1G, 0A (1 Pkt) | DET @ WSH (DET - WSH 4:1)</title>
@@ -259,14 +274,6 @@
       <pubDate>Sun, 13 Dec 2026 12:00:00 +0000</pubDate>
       <description>Drittel: 2:1, 1:0, 3:2</description>
       <enclosure url="https://ice.hockey/images/logos/ligen/ice.svg" type="image/svg+xml" length="0" />
-    </item>
-    <item>
-      <title>[ICEHL ★] KAC - Black Wings 3:4 n.V.</title>
-      <link>https://www.ice.hockey/stats/spielstats?gameId=8357</link>
-      <guid isPermaLink="false">icehl-game-8357</guid>
-      <pubDate>Sun, 13 Dec 2026 12:00:00 +0000</pubDate>
-      <description>Drittel: 1:0, 1:1, 1:2, OT 0:1</description>
-      <enclosure url="https://ice.hockey/images/logos/teams/BWL.svg" type="image/svg+xml" length="0" />
     </item>
     <item>
       <title>[ATP] Next Gen ATP Finals: Martin Landaluce def. Darwin Blanch (4:0, 4:2, 3(4):4, 4:2)</title>
