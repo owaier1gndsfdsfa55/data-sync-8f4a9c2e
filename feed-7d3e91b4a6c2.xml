@@ -4,7 +4,14 @@
     <title>Sports Custom Tracker (NHL, ICEHL &amp; Tennis)</title>
     <link>https://www.nhl.com</link>
     <description>Post-Game Ergebnisse und Spieler-Stats</description>
-    <lastBuildDate>Sat, 19 Dec 2026 12:00:00 +0000</lastBuildDate>
+    <lastBuildDate>Sun, 20 Dec 2026 12:00:00 +0000</lastBuildDate>
+    <item>
+      <title>[WTA] Open BLS de Limoges: Player 1 def. Player 2 (6:4, 2:6, 1:0(8))</title>
+      <link>https://www.espn.com/tennis/scoreboard/_/tour/wta</link>
+      <guid isPermaLink="false">tennis-wta-187587</guid>
+      <pubDate>Sun, 20 Dec 2026 12:00:00 +0000</pubDate>
+      <description>&lt;b&gt;Open BLS de Limoges&lt;/b&gt; (Final – 2026-12-20)&lt;br&gt;&lt;b&gt;Sieger:&lt;/b&gt; Player 1 vs. Player 2&lt;br&gt;&lt;b&gt;Ergebnis:&lt;/b&gt; 6:4, 2:6, 1:0(8)</description>
+    </item>
     <item>
       <title>[ICEHL] MHC - 99ers 2:6</title>
       <link>https://www.ice.hockey/stats/spielstats?gameId=8371</link>
