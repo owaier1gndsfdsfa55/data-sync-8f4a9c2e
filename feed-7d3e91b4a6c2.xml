@@ -6,6 +6,30 @@
     <description>Post-Game Ergebnisse und Spieler-Stats</description>
     <lastBuildDate>Sun, 20 Dec 2026 12:00:00 +0000</lastBuildDate>
     <item>
+      <title>[ICEHL] Bozen - Laibach 2:5</title>
+      <link>https://www.ice.hockey/stats/spielstats?gameId=8378</link>
+      <guid isPermaLink="false">icehl-game-8378</guid>
+      <pubDate>Sun, 20 Dec 2026 12:00:00 +0000</pubDate>
+      <description>Drittel: 0:1, 1:3, 1:1</description>
+      <enclosure url="https://ice.hockey/images/logos/ligen/ice.svg" type="image/svg+xml" length="0" />
+    </item>
+    <item>
+      <title>[ICEHL] KAC - Pioneers 1:5</title>
+      <link>https://www.ice.hockey/stats/spielstats?gameId=8376</link>
+      <guid isPermaLink="false">icehl-game-8376</guid>
+      <pubDate>Sun, 20 Dec 2026 12:00:00 +0000</pubDate>
+      <description>Drittel: 0:2, 0:1, 1:2</description>
+      <enclosure url="https://ice.hockey/images/logos/ligen/ice.svg" type="image/svg+xml" length="0" />
+    </item>
+    <item>
+      <title>[ICEHL ★] Black Wings - Innsbruck 4:3 n.P.</title>
+      <link>https://www.ice.hockey/stats/spielstats?gameId=8377</link>
+      <guid isPermaLink="false">icehl-game-8377</guid>
+      <pubDate>Sun, 20 Dec 2026 12:00:00 +0000</pubDate>
+      <description>Drittel: 1:1, 0:2, 2:0</description>
+      <enclosure url="https://ice.hockey/images/logos/teams/BWL.svg" type="image/svg+xml" length="0" />
+    </item>
+    <item>
       <title>[ICEHL] MHC - 99ers 1:2 n.V.</title>
       <link>https://www.ice.hockey/stats/spielstats?gameId=8375</link>
       <guid isPermaLink="false">icehl-game-8375</guid>
@@ -111,30 +135,6 @@
       <guid isPermaLink="false">icehl-game-8369</guid>
       <pubDate>Fri, 18 Dec 2026 12:00:00 +0000</pubDate>
       <description>Drittel: 1:1, 0:0, 0:1</description>
-      <enclosure url="https://ice.hockey/images/logos/ligen/ice.svg" type="image/svg+xml" length="0" />
-    </item>
-    <item>
-      <title>[ICEHL] Fehérvár - Pioneers 6:1</title>
-      <link>https://www.ice.hockey/stats/spielstats?gameId=8370</link>
-      <guid isPermaLink="false">icehl-game-8370</guid>
-      <pubDate>Fri, 18 Dec 2026 12:00:00 +0000</pubDate>
-      <description>Drittel: 3:0, 1:1, 2:0</description>
-      <enclosure url="https://ice.hockey/images/logos/ligen/ice.svg" type="image/svg+xml" length="0" />
-    </item>
-    <item>
-      <title>[ICEHL ★] Salzburg - Black Wings 4:1</title>
-      <link>https://www.ice.hockey/stats/spielstats?gameId=8480</link>
-      <guid isPermaLink="false">icehl-game-8480</guid>
-      <pubDate>Fri, 18 Dec 2026 12:00:00 +0000</pubDate>
-      <description>Drittel: 2:0, 1:0, 1:1</description>
-      <enclosure url="https://ice.hockey/images/logos/teams/BWL.svg" type="image/svg+xml" length="0" />
-    </item>
-    <item>
-      <title>[ICEHL] Budapest - Pustertal 4:1</title>
-      <link>https://www.ice.hockey/stats/spielstats?gameId=8366</link>
-      <guid isPermaLink="false">icehl-game-8366</guid>
-      <pubDate>Fri, 18 Dec 2026 12:00:00 +0000</pubDate>
-      <description>Drittel: 1:0, 1:1, 2:0</description>
       <enclosure url="https://ice.hockey/images/logos/ligen/ice.svg" type="image/svg+xml" length="0" />
     </item>
     <item>
