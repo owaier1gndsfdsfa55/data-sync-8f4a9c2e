@@ -6,6 +6,14 @@
     <description>Post-Game Ergebnisse und Spieler-Stats</description>
     <lastBuildDate>Sun, 20 Dec 2026 12:00:00 +0000</lastBuildDate>
     <item>
+      <title>[ICEHL] Budapest - VSV 5:6</title>
+      <link>https://www.ice.hockey/stats/spielstats?gameId=8372</link>
+      <guid isPermaLink="false">icehl-game-8372</guid>
+      <pubDate>Sun, 20 Dec 2026 12:00:00 +0000</pubDate>
+      <description>Drittel: 3:0, 1:3, 1:3</description>
+      <enclosure url="https://ice.hockey/images/logos/ligen/ice.svg" type="image/svg+xml" length="0" />
+    </item>
+    <item>
       <title>[WTA] Open BLS de Limoges: Player 1 def. Player 2 (6:4, 2:6, 1:0(8))</title>
       <link>https://www.espn.com/tennis/scoreboard/_/tour/wta</link>
       <guid isPermaLink="false">tennis-wta-187587</guid>
@@ -225,14 +233,6 @@
       <guid isPermaLink="false">icehl-game-8360</guid>
       <pubDate>Wed, 16 Dec 2026 12:00:00 +0000</pubDate>
       <description>Drittel: 2:0, 1:0, 1:2</description>
-      <enclosure url="https://ice.hockey/images/logos/ligen/ice.svg" type="image/svg+xml" length="0" />
-    </item>
-    <item>
-      <title>[ICEHL] KAC - Fehérvár 7:2</title>
-      <link>https://www.ice.hockey/stats/spielstats?gameId=8361</link>
-      <guid isPermaLink="false">icehl-game-8361</guid>
-      <pubDate>Wed, 16 Dec 2026 12:00:00 +0000</pubDate>
-      <description>Drittel: 0:0, 4:1, 3:1</description>
       <enclosure url="https://ice.hockey/images/logos/ligen/ice.svg" type="image/svg+xml" length="0" />
     </item>
     <item>
