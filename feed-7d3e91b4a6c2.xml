@@ -6,12 +6,35 @@
     <description>Post-Game Ergebnisse und Spieler-Stats</description>
     <lastBuildDate>Sun, 20 Dec 2026 12:00:00 +0000</lastBuildDate>
     <item>
+      <title>[ICEHL] Fehérvár - Pustertal 1:5</title>
+      <link>https://www.ice.hockey/stats/spielstats?gameId=8373</link>
+      <guid isPermaLink="false">icehl-game-8373</guid>
+      <pubDate>Sun, 20 Dec 2026 12:00:00 +0000</pubDate>
+      <description>Drittel: 1:1, 0:4, 0:0</description>
+      <enclosure url="https://ice.hockey/images/logos/ligen/ice.svg" type="image/svg+xml" length="0" />
+    </item>
+    <item>
+      <title>[ICEHL] Caps - Salzburg 4:3</title>
+      <link>https://www.ice.hockey/stats/spielstats?gameId=8374</link>
+      <guid isPermaLink="false">icehl-game-8374</guid>
+      <pubDate>Sun, 20 Dec 2026 12:00:00 +0000</pubDate>
+      <description>Drittel: 2:1, 0:1, 2:1</description>
+      <enclosure url="https://ice.hockey/images/logos/ligen/ice.svg" type="image/svg+xml" length="0" />
+    </item>
+    <item>
       <title>[ICEHL] Budapest - VSV 5:6</title>
       <link>https://www.ice.hockey/stats/spielstats?gameId=8372</link>
       <guid isPermaLink="false">icehl-game-8372</guid>
       <pubDate>Sun, 20 Dec 2026 12:00:00 +0000</pubDate>
       <description>Drittel: 3:0, 1:3, 1:3</description>
       <enclosure url="https://ice.hockey/images/logos/ligen/ice.svg" type="image/svg+xml" length="0" />
+    </item>
+    <item>
+      <title>[WTA] Open BLS de Limoges: Ekaterina Alexandrova def. Joanna Garland (7:6(5), 4:6, 6:3)</title>
+      <link>https://www.espn.com/tennis/scoreboard/_/tour/wta</link>
+      <guid isPermaLink="false">tennis-wta-187618</guid>
+      <pubDate>Sun, 20 Dec 2026 12:00:00 +0000</pubDate>
+      <description>&lt;b&gt;Open BLS de Limoges&lt;/b&gt; (Final – 2026-12-20)&lt;br&gt;&lt;b&gt;Sieger:&lt;/b&gt; Ekaterina Alexandrova vs. Joanna Garland&lt;br&gt;&lt;b&gt;Ergebnis:&lt;/b&gt; 7:6(5), 4:6, 6:3</description>
     </item>
     <item>
       <title>[WTA] Open BLS de Limoges: Player 1 def. Player 2 (6:4, 2:6, 1:0(8))</title>
@@ -217,22 +240,6 @@
       <guid isPermaLink="false">icehl-game-8364</guid>
       <pubDate>Wed, 16 Dec 2026 12:00:00 +0000</pubDate>
       <description>Drittel: 1:0, 2:0, 2:0</description>
-      <enclosure url="https://ice.hockey/images/logos/ligen/ice.svg" type="image/svg+xml" length="0" />
-    </item>
-    <item>
-      <title>[ICEHL] Bozen - Budapest 8:5</title>
-      <link>https://www.ice.hockey/stats/spielstats?gameId=8365</link>
-      <guid isPermaLink="false">icehl-game-8365</guid>
-      <pubDate>Wed, 16 Dec 2026 12:00:00 +0000</pubDate>
-      <description>Drittel: 0:2, 4:1, 4:2</description>
-      <enclosure url="https://ice.hockey/images/logos/ligen/ice.svg" type="image/svg+xml" length="0" />
-    </item>
-    <item>
-      <title>[ICEHL] VSV - Innsbruck 4:2</title>
-      <link>https://www.ice.hockey/stats/spielstats?gameId=8360</link>
-      <guid isPermaLink="false">icehl-game-8360</guid>
-      <pubDate>Wed, 16 Dec 2026 12:00:00 +0000</pubDate>
-      <description>Drittel: 2:0, 1:0, 1:2</description>
       <enclosure url="https://ice.hockey/images/logos/ligen/ice.svg" type="image/svg+xml" length="0" />
     </item>
     <item>
