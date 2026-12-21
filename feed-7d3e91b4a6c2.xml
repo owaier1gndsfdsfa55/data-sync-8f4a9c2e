@@ -4,7 +4,15 @@
     <title>Sports Custom Tracker (NHL &amp; ICEHL)</title>
     <link>https://www.nhl.com</link>
     <description>Post-Game Ergebnisse, Spieler-Stats, Transfers und Tagesüberblick</description>
-    <lastBuildDate>Mon, 21 Dec 2026 13:25:21 +0000</lastBuildDate>
+    <lastBuildDate>Mon, 21 Dec 2026 18:08:45 +0000</lastBuildDate>
+    <item>
+      <title>Heutige ICE-HL Spiele</title>
+      <link>https://ice.hockey/saison/gamecenter</link>
+      <guid isPermaLink="false">daily-schedule-icehl-2026-12-21</guid>
+      <pubDate>Mon, 21 Dec 2026 18:08:45 +0000</pubDate>
+      <description>18:30 · 99ers - Pustertal</description>
+      <enclosure url="https://ice.hockey/images/logos/ligen/ice.svg" type="image/svg+xml" length="0" />
+    </item>
     <item>
       <title>Heutige NHL-Spiele</title>
       <link>https://www.nhl.com/scores</link>
