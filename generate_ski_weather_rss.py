@@ -187,6 +187,17 @@ def compute_confidence(model_summaries):
     return "Gering", "🔴"
 
 
+def sun_bg_color(sun_minutes):
+    if sun_minutes is None:
+        return "#E5E7EB"
+    ratio = max(0.0, min(1.0, float(sun_minutes) / 60.0))
+    # Hellgrau (#E5E7EB -> 229, 231, 235) zu Dottergelb (#F5B700 -> 245, 183, 0)
+    r = int(round(229 + (245 - 229) * ratio))
+    g = int(round(231 + (183 - 231) * ratio))
+    b = int(round(235 + (0 - 235) * ratio))
+    return f"#{r:02x}{g:02x}{b:02x}"
+
+
 def extract_hourly_rows(hourly, indices, ref_model, single_model=False):
     times = hourly.get("time", [])
     sun_s = get_model_series(hourly, "sunshine_duration", ref_model, single_model)
@@ -215,10 +226,16 @@ def extract_hourly_rows(hourly, indices, ref_model, single_model=False):
         w_str = val(winds, lambda x: f"{int(round(x))}")
         g_str = val(gusts, lambda x: f"{int(round(x))}")
         wind_combined = f"{w_str} / {g_str} km/h" if (w_str != "-" or g_str != "-") else "-"
+        sun_raw = (
+            float(sun_s[i]) / 60.0
+            if (i < len(sun_s) and sun_s[i] is not None)
+            else 0.0
+        )
 
         rows.append({
             "time": label,
             "sun_min": val(sun_s, lambda x: f"{int(round(x / 60.0))} min"),
+            "sun_raw": sun_raw,
             "cloud": val(clouds, lambda x: f"{int(round(x))} %"),
             "prob": val(p_prob, lambda x: f"{int(round(x))} %"),
             "precip": val(p_val, lambda x: f"{x:.1f} mm"),
@@ -337,12 +354,12 @@ def build_resort_item(resort, models, tz_name, forecast_hours, now_local):
     )
 
     # Modellvergleich-Tabelle
-    html_parts.append("<h3>Modell-Vergleich (Berg, nächste 24h)</h3>")
+    html_parts.append("<h3>📊 Modell-Vergleich (Berg, nächste 24h)</h3>")
     html_parts.append(
         "<table border='1' cellpadding='4' cellspacing='0'>"
-        "<tr><th>Quelle</th><th>Sonne</th><th>Regen-Wahrsch. (max)</th>"
-        "<th>Regen</th><th>Schnee</th><th>Bewölkung</th>"
-        "<th>Wind / Böen (max)</th><th>Temp (Berg)</th></tr>"
+        "<tr><th>Quelle</th><th>☀️ Sonne</th><th>💧 Wahrsch. (max)</th>"
+        "<th>💧 Regen</th><th>❄️ Schnee</th><th>☁️ Bewölkung</th>"
+        "<th>💨 Wind / Böen (max)</th><th>🌡️ Temp (Berg)</th></tr>"
     )
     for ms in berg_summaries:
         html_parts.append(
@@ -372,11 +389,11 @@ def build_resort_item(resort, models, tz_name, forecast_hours, now_local):
 
     # Berg vs. Tal Übersicht
     if ref_tal:
-        html_parts.append(f"<h3>Berg vs. Tal (Referenz: {ref_model})</h3>")
+        html_parts.append(f"<h3>⛰️ Berg vs. Tal (Referenz: {ref_model})</h3>")
         html_parts.append(
             "<table border='1' cellpadding='4' cellspacing='0'>"
-            "<tr><th>Höhe</th><th>Sonne</th><th>Niederschlag</th>"
-            "<th>Schnee</th><th>Bewölkung</th><th>Wind / Böen (max)</th><th>Temp</th></tr>"
+            "<tr><th>Höhe</th><th>☀️ Sonne</th><th>💧 Niederschlag</th>"
+            "<th>❄️ Schnee</th><th>☁️ Bewölkung</th><th>💨 Wind / Böen (max)</th><th>🌡️ Temp</th></tr>"
             f"<tr><td><b>Berg ({berg_elev} m)</b></td>"
             f"<td>{ref_berg['sun_h']:.1f} h</td>"
             f"<td>{ref_berg['precip_mm']:.1f} mm (max {int(round(ref_berg['precip_prob_max']))} %)</td>"
@@ -394,23 +411,24 @@ def build_resort_item(resort, models, tz_name, forecast_hours, now_local):
             "</table>"
         )
 
-    # Stündlicher 24h-Verlauf
+    # Stündlicher 24h-Verlauf mit Farbverlauf für Sonne Berg
     berg_rows = extract_hourly_rows(berg_hourly, indices, ref_model, single_model)
     tal_rows = extract_hourly_rows(tal_hourly, indices, ref_model, single_model) if tal_hourly else []
 
-    html_parts.append(f"<h3>24h-Stundenverlauf ({ref_model})</h3>")
+    html_parts.append(f"<h3>🕒 24h-Stundenverlauf ({ref_model})</h3>")
     html_parts.append(
         "<table border='1' cellpadding='3' cellspacing='0'>"
-        "<tr><th>Zeit</th><th>Sonne Berg</th><th>Wolken Berg</th>"
-        "<th>Regen % / mm</th><th>Schnee</th><th>Wind / Böen (Berg)</th>"
-        "<th>Temp Berg</th><th>Temp Tal</th></tr>"
+        "<tr><th>Zeit</th><th>☀️ Sonne Berg</th><th>☁️ Wolken Berg</th>"
+        "<th>💧 Regen % / mm</th><th>❄️ Schnee</th><th>💨 Wind / Böen (Berg)</th>"
+        "<th>🌡️ Temp Berg</th><th>🌡️ Temp Tal</th></tr>"
     )
     for idx, br in enumerate(berg_rows):
         t_tal = tal_rows[idx]["temp"] if idx < len(tal_rows) else "-"
+        sun_bg = sun_bg_color(br["sun_raw"])
         html_parts.append(
             f"<tr>"
             f"<td>{br['time']}</td>"
-            f"<td>{br['sun_min']}</td>"
+            f"<td bgcolor='{sun_bg}' style='background-color:{sun_bg}; color:#1f2937;'>{br['sun_min']}</td>"
             f"<td>{br['cloud']}</td>"
             f"<td>{br['prob']} / {br['precip']}</td>"
             f"<td>{br['snow']}</td>"
