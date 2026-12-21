@@ -5,8 +5,9 @@ import os
 import re
 import html as html_lib
 import xml.etree.ElementTree as ET
-from datetime import datetime, timezone
+from datetime import datetime, timezone, timedelta
 from email.utils import format_datetime
+from zoneinfo import ZoneInfo
 
 try:
     from curl_cffi import requests as cffi_requests
@@ -14,6 +15,7 @@ except ImportError:
     cffi_requests = None
 
 _URL_CACHE = {}
+VIENNA_TZ = ZoneInfo("Europe/Vienna")
 
 
 def fetch_json(url):
@@ -87,6 +89,27 @@ def format_rss_date(date_str):
     return format_datetime(dt)
 
 
+def parse_to_vienna_dt(date_str, assume_tz=timezone.utc):
+    raw = str(date_str).strip()
+    if not raw:
+        return None
+    try:
+        if raw.endswith("Z"):
+            return datetime.fromisoformat(raw.replace("Z", "+00:00")).astimezone(VIENNA_TZ)
+        if "+" in raw[10:] or "-" in raw[10:]:
+            return datetime.fromisoformat(raw).astimezone(VIENNA_TZ)
+    except ValueError:
+        pass
+
+    norm = raw.replace("T", " ").split(".")[0].strip()
+    for fmt in ("%Y-%m-%d %H:%M:%S", "%Y-%m-%d %H:%M"):
+        try:
+            return datetime.strptime(norm, fmt).replace(tzinfo=assume_tz).astimezone(VIENNA_TZ)
+        except ValueError:
+            pass
+    return None
+
+
 def guess_image_mime(url):
     if not url:
         return None
@@ -98,6 +121,175 @@ def guess_image_mime(url):
     if clean.endswith(".webp"):
         return "image/webp"
     return "image/png"
+
+
+# ==========================================
+# 0. TAGESÜBERBLICK (KOMMENDE 24h, AB 05:55 WIEN)
+# ==========================================
+def load_existing_items_by_guid(xml_path):
+    existing = {}
+    if not os.path.exists(xml_path):
+        return existing
+    try:
+        tree = ET.parse(xml_path)
+        root = tree.getroot()
+        for item_el in root.findall("./channel/item"):
+            guid_el = item_el.find("guid")
+            if guid_el is None or not guid_el.text:
+                continue
+            enc_el = item_el.find("enclosure")
+            existing[guid_el.text.strip()] = {
+                "guid": guid_el.text.strip(),
+                "title": (item_el.findtext("title") or "").strip(),
+                "link": (item_el.findtext("link") or "").strip(),
+                "description": item_el.findtext("description") or "",
+                "image_url": enc_el.get("url") if enc_el is not None else None,
+                "image_type": enc_el.get("type") if enc_el is not None else None,
+                "pubDate": (item_el.findtext("pubDate") or "").strip(),
+            }
+    except Exception as e:
+        print(f"Hinweis: Bestehendes XML konnte nicht gelesen werden ({e}).")
+    return existing
+
+
+def build_nhl_daily_schedule_item(now_vienna, guid):
+    now_utc = now_vienna.astimezone(timezone.utc)
+    cutoff_utc = now_utc + timedelta(hours=24)
+
+    games_found = []
+    seen_ids = set()
+
+    for offset_days in (0, 1):
+        d_str = (now_vienna + timedelta(days=offset_days)).strftime("%Y-%m-%d")
+        data = fetch_json(f"https://api-web.nhle.com/v1/score/{d_str}")
+        if not data or "games" not in data:
+            continue
+        for g in data["games"]:
+            gid = g.get("id")
+            if gid in seen_ids:
+                continue
+            st_utc_str = g.get("startTimeUTC")
+            dt_vienna = parse_to_vienna_dt(st_utc_str, assume_tz=timezone.utc)
+            if not dt_vienna:
+                continue
+            dt_utc = dt_vienna.astimezone(timezone.utc)
+            if now_utc <= dt_utc <= cutoff_utc:
+                seen_ids.add(gid)
+                away = g.get("awayTeam", {}).get("abbrev", "AWY")
+                home = g.get("homeTeam", {}).get("abbrev", "HOM")
+                games_found.append((dt_vienna, f"{dt_vienna.strftime('%H:%M')} · {away} @ {home}"))
+
+    games_found.sort(key=lambda x: x[0])
+
+    if not games_found:
+        return None
+
+    lines = [line for _, line in games_found]
+    desc = "<br>".join(lines)
+    sort_iso = now_vienna.astimezone(timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ")
+
+    return {
+        "guid": guid,
+        "title": "Heutige NHL-Spiele",
+        "link": "https://www.nhl.com/scores",
+        "description": desc,
+        "image_url": "https://assets.nhle.com/logos/nhl/svg/NHL_light.svg",
+        "image_type": "image/svg+xml",
+        "pubDate": format_datetime(now_vienna.astimezone(timezone.utc)),
+        "sort_date": sort_iso,
+    }
+
+
+def build_icehl_daily_schedule_item(now_vienna, guid, icehl_cfg, root_cfg):
+    now_utc = now_vienna.astimezone(timezone.utc)
+    cutoff_utc = now_utc + timedelta(hours=24)
+
+    year = get_icehl_season_start_year()
+    base_s3 = "https://s3.eu-west-1.amazonaws.com/icehl.hokejovyzapis.cz"
+    raw_data = fetch_json(f"{base_s3}/league-matches/{year}/1.json")
+    if not raw_data:
+        return None
+
+    matches = raw_data if isinstance(raw_data, list) else raw_data.get("matches", [])
+    team_map = icehl_cfg.get("team_map") or root_cfg.get("team_map") or {}
+    default_logo = str(icehl_cfg.get("default_logo") or "").strip() or None
+    raw_stars = icehl_cfg.get("star_teams") or root_cfg.get("star_teams") or []
+    star_teams = {str(s).upper().strip() for s in raw_stars}
+
+    games_found = []
+    for m in matches:
+        if is_icehl_finished(m):
+            continue
+        sdate = str(first_val(m, ["start_date", "date"], "")).strip()
+        if not sdate:
+            continue
+        dt_vienna = parse_to_vienna_dt(sdate, assume_tz=VIENNA_TZ)
+        if not dt_vienna:
+            continue
+        dt_utc = dt_vienna.astimezone(timezone.utc)
+        if now_utc <= dt_utc <= cutoff_utc:
+            home_obj = m.get("home") if isinstance(m.get("home"), dict) else {}
+            guest_obj = m.get("guest") if isinstance(m.get("guest"), dict) else {}
+            home_code = resolve_icehl_team_code(home_obj, team_map)
+            guest_code = resolve_icehl_team_code(guest_obj, team_map)
+            star_mark = " ★" if (home_code.upper() in star_teams or guest_code.upper() in star_teams) else ""
+            games_found.append(
+                (dt_vienna, f"{dt_vienna.strftime('%H:%M')} · {home_code} - {guest_code}{star_mark}")
+            )
+
+    games_found.sort(key=lambda x: x[0])
+
+    if not games_found:
+        return None
+
+    lines = [line for _, line in games_found]
+    desc = "<br>".join(lines)
+    sort_iso = now_vienna.astimezone(timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ")
+
+    return {
+        "guid": guid,
+        "title": "Heutige ICE-HL Spiele",
+        "link": "https://ice.hockey/saison/gamecenter",
+        "description": desc,
+        "image_url": default_logo,
+        "image_type": guess_image_mime(default_logo),
+        "pubDate": format_datetime(now_vienna.astimezone(timezone.utc)),
+        "sort_date": sort_iso,
+    }
+
+
+def get_daily_schedule_items(existing_by_guid, icehl_cfg, root_cfg):
+    now_vienna = datetime.now(VIENNA_TZ)
+    after_trigger = (now_vienna.hour, now_vienna.minute) >= (5, 55)
+    today_key = now_vienna.strftime("%Y-%m-%d")
+
+    nhl_guid = f"daily-schedule-nhl-{today_key}"
+    icehl_guid = f"daily-schedule-icehl-{today_key}"
+    items = []
+
+    # NHL Tagesüberblick
+    if nhl_guid in existing_by_guid:
+        kept = dict(existing_by_guid[nhl_guid])
+        kept["sort_date"] = f"{today_key}T05:55:00Z"
+        items.append(kept)
+    elif after_trigger:
+        nhl_item = build_nhl_daily_schedule_item(now_vienna, nhl_guid)
+        if nhl_item:
+            print(f"Tagesüberblick erstellt: {nhl_item['title']}")
+            items.append(nhl_item)
+
+    # ICEHL Tagesüberblick
+    if icehl_guid in existing_by_guid:
+        kept = dict(existing_by_guid[icehl_guid])
+        kept["sort_date"] = f"{today_key}T05:55:00Z"
+        items.append(kept)
+    elif after_trigger and icehl_cfg:
+        icehl_item = build_icehl_daily_schedule_item(now_vienna, icehl_guid, icehl_cfg, root_cfg)
+        if icehl_item:
+            print(f"Tagesüberblick erstellt: {icehl_item['title']}")
+            items.append(icehl_item)
+
+    return items
 
 
 # ==========================================
@@ -539,9 +731,13 @@ def build_rss_feed(config_path="config.yml"):
     with open(full_cfg_path, "r", encoding="utf-8") as f:
         cfg = yaml.safe_load(f)
 
+    out_path = os.path.join(base_dir, cfg["output_file"])
+    existing_by_guid = load_existing_items_by_guid(out_path)
     lookback = cfg.get("lookback_games", 3)
 
     all_items = []
+    all_items.extend(get_daily_schedule_items(existing_by_guid, cfg.get("icehl", {}), cfg))
+
     for team in cfg.get("teams", []):
         all_items.extend(get_team_items(team, lookback))
     for player in cfg.get("players", []):
@@ -562,7 +758,7 @@ def build_rss_feed(config_path="config.yml"):
     channel = ET.SubElement(rss, "channel")
     ET.SubElement(channel, "title").text = "Sports Custom Tracker (NHL & ICEHL)"
     ET.SubElement(channel, "link").text = "https://www.nhl.com"
-    ET.SubElement(channel, "description").text = "Post-Game Ergebnisse, Spieler-Stats und Transfers"
+    ET.SubElement(channel, "description").text = "Post-Game Ergebnisse, Spieler-Stats, Transfers und Tagesüberblick"
 
     fallback_date = format_rss_date("2026-01-01")
     latest_pub = unique_items[0]["pubDate"] if unique_items else fallback_date
@@ -588,7 +784,6 @@ def build_rss_feed(config_path="config.yml"):
     ET.indent(rss, space="  ")
     new_xml_str = ET.tostring(rss, encoding="unicode", xml_declaration=True) + "\n"
 
-    out_path = os.path.join(base_dir, cfg["output_file"])
     if os.path.exists(out_path):
         with open(out_path, "r", encoding="utf-8") as f:
             old_xml_str = f.read()
