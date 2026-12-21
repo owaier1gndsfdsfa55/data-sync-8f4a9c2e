@@ -18,7 +18,7 @@ players:
   - name: "Rasmus Dahlin"
     id: 8480839
   - name: "David Reinbacher"
-    id: 8484145
+    id: 8484220
   - name: "Marco Kasper"
     id: 8483464
   - name: "Connor McDavid"
@@ -74,17 +74,11 @@ icehl:
     "Pioneers": "https://ice.hockey/images/logos/teams/PIV.svg"
     "Innsbruck": "https://ice.hockey/images/logos/teams/HCI.svg"
 
-# --- ATP & WTA Tennis (ESPN) ---
-tennis:
-  tours:
-    - "atp"
-    - "wta"
-  players:
-    - "Jannik Sinner"
-    - "Carlos Alcaraz"
-    - "Alexander Zverev"
-    - "Filip Misolic"
-    - "Sebastian Ofner"
-    - "Iga Swiatek"
-    - "Julia Grabher"
-  include_late_rounds_all: true
+# --- EliteProspects Transfers & Rumors ---
+eliteprospects:
+  lookback_transfers: 8
+  teams:
+    - id: 148
+      slug: "black-wings-linz"
+      name: "Black Wings"
+      logo: "https://ice.hockey/images/logos/teams/BWL.svg"
