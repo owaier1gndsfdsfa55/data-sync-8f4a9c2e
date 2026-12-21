@@ -16,6 +16,9 @@ try:
 except ImportError:
     cffi_requests = None
 
+PAGES_BASE_URL = "https://owaier1gndsfdsfa55.github.io/data-sync-8f4a9c2e/"
+HTML_REPORT_FILE = "ski-weather.html"
+
 
 def fetch_json(url):
     try:
@@ -198,6 +201,17 @@ def sun_bg_color(sun_minutes):
     return f"#{r:02x}{g:02x}{b:02x}"
 
 
+def sun_unicode_badge(sun_minutes):
+    mins = int(round(float(sun_minutes or 0.0)))
+    if mins <= 0:
+        return "⬜"
+    if mins <= 15:
+        return "🟨"
+    if mins <= 40:
+        return "🟨🟨"
+    return "🟨🟨🟨"
+
+
 def extract_hourly_rows(hourly, indices, ref_model, single_model=False):
     times = hourly.get("time", [])
     sun_s = get_model_series(hourly, "sunshine_duration", ref_model, single_model)
@@ -285,7 +299,7 @@ def fetch_bergfex_comparison(url):
 
 
 # ==========================================
-# 3. RSS-ITEM PRO SKIGEBIET BAUEN
+# 3. RSS-ITEM + HTML-SEITE PRO SKIGEBIET BAUEN
 # ==========================================
 def build_resort_item(resort, models, tz_name, forecast_hours, now_local):
     name = resort["name"]
@@ -338,6 +352,8 @@ def build_resort_item(resort, models, tz_name, forecast_hours, now_local):
     precip_txt = format_precip_headline(
         ref_berg["snow_cm"], ref_berg["rain_mm"], ref_berg["precip_mm"]
     )
+    slug = re.sub(r"[^a-z0-9]+", "-", name.lower()).strip("-")
+    html_report_url = f"{PAGES_BASE_URL}{HTML_REPORT_FILE}#{slug}"
 
     title = (
         f"{star}{cat_tag}{name} ({tomorrow_str}, 24h): "
@@ -347,22 +363,22 @@ def build_resort_item(resort, models, tz_name, forecast_hours, now_local):
         f"Sicherheit: {conf_icon} {conf_label}"
     )
 
-    html_parts = []
-    html_parts.append(
+    # Gemeinsamer Kopf + Modellvergleich + Berg vs. Tal
+    common_top = []
+    common_top.append(
         f"<p><b>Prognose-Sicherheit (Modell-Vergleich):</b> {conf_icon} <b>{conf_label}</b> "
         f"(Basis: {', '.join(models)})</p>"
     )
 
-    # Modellvergleich-Tabelle
-    html_parts.append("<h3>📊 Modell-Vergleich (Berg, nächste 24h)</h3>")
-    html_parts.append(
+    common_top.append("<h3>📊 Modell-Vergleich (Berg, nächste 24h)</h3>")
+    common_top.append(
         "<table border='1' cellpadding='4' cellspacing='0'>"
         "<tr><th>Quelle</th><th>☀️ Sonne</th><th>💧 Wahrsch. (max)</th>"
         "<th>💧 Regen</th><th>❄️ Schnee</th><th>☁️ Bewölkung</th>"
         "<th>💨 Wind / Böen (max)</th><th>🌡️ Temp (Berg)</th></tr>"
     )
     for ms in berg_summaries:
-        html_parts.append(
+        common_top.append(
             f"<tr>"
             f"<td><b>{ms['model']}</b></td>"
             f"<td>{ms['sun_h']:.1f} h</td>"
@@ -378,19 +394,18 @@ def build_resort_item(resort, models, tz_name, forecast_hours, now_local):
         bf_sun = f"{bf['sun_h']} h" if "sun_h" in bf else "-"
         bf_prob = f"{bf['precip_prob']} %" if "precip_prob" in bf else "-"
         bf_mm = f"{bf['precip_mm']} mm" if "precip_mm" in bf else "-"
-        html_parts.append(
+        common_top.append(
             f"<tr>"
             f"<td><b>bergfex.at</b></td>"
             f"<td>{bf_sun}</td><td>{bf_prob}</td><td>{bf_mm}</td>"
             f"<td>-</td><td>-</td><td>-</td><td>-</td>"
             f"</tr>"
         )
-    html_parts.append("</table>")
+    common_top.append("</table>")
 
-    # Berg vs. Tal Übersicht
     if ref_tal:
-        html_parts.append(f"<h3>⛰️ Berg vs. Tal (Referenz: {ref_model})</h3>")
-        html_parts.append(
+        common_top.append(f"<h3>⛰️ Berg vs. Tal (Referenz: {ref_model})</h3>")
+        common_top.append(
             "<table border='1' cellpadding='4' cellspacing='0'>"
             "<tr><th>Höhe</th><th>☀️ Sonne</th><th>💧 Niederschlag</th>"
             "<th>❄️ Schnee</th><th>☁️ Bewölkung</th><th>💨 Wind / Böen (max)</th><th>🌡️ Temp</th></tr>"
@@ -411,24 +426,34 @@ def build_resort_item(resort, models, tz_name, forecast_hours, now_local):
             "</table>"
         )
 
-    # Stündlicher 24h-Verlauf mit Farbverlauf für Sonne Berg
     berg_rows = extract_hourly_rows(berg_hourly, indices, ref_model, single_model)
     tal_rows = extract_hourly_rows(tal_hourly, indices, ref_model, single_model) if tal_hourly else []
 
-    html_parts.append(f"<h3>🕒 24h-Stundenverlauf ({ref_model})</h3>")
-    html_parts.append(
+    # Links unten
+    links_list = [f'<a href="{html_report_url}">🎨 Farbige Browser-Ansicht öffnen</a>']
+    if bergfex_url:
+        links_list.append(f'<a href="{bergfex_url}">Bergfex Wetter</a>')
+    if resort.get("official_url"):
+        links_list.append(f'<a href="{resort["official_url"]}">Offizielle Wetterseite</a>')
+    links_html = "<p>" + " | ".join(links_list) + "</p>"
+
+    # 1) RSS-Variante (Unicode-Stufen für Capy Reader)
+    rss_parts = [
+        f'<p><a href="{html_report_url}">🎨 <b>Farbige Vollansicht im Browser öffnen</b></a></p>',
+        *common_top,
+        f"<h3>🕒 24h-Stundenverlauf ({ref_model})</h3>",
         "<table border='1' cellpadding='3' cellspacing='0'>"
         "<tr><th>Zeit</th><th>☀️ Sonne Berg</th><th>☁️ Wolken Berg</th>"
         "<th>💧 Regen % / mm</th><th>❄️ Schnee</th><th>💨 Wind / Böen (Berg)</th>"
-        "<th>🌡️ Temp Berg</th><th>🌡️ Temp Tal</th></tr>"
-    )
+        "<th>🌡️ Temp Berg</th><th>🌡️ Temp Tal</th></tr>",
+    ]
     for idx, br in enumerate(berg_rows):
         t_tal = tal_rows[idx]["temp"] if idx < len(tal_rows) else "-"
-        sun_bg = sun_bg_color(br["sun_raw"])
-        html_parts.append(
+        badge = sun_unicode_badge(br["sun_raw"])
+        rss_parts.append(
             f"<tr>"
             f"<td>{br['time']}</td>"
-            f"<td bgcolor='{sun_bg}' style='background-color:{sun_bg}; color:#1f2937;'>{br['sun_min']}</td>"
+            f"<td>{badge} {br['sun_min']}</td>"
             f"<td>{br['cloud']}</td>"
             f"<td>{br['prob']} / {br['precip']}</td>"
             f"<td>{br['snow']}</td>"
@@ -437,27 +462,159 @@ def build_resort_item(resort, models, tz_name, forecast_hours, now_local):
             f"<td>{t_tal}</td>"
             f"</tr>"
         )
-    html_parts.append("</table>")
+    rss_parts.append("</table>")
+    rss_parts.append(links_html)
 
-    links_html = []
+    # 2) Browser-HTML-Variante (echter CSS-Farbverlauf von Hellgrau bis Dottergelb)
+    html_page_parts = [
+        *common_top,
+        f"<h3>🕒 24h-Stundenverlauf ({ref_model})</h3>",
+        "<table border='1' cellpadding='4' cellspacing='0'>"
+        "<tr><th>Zeit</th><th>☀️ Sonne Berg</th><th>☁️ Wolken Berg</th>"
+        "<th>💧 Regen % / mm</th><th>❄️ Schnee</th><th>💨 Wind / Böen (Berg)</th>"
+        "<th>🌡️ Temp Berg</th><th>🌡️ Temp Tal</th></tr>",
+    ]
+    for idx, br in enumerate(berg_rows):
+        t_tal = tal_rows[idx]["temp"] if idx < len(tal_rows) else "-"
+        sun_bg = sun_bg_color(br["sun_raw"])
+        html_page_parts.append(
+            f"<tr>"
+            f"<td>{br['time']}</td>"
+            f"<td class='sun-cell' style='background-color:{sun_bg}; color:#1f2937;'><b>{br['sun_min']}</b></td>"
+            f"<td>{br['cloud']}</td>"
+            f"<td>{br['prob']} / {br['precip']}</td>"
+            f"<td>{br['snow']}</td>"
+            f"<td>{br['wind_gust']}</td>"
+            f"<td>{br['temp']}</td>"
+            f"<td>{t_tal}</td>"
+            f"</tr>"
+        )
+    html_page_parts.append("</table>")
+    browser_links = []
     if bergfex_url:
-        links_html.append(f'<a href="{bergfex_url}">Bergfex Wetter</a>')
+        browser_links.append(f'<a href="{bergfex_url}" target="_blank" rel="noopener">Bergfex Wetter</a>')
     if resort.get("official_url"):
-        links_html.append(f'<a href="{resort["official_url"]}">Offizielle Wetterseite</a>')
-    if links_html:
-        html_parts.append("<p>" + " | ".join(links_html) + "</p>")
+        browser_links.append(f'<a href="{resort["official_url"]}" target="_blank" rel="noopener">Offizielle Wetterseite</a>')
+    if browser_links:
+        html_page_parts.append("<p>" + " | ".join(browser_links) + "</p>")
 
     date_key = now_local.strftime("%Y-%m-%d")
-    slug = re.sub(r"[^a-z0-9]+", "-", name.lower()).strip("-")
 
     return {
         "guid": f"ski-weather-{slug}-{date_key}",
+        "slug": slug,
         "title": title,
-        "link": bergfex_url or resort.get("official_url") or "https://www.bergfex.at",
-        "description": "\n".join(html_parts),
+        "link": bergfex_url or resort.get("official_url") or html_report_url,
+        "description": "\n".join(rss_parts),
+        "html_section": "\n".join(html_page_parts),
         "pubDate": format_datetime(now_local.astimezone(timezone.utc)),
         "favorite": fav,
     }
+
+
+def write_html_report(items, out_path, now_local):
+    updated_str = now_local.strftime("%d.%m.%Y, %H:%M Uhr")
+    nav_links = " | ".join(
+        f'<a href="#{item["slug"]}">{html_lib.escape(item["title"].split(" (")[0])}</a>'
+        for item in items
+    )
+    sections_html = []
+    for item in items:
+        sections_html.append(
+            f"<section class='card' id='{item['slug']}'>"
+            f"<h2>{html_lib.escape(item['title'])}</h2>"
+            f"{item['html_section']}"
+            f"</section>"
+        )
+
+    doc = f"""<!DOCTYPE html>
+<html lang="de">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Ski-Wetter Favoriten (24h Vergleich)</title>
+  <style>
+    body {{
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      background: #f3f4f6;
+      color: #1f2937;
+      margin: 0;
+      padding: 16px;
+      line-height: 1.45;
+    }}
+    .wrap {{
+      max-width: 1100px;
+      margin: 0 auto;
+    }}
+    header {{
+      margin-bottom: 16px;
+    }}
+    nav {{
+      background: #ffffff;
+      padding: 10px 14px;
+      border-radius: 10px;
+      margin-bottom: 18px;
+      box-shadow: 0 1px 3px rgba(0,0,0,0.08);
+      font-size: 0.95rem;
+    }}
+    nav a {{
+      color: #1d4ed8;
+      text-decoration: none;
+      font-weight: 600;
+    }}
+    nav a:hover {{
+      text-decoration: underline;
+    }}
+    .card {{
+      background: #ffffff;
+      border-radius: 12px;
+      padding: 16px 20px;
+      margin-bottom: 20px;
+      box-shadow: 0 1px 4px rgba(0,0,0,0.08);
+      overflow-x: auto;
+    }}
+    h1 {{ margin: 0 0 4px 0; font-size: 1.5rem; }}
+    h2 {{ margin: 0 0 10px 0; font-size: 1.15rem; }}
+    h3 {{ margin: 14px 0 6px 0; font-size: 1rem; }}
+    table {{
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 0.9rem;
+      margin-bottom: 8px;
+    }}
+    th, td {{
+      border: 1px solid #d1d5db;
+      padding: 6px 8px;
+      text-align: left;
+      white-space: nowrap;
+    }}
+    th {{
+      background: #f9fafb;
+    }}
+    .sun-cell {{
+      text-align: center;
+    }}
+    .legend {{
+      font-size: 0.85rem;
+      color: #4b5563;
+      margin-top: 4px;
+    }}
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <header>
+      <h1>🎿 Ski-Wetter Favoriten (24h Vergleich)</h1>
+      <div class="legend">Stand: {updated_str} | Sonne-Farbverlauf: 0 min (Hellgrau #E5E7EB) → 60 min (Dottergelb #F5B700)</div>
+    </header>
+    <nav>{nav_links}</nav>
+    {"".join(sections_html)}
+  </div>
+</body>
+</html>
+"""
+    with open(out_path, "w", encoding="utf-8") as f:
+        f.write(doc)
 
 
 def build_ski_weather_feed(config_path="ski_weather_config.yml"):
@@ -491,7 +648,7 @@ def build_ski_weather_feed(config_path="ski_weather_config.yml"):
     rss = ET.Element("rss", version="2.0")
     channel = ET.SubElement(rss, "channel")
     ET.SubElement(channel, "title").text = "Ski-Wetter Favoriten (24h Vergleich)"
-    ET.SubElement(channel, "link").text = "https://www.bergfex.at"
+    ET.SubElement(channel, "link").text = f"{PAGES_BASE_URL}{HTML_REPORT_FILE}"
     ET.SubElement(channel, "description").text = (
         "Abend-Prognose für die kommenden 24h (Berg & Tal, Multi-Model & Bergfex)"
     )
@@ -514,7 +671,14 @@ def build_ski_weather_feed(config_path="ski_weather_config.yml"):
     out_path = os.path.join(base_dir, cfg["output_file"])
     with open(out_path, "w", encoding="utf-8") as f:
         f.write(new_xml_str)
-    print(f"Ski-Wetter Update! {len(items)} Einträge in '{out_path}' geschrieben.")
+
+    html_out_path = os.path.join(base_dir, HTML_REPORT_FILE)
+    write_html_report(items, html_out_path, now_local)
+
+    print(
+        f"Ski-Wetter Update! {len(items)} Einträge in '{out_path}' "
+        f"und '{html_out_path}' geschrieben."
+    )
 
 
 if __name__ == "__main__":
