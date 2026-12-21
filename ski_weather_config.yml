@@ -19,7 +19,7 @@ resorts:
     lon: 13.7764
     valley_elev: 740
     mountain_elev: 2015
-    bergfex_url: "https://www.bergfex.at/hauser-kaibling/wetter/berg/"
+    bergfex_url: "https://www.bergfex.at/hauserkaibling/wetter"
     official_url: "https://www.hauser-kaibling.at/de/info-service/webcams-wetter/wetter"
 
   - name: "Zauchensee"
@@ -55,7 +55,7 @@ resorts:
     lon: 13.1282
     valley_elev: 860
     mountain_elev: 1900
-    bergfex_url: "https://www.bergfex.at/hochkoenig-muehlbach-dienten-maria-alm/wetter/berg/"
+    bergfex_url: "https://www.bergfex.at/hochkoenig-maria-alm-dienten-muehlbach/wetter/"
     official_url: "https://www.hochkoenig.at/de/service-infos/wetter-und-webcams.html"
 
   - name: "Wagrain"
