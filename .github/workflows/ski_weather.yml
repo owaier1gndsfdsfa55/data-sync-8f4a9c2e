@@ -2,11 +2,10 @@ name: Update Ski Weather RSS Feed
 
 on:
   schedule:
-    # GitHub nutzt immer UTC:
     # Winter (MEZ = UTC+1): 16:30 UTC = 17:30 Uhr
     # Sommer (MESZ = UTC+2): 15:30 UTC = 17:30 Uhr
     - cron: '30 16 * * *'
-  workflow_dispatch: # Erlaubt dir den manuellen Start über den "Actions"-Tab
+  workflow_dispatch:
 
 permissions:
   contents: write
@@ -25,13 +24,13 @@ jobs:
       - name: Install dependencies
         run: pip install pyyaml curl_cffi
 
-      - name: Generate Ski Weather RSS
+      - name: Generate Ski Weather RSS & HTML
         run: python generate_ski_weather_rss.py
 
-      - name: Commit and push updated XML
+      - name: Commit and push updated XML and HTML
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add ski-weather-7d3e91b4a6c2.xml
-          git diff --staged --quiet || git commit -m "Update ski weather RSS feed"
+          git add ski-weather-7d3e91b4a6c2.xml ski-weather.html
+          git diff --staged --quiet || git commit -m "Update ski weather RSS feed and HTML view"
           git push
