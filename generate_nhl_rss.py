@@ -2,9 +2,18 @@ import urllib.request
 import json
 import yaml
 import os
+import re
+import html as html_lib
 import xml.etree.ElementTree as ET
 from datetime import datetime, timezone
 from email.utils import format_datetime
+
+try:
+    from curl_cffi import requests as cffi_requests
+except ImportError:
+    cffi_requests = None
+
+_URL_CACHE = {}
 
 
 def fetch_json(url):
@@ -17,23 +26,64 @@ def fetch_json(url):
         return None
 
 
+def fetch_html(url):
+    if cffi_requests is not None:
+        try:
+            resp = cffi_requests.get(url, impersonate="chrome", timeout=15)
+            if resp.status_code == 200:
+                return resp.text
+            print(f"EP HTTP-Status {resp.status_code} für {url}")
+        except Exception as e:
+            print(f"EP curl_cffi Fehler ({url}): {e}")
+
+    try:
+        req = urllib.request.Request(
+            url,
+            headers={
+                "User-Agent": (
+                    "Mozilla/5.0 (Windows NT 10.0; Win64; x64) "
+                    "AppleWebKit/537.36 (KHTML, like Gecko) "
+                    "Chrome/131.0.0.0 Safari/537.36"
+                ),
+                "Accept-Language": "de-AT,de;q=0.9,en;q=0.8",
+            },
+        )
+        with urllib.request.urlopen(req, timeout=15) as resp:
+            return resp.read().decode("utf-8", errors="replace")
+    except Exception as e:
+        print(f"Fehler beim HTML-Abruf von {url}: {e}")
+        return None
+
+
 def url_exists(url):
     if not url:
         return False
+    if url in _URL_CACHE:
+        return _URL_CACHE[url]
     try:
         req = urllib.request.Request(
             url, method="HEAD", headers={"User-Agent": "Mozilla/5.0"}
         )
         with urllib.request.urlopen(req, timeout=6) as resp:
-            return resp.status == 200
+            ok = resp.status == 200
     except Exception:
-        return False
+        ok = False
+    _URL_CACHE[url] = ok
+    return ok
 
 
 def format_rss_date(date_str):
-    clean_date = str(date_str).split(" ")[0].split("T")[0]
-    dt = datetime.strptime(clean_date, "%Y-%m-%d")
-    dt = dt.replace(hour=12, tzinfo=timezone.utc)
+    raw = str(date_str).strip()
+    if "T" in raw or " " in raw:
+        norm = raw.replace("T", " ").replace("Z", "").split("+")[0].strip()
+        for fmt in ("%Y-%m-%d %H:%M:%S", "%Y-%m-%d %H:%M"):
+            try:
+                dt = datetime.strptime(norm, fmt).replace(tzinfo=timezone.utc)
+                return format_datetime(dt)
+            except ValueError:
+                pass
+    clean_date = raw.split(" ")[0].split("T")[0]
+    dt = datetime.strptime(clean_date, "%Y-%m-%d").replace(hour=12, tzinfo=timezone.utc)
     return format_datetime(dt)
 
 
@@ -65,12 +115,16 @@ def get_team_items(team_cfg, lookback):
         if g.get("gameType") in (2, 3)
         and g.get("gameState") in ("OFF", "FINAL")
     ]
-    finished.sort(key=lambda x: x.get("gameDate", ""), reverse=True)
+    finished.sort(
+        key=lambda x: x.get("startTimeUTC") or x.get("gameDate", ""),
+        reverse=True
+    )
 
     items = []
     for g in finished[:lookback]:
         gid = g["id"]
         gdate = g["gameDate"]
+        sort_ts = g.get("startTimeUTC") or gdate
         away = g["awayTeam"]
         home = g["homeTeam"]
         a_abbr = away["abbrev"]
@@ -102,8 +156,8 @@ def get_team_items(team_cfg, lookback):
             "description": desc,
             "image_url": winner_logo,
             "image_type": guess_image_mime(winner_logo),
-            "pubDate": format_rss_date(gdate),
-            "sort_date": gdate
+            "pubDate": format_rss_date(sort_ts),
+            "sort_date": sort_ts
         })
     return items
 
@@ -131,6 +185,7 @@ def get_player_items(player_cfg, lookback):
         if not box or box.get("gameState") not in ("OFF", "FINAL"):
             continue
 
+        sort_ts = box.get("startTimeUTC") or gdate
         away = box["awayTeam"]
         home = box["homeTeam"]
         a_abbr = away["abbrev"]
@@ -171,8 +226,8 @@ def get_player_items(player_cfg, lookback):
             "description": desc,
             "image_url": headshot,
             "image_type": "image/png",
-            "pubDate": format_rss_date(gdate),
-            "sort_date": gdate
+            "pubDate": format_rss_date(sort_ts),
+            "sort_date": sort_ts
         })
     return items
 
@@ -230,14 +285,12 @@ def resolve_icehl_team_code(team_obj, team_map):
 def resolve_icehl_team_logo(team_obj, mapped_name, logo_map):
     base_s3 = "https://s3.eu-west-1.amazonaws.com/icehl.hokejovyzapis.cz"
 
-    # 1. Explizite URLs aus deiner config.yml (mit Erreichbarkeits-Check)
     for key, url in logo_map.items():
         if str(key).strip().lower() == mapped_name.strip().lower():
             clean_url = str(url).strip()
             if clean_url and url_exists(clean_url):
                 return clean_url
 
-    # 2. Direktes Logo-Feld aus dem ICEHL-JSON
     if isinstance(team_obj, dict):
         raw_logo = first_val(
             team_obj, ["logo", "image", "logo_url", "img", "icon"], ""
@@ -256,7 +309,6 @@ def resolve_icehl_team_logo(team_obj, mapped_name, logo_map):
             if url_exists(full_url):
                 return full_url
 
-        # 3. Fallback über API-Kürzel auf ice.hockey/images/logos/teams/<SHORTCUT>.svg
         api_short = str(
             first_val(team_obj, ["shortcut", "short_name", "abbrev", "code"], "")
         ).strip().upper()
@@ -347,7 +399,6 @@ def get_icehl_items(icehl_cfg, root_cfg):
     for m in finished[:all_lookback]:
         mid = first_val(m, ["id", "match_id"], "0")
         sdate = str(first_val(m, ["start_date", "date"], "2026-01-01"))
-        gdate = sdate.split(" ")[0].split("T")[0]
 
         home_code, guest_code, headline, periods_str, home_logo, guest_logo = parse_icehl_match(
             m, team_map, logo_map
@@ -358,8 +409,6 @@ def get_icehl_items(icehl_cfg, root_cfg):
         is_star = home_is_star or guest_is_star
         tag = "[ICEHL ★]" if is_star else "[ICEHL]"
 
-        # Star-Team-Spiele (z. B. Black Wings) erhalten immer das Logo des Star-Teams;
-        # alle anderen ICEHL-Spiele erhalten das ICEHL-Ligalogo (default_logo).
         if home_is_star:
             final_logo = home_logo or default_logo
         elif guest_is_star:
@@ -377,7 +426,7 @@ def get_icehl_items(icehl_cfg, root_cfg):
             "description": desc,
             "image_url": final_logo,
             "image_type": guess_image_mime(final_logo),
-            "pubDate": format_rss_date(gdate),
+            "pubDate": format_rss_date(sdate),
             "sort_date": sdate
         })
 
@@ -385,115 +434,97 @@ def get_icehl_items(icehl_cfg, root_cfg):
 
 
 # ==========================================
-# 4. ATP & WTA TENNIS (NUR ESPN)
+# 4. ELITEPROSPECTS TRANSFERS & RUMORS
 # ==========================================
-def get_tennis_items(tennis_cfg):
-    if not tennis_cfg:
+def strip_tags(raw_html):
+    text = re.sub(r"<[^>]+>", " ", raw_html)
+    return re.sub(r"\s+", " ", html_lib.unescape(text)).strip()
+
+
+def get_eliteprospects_items(ep_cfg):
+    if not ep_cfg:
         return []
 
-    tours = [t.lower() for t in tennis_cfg.get("tours", ["atp", "wta"])]
-    tracked = [p.lower() for p in tennis_cfg.get("players", [])]
-    include_late = tennis_cfg.get("include_late_rounds_all", False)
-    late_kws = ("quarterfinal", "semifinal", "final")
-
+    lookback = ep_cfg.get("lookback_transfers", 8)
+    teams = ep_cfg.get("teams", [])
     items = []
-    for tour in tours:
-        url = f"https://site.api.espn.com/apis/site/v2/sports/tennis/{tour}/scoreboard"
-        data = fetch_json(url)
-        if not data or "events" not in data:
+
+    for t in teams:
+        tid = t["id"]
+        slug = t.get("slug", "team")
+        t_name = t.get("name", slug)
+        t_logo = t.get("logo")
+        page_url = f"https://www.eliteprospects.com/team/{tid}/{slug}/transfers"
+
+        raw_html = fetch_html(page_url)
+        if not raw_html:
             continue
 
-        tour_label = tour.upper()
+        rows = re.findall(r"<tr[^>]*>(.*?)</tr>", raw_html, flags=re.S | re.I)
+        team_entries = []
 
-        for event in data["events"]:
-            t_name = event.get("name", tour_label)
-            for grouping in event.get("groupings", []):
-                for comp in grouping.get("competitions", []):
-                    st = comp.get("status", {}).get("type", {})
-                    if not st.get("completed", False):
-                        continue
+        for row in rows:
+            cells = re.findall(r"<td[^>]*>(.*?)</td>", row, flags=re.S | re.I)
+            if len(cells) < 4:
+                continue
 
-                    comps = comp.get("competitors", [])
-                    if len(comps) < 2:
-                        continue
+            date_txt = strip_tags(cells[0])
+            m_date = re.search(r"(\d{2})/(\d{2})/(\d{4})", date_txt)
+            if not m_date:
+                continue
 
-                    comps.sort(key=lambda c: not c.get("winner", False))
-                    p1, p2 = comps[0], comps[1]
+            mm, dd, yyyy = m_date.groups()
+            iso_date = f"{yyyy}-{mm}-{dd}"
 
-                    a1 = p1.get("athlete", {})
-                    a2 = p2.get("athlete", {})
-                    name1 = a1.get("displayName", "Player 1")
-                    name2 = a2.get("displayName", "Player 2")
-                    r_name = comp.get("round", {}).get("displayName", "")
+            status_txt = strip_tags(cells[1])
+            player_txt = strip_tags(cells[2])
+            club_txt = strip_tags(cells[3])
 
-                    is_tracked = any(
-                        tp in name1.lower() or tp in name2.lower()
-                        for tp in tracked
-                    )
-                    is_late = include_late and any(
-                        kw in r_name.lower() for kw in late_kws
-                    )
+            if not player_txt or player_txt.lower() == "player":
+                continue
 
-                    if not (is_tracked or is_late):
-                        continue
+            m_link = re.search(r'href="(/player/[^"]+)"', cells[2], flags=re.I)
+            item_link = (
+                f"https://www.eliteprospects.com{m_link.group(1)}"
+                if m_link else page_url
+            )
 
-                    sets1 = p1.get("linescores", [])
-                    sets2 = p2.get("linescores", [])
-                    set_strs = []
-                    for s1, s2 in zip(sets1, sets2):
-                        v1 = int(s1.get("value", 0))
-                        v2 = int(s2.get("value", 0))
-                        tb1 = s1.get("tiebreak")
-                        tb2 = s2.get("tiebreak")
-                        if tb1 is not None and v1 < v2:
-                            set_strs.append(f"{v1}({tb1}):{v2}")
-                        elif tb2 is not None and v2 < v1:
-                            set_strs.append(f"{v1}:{v2}({tb2})")
-                        else:
-                            set_strs.append(f"{v1}:{v2}")
-                    score_line = ", ".join(set_strs)
+            st_lower = status_txt.lower()
+            is_rumor = "rumour" in st_lower or "rumor" in st_lower
+            prefix = "[EP Rumor ★]" if is_rumor else "[EP Transfer ★]"
 
-                    img1 = a1.get("headshot", {}).get("href")
-                    img2 = a2.get("headshot", {}).get("href")
-                    p1_tracked = any(tp in name1.lower() for tp in tracked)
-                    p2_tracked = any(tp in name2.lower() for tp in tracked)
-                    hero_img = img2 if (p2_tracked and not p1_tracked) else img1
+            if "extension" in st_lower:
+                headline = f"{prefix} {t_name}: Verlängerung {player_txt}"
+            elif "loan" in st_lower:
+                headline = f"{prefix} {t_name}: Leihe {player_txt} ({club_txt})"
+            else:
+                headline = f"{prefix} {t_name}: {player_txt} ({status_txt} · {club_txt})"
 
-                    match_id = comp.get("id", f"{name1}-{name2}")
-                    raw_date = comp.get("date", event.get("date", ""))
-                    today_str = datetime.now(timezone.utc).strftime("%Y-%m-%d")
-                    gdate = raw_date.split("T")[0] if "T" in raw_date else today_str
-                    default_link = f"https://www.espn.com/tennis/scoreboard/_/tour/{tour}"
-                    links = comp.get("links", [{}])
-                    match_link = links[0].get("href", default_link) if links else default_link
+            slug_guid = re.sub(
+                r"[^a-z0-9]+", "-", f"{player_txt}-{status_txt}-{club_txt}".lower()
+            ).strip("-")
+            desc = (
+                f"<b>Team:</b> {t_name}<br>"
+                f"<b>Spieler:</b> {player_txt}<br>"
+                f"<b>Status:</b> {status_txt}<br>"
+                f"<b>Club / Details:</b> {club_txt}<br>"
+                f"<b>Datum:</b> {dd}.{mm}.{yyyy}"
+            )
 
-                    imgs_html = ""
-                    if img1:
-                        imgs_html += f'<img src="{img1}" width="80" alt="{name1}"> '
-                    if img2:
-                        imgs_html += f'<img src="{img2}" width="80" alt="{name2}">'
-                    if imgs_html:
-                        imgs_html = f"<p>{imgs_html}</p>"
+            team_entries.append({
+                "guid": f"ep-{tid}-{iso_date}-{slug_guid}",
+                "title": headline,
+                "link": item_link,
+                "description": desc,
+                "image_url": t_logo,
+                "image_type": guess_image_mime(t_logo),
+                "pubDate": format_rss_date(iso_date),
+                "sort_date": iso_date
+            })
 
-                    r_prefix = f"{r_name} – " if r_name else ""
-                    title = f"[{tour_label}] {t_name}: {name1} def. {name2} ({score_line})"
-                    desc = (
-                        f"{imgs_html}"
-                        f"<b>{t_name}</b> ({r_prefix}{gdate})<br>"
-                        f"<b>Sieger:</b> {name1} vs. {name2}<br>"
-                        f"<b>Ergebnis:</b> {score_line}"
-                    )
-
-                    items.append({
-                        "guid": f"tennis-{tour}-{match_id}",
-                        "title": title,
-                        "link": match_link,
-                        "description": desc,
-                        "image_url": hero_img,
-                        "image_type": "image/png" if hero_img else None,
-                        "pubDate": format_rss_date(gdate),
-                        "sort_date": gdate
-                    })
+        team_entries.sort(key=lambda x: x["sort_date"], reverse=True)
+        print(f"EliteProspects ({t_name}): {len(team_entries)} Transfers/Rumors geparst.")
+        items.extend(team_entries[:lookback])
 
     return items
 
@@ -517,8 +548,8 @@ def build_rss_feed(config_path="config.yml"):
         all_items.extend(get_player_items(player, lookback))
     if "icehl" in cfg:
         all_items.extend(get_icehl_items(cfg["icehl"], cfg))
-    if "tennis" in cfg:
-        all_items.extend(get_tennis_items(cfg["tennis"]))
+    if "eliteprospects" in cfg:
+        all_items.extend(get_eliteprospects_items(cfg["eliteprospects"]))
 
     seen = set()
     unique_items = []
@@ -529,9 +560,9 @@ def build_rss_feed(config_path="config.yml"):
 
     rss = ET.Element("rss", version="2.0")
     channel = ET.SubElement(rss, "channel")
-    ET.SubElement(channel, "title").text = "Sports Custom Tracker (NHL, ICEHL & Tennis)"
+    ET.SubElement(channel, "title").text = "Sports Custom Tracker (NHL & ICEHL)"
     ET.SubElement(channel, "link").text = "https://www.nhl.com"
-    ET.SubElement(channel, "description").text = "Post-Game Ergebnisse und Spieler-Stats"
+    ET.SubElement(channel, "description").text = "Post-Game Ergebnisse, Spieler-Stats und Transfers"
 
     fallback_date = format_rss_date("2026-01-01")
     latest_pub = unique_items[0]["pubDate"] if unique_items else fallback_date
