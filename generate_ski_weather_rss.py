@@ -501,5 +501,3 @@ def build_ski_weather_feed(config_path="ski_weather_config.yml"):
 
 if __name__ == "__main__":
     build_ski_weather_feed("ski_weather_config.yml")
-
-```
