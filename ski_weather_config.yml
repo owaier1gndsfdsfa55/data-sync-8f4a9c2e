@@ -1,17 +1,20 @@
 output_file: "ski-weather-7d3e91b4a6c2.xml"
 timezone: "Europe/Vienna"
-target_hours: "next_day"     # "next_day" (00-24 Uhr morgen) oder "next_24h"
-ski_hours_window: [8, 16]    # Kernzeit für stundenweise Sonne/Wolken (08:00–16:00 Uhr)
+forecast_hours: 24          # Alle 24 Stunden ab aktuellem Laufzeitpunkt
 
-# Modelle für den Vergleich & die Berechnung der Prognose-Sicherheit
+# Wettermodelle für den Vergleich & die Sicherheits-Berechnung
 models:
   - "icon_d2"
   - "ecmwf_ifs025"
   - "gfs_seamless"
 
 resorts:
+  # --- Normale Skigebiete (1. November bis 25. April) ---
   - name: "Hauser Kaibling"
+    category: "Skigebiet"
     favorite: true
+    season_start: "11-01"
+    season_end: "04-25"
     lat: 47.4083
     lon: 13.7764
     valley_elev: 740
@@ -20,7 +23,10 @@ resorts:
     official_url: "https://www.hauser-kaibling.at/de/info-service/webcams-wetter/wetter"
 
   - name: "Zauchensee"
+    category: "Skigebiet"
     favorite: false
+    season_start: "11-01"
+    season_end: "04-25"
     lat: 47.2917
     lon: 13.4578
     valley_elev: 1350
@@ -29,10 +35,62 @@ resorts:
     official_url: "https://www.zauchensee.at/de/aktuell/wetter-und-schneebericht.html"
 
   - name: "Reiteralm"
+    category: "Skigebiet"
     favorite: false
+    season_start: "11-01"
+    season_end: "04-25"
     lat: 47.3765
     lon: 13.5975
     valley_elev: 800
     mountain_elev: 1860
     bergfex_url: "https://www.bergfex.at/reiteralm/wetter/berg/"
     official_url: "https://www.ski-reiteralm.at/de/winter/wetter-webcams"
+
+  - name: "Mühlbach am Hochkönig"
+    category: "Skigebiet"
+    favorite: false
+    season_start: "11-01"
+    season_end: "04-25"
+    lat: 47.3768
+    lon: 13.1282
+    valley_elev: 860
+    mountain_elev: 1900
+    bergfex_url: "https://www.bergfex.at/hochkoenig-muehlbach-dienten-maria-alm/wetter/berg/"
+    official_url: "https://www.hochkoenig.at/de/service-infos/wetter-und-webcams.html"
+
+  - name: "Wagrain"
+    category: "Skigebiet"
+    favorite: false
+    season_start: "11-01"
+    season_end: "04-25"
+    lat: 47.3333
+    lon: 13.3000
+    valley_elev: 850
+    mountain_elev: 2000
+    bergfex_url: "https://www.bergfex.at/wagrain/wetter/berg/"
+    official_url: "https://www.snow-space.com/de/winter/wetter-webcams"
+
+  # --- Gletscher-Favoriten (1. März bis 4. Mai) ---
+  - name: "Kitzsteinhorn"
+    category: "Gletscher"
+    favorite: true
+    season_start: "03-01"
+    season_end: "05-04"
+    lat: 47.1881
+    lon: 12.6875
+    valley_elev: 2000
+    mountain_elev: 3029
+    bergfex_url: "https://www.bergfex.at/kaprun-kitzsteinhorn/wetter/berg/"
+    official_url: "https://www.kitzsteinhorn.at/de/service/informationen/wetter"
+
+  - name: "Sportgastein"
+    category: "Gletscher"
+    favorite: true
+    season_start: "03-01"
+    season_end: "05-04"
+    lat: 47.0394
+    lon: 13.0631
+    valley_elev: 1584
+    mountain_elev: 2650
+    bergfex_url: "https://www.bergfex.at/sportgastein/wetter/berg/"
+    official_url: "https://www.gastein.com/service/wetter-webcams/"
