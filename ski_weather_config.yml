@@ -1,0 +1,38 @@
+output_file: "ski-weather-7d3e91b4a6c2.xml"
+timezone: "Europe/Vienna"
+target_hours: "next_day"     # "next_day" (00-24 Uhr morgen) oder "next_24h"
+ski_hours_window: [8, 16]    # Kernzeit für stundenweise Sonne/Wolken (08:00–16:00 Uhr)
+
+# Modelle für den Vergleich & die Berechnung der Prognose-Sicherheit
+models:
+  - "icon_d2"
+  - "ecmwf_ifs025"
+  - "gfs_seamless"
+
+resorts:
+  - name: "Hauser Kaibling"
+    favorite: true
+    lat: 47.4083
+    lon: 13.7764
+    valley_elev: 740
+    mountain_elev: 2015
+    bergfex_url: "https://www.bergfex.at/hauser-kaibling/wetter/berg/"
+    official_url: "https://www.hauser-kaibling.at/de/info-service/webcams-wetter/wetter"
+
+  - name: "Zauchensee"
+    favorite: false
+    lat: 47.2917
+    lon: 13.4578
+    valley_elev: 1350
+    mountain_elev: 2176
+    bergfex_url: "https://www.bergfex.at/zauchensee/wetter/berg/"
+    official_url: "https://www.zauchensee.at/de/aktuell/wetter-und-schneebericht.html"
+
+  - name: "Reiteralm"
+    favorite: false
+    lat: 47.3765
+    lon: 13.5975
+    valley_elev: 800
+    mountain_elev: 1860
+    bergfex_url: "https://www.bergfex.at/reiteralm/wetter/berg/"
+    official_url: "https://www.ski-reiteralm.at/de/winter/wetter-webcams"
