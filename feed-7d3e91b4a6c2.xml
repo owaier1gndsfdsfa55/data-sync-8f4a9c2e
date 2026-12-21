@@ -4,23 +4,7 @@
     <title>Sports Custom Tracker (NHL &amp; ICEHL)</title>
     <link>https://www.nhl.com</link>
     <description>Post-Game Ergebnisse, Spieler-Stats, Transfers und Tagesüberblick</description>
-    <lastBuildDate>Mon, 21 Dec 2026 13:25:21 +0000</lastBuildDate>
-    <item>
-      <title>Heutige NHL-Spiele</title>
-      <link>https://www.nhl.com/scores</link>
-      <guid isPermaLink="false">daily-schedule-nhl-2026-12-21</guid>
-      <pubDate>Mon, 21 Dec 2026 13:25:21 +0000</pubDate>
-      <description>20:00 · WSH @ TOR&lt;br&gt;01:00 · STL @ FLA&lt;br&gt;01:00 · CBJ @ PHI&lt;br&gt;03:00 · UTA @ VAN&lt;br&gt;04:00 · CAR @ VGK</description>
-      <enclosure url="https://assets.nhle.com/logos/nhl/svg/NHL_light.svg" type="image/svg+xml" length="0" />
-    </item>
-    <item>
-      <title>Heutige ICE-HL Spiele</title>
-      <link>https://ice.hockey/saison/gamecenter</link>
-      <guid isPermaLink="false">daily-schedule-icehl-2026-12-21</guid>
-      <pubDate>Mon, 21 Dec 2026 18:08:45 +0000</pubDate>
-      <description>18:30 · 99ers - Pustertal</description>
-      <enclosure url="https://ice.hockey/images/logos/ligen/ice.svg" type="image/svg+xml" length="0" />
-    </item>
+    <lastBuildDate>Mon, 21 Dec 2026 01:00:00 +0000</lastBuildDate>
     <item>
       <title>Cale Makar: 0G, 3A (3 Pkt) | COL vs SEA (SEA - COL 4:5)</title>
       <link>https://www.nhl.com/gamecenter/2026020584</link>
