@@ -2,7 +2,10 @@ name: Update Custom Feed
 
 on:
   schedule:
-    - cron: '*/30 * * * *'
+    # Alle 30 Min. in den aktiven Monaten (August bis Juni).
+    # Exakte Uhrzeit (01:05–04:55 Europe/Vienna) und Saisonpause (16.06.–04.08.)
+    # werden zuverlässig direkt in generate_nhl_rss.py über should_run_now() geprüft.
+    - cron: '*/30 0,4-23 * 8-12,1-6 *'
   workflow_dispatch:
 
 permissions:
@@ -20,8 +23,8 @@ jobs:
         with:
           python-version: '3.11'
 
-      - name: PyYAML installieren
-        run: pip install pyyaml
+      - name: Abhängigkeiten installieren
+        run: pip install pyyaml curl_cffi
 
       - name: RSS-Feed generieren
         run: python generate_nhl_rss.py
