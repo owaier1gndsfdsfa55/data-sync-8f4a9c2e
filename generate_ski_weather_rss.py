@@ -1,8 +1,3 @@
-Hier ist das aktualisierte `generate_ski_weather_rss.py` – **Wind (`wind_speed_10m`)** und **Windböen (`wind_gusts_10m`)** in **km/h** sind jetzt direkt im Open-Meteo-Abruf enthalten und werden in der **24h-Stundentabelle** (sowie als max. Wert im Modell-Vergleich) angezeigt.
-
-An deiner `ski_weather_config.yml` musst du nichts ändern. *(Open-Meteo liefert Windgeschwindigkeit und Böen standardmäßig in km/h – über `wind_speed_unit: "kmh"` im API-Aufruf ist es zusätzlich fest vorgegeben.)*
-
-```python
 import urllib.request
 import urllib.parse
 import json
