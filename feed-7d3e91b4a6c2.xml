@@ -38,6 +38,30 @@
       <enclosure url="https://assets.nhle.com/mugs/nhl/20262027/VAN/8482079.png" type="image/png" length="0" />
     </item>
     <item>
+      <title>[ICEHL] VSV - Fehérvár 1:3</title>
+      <link>https://www.ice.hockey/stats/spielstats?gameId=8380</link>
+      <guid isPermaLink="false">icehl-game-8380</guid>
+      <pubDate>Tue, 22 Dec 2026 19:15:00 +0000</pubDate>
+      <description>Drittel: 1:1, 0:2, 0:0</description>
+      <enclosure url="https://ice.hockey/images/logos/ligen/ice.svg" type="image/svg+xml" length="0" />
+    </item>
+    <item>
+      <title>[ICEHL] Innsbruck - Budapest 4:2</title>
+      <link>https://www.ice.hockey/stats/spielstats?gameId=8382</link>
+      <guid isPermaLink="false">icehl-game-8382</guid>
+      <pubDate>Tue, 22 Dec 2026 19:15:00 +0000</pubDate>
+      <description>Drittel: 2:0, 1:0, 1:2</description>
+      <enclosure url="https://ice.hockey/images/logos/ligen/ice.svg" type="image/svg+xml" length="0" />
+    </item>
+    <item>
+      <title>[ICEHL] Laibach - Caps 6:2</title>
+      <link>https://www.ice.hockey/stats/spielstats?gameId=8383</link>
+      <guid isPermaLink="false">icehl-game-8383</guid>
+      <pubDate>Tue, 22 Dec 2026 19:15:00 +0000</pubDate>
+      <description>Drittel: 1:0, 2:2, 3:0</description>
+      <enclosure url="https://ice.hockey/images/logos/ligen/ice.svg" type="image/svg+xml" length="0" />
+    </item>
+    <item>
       <title>[ICEHL] 99ers - Pustertal 2:3</title>
       <link>https://www.ice.hockey/stats/spielstats?gameId=8379</link>
       <guid isPermaLink="false">icehl-game-8379</guid>
@@ -142,14 +166,6 @@
       <enclosure url="https://ice.hockey/images/logos/ligen/ice.svg" type="image/svg+xml" length="0" />
     </item>
     <item>
-      <title>[ICEHL] Budapest - VSV 5:6</title>
-      <link>https://www.ice.hockey/stats/spielstats?gameId=8372</link>
-      <guid isPermaLink="false">icehl-game-8372</guid>
-      <pubDate>Sun, 20 Dec 2026 15:30:00 +0000</pubDate>
-      <description>Drittel: 3:0, 1:3, 1:3</description>
-      <enclosure url="https://ice.hockey/images/logos/ligen/ice.svg" type="image/svg+xml" length="0" />
-    </item>
-    <item>
       <title>Connor McDavid: 1G, 1A (2 Pkt) | EDM vs UTA (UTA - EDM 2:3)</title>
       <link>https://www.nhl.com/gamecenter/2026020569</link>
       <guid isPermaLink="false">nhl-player-2026020569-8478402</guid>
@@ -198,14 +214,6 @@
       <enclosure url="https://assets.nhle.com/mugs/nhl/20262027/DET/8483464.png" type="image/png" length="0" />
     </item>
     <item>
-      <title>[ICEHL] MHC - 99ers 2:6</title>
-      <link>https://www.ice.hockey/stats/spielstats?gameId=8371</link>
-      <guid isPermaLink="false">icehl-game-8371</guid>
-      <pubDate>Sat, 19 Dec 2026 17:00:00 +0000</pubDate>
-      <description>Drittel: 1:1, 0:3, 1:2</description>
-      <enclosure url="https://ice.hockey/images/logos/ligen/ice.svg" type="image/svg+xml" length="0" />
-    </item>
-    <item>
       <title>Connor McDavid: 2G, 1A (3 Pkt) | EDM vs DAL (DAL - EDM 1:5)</title>
       <link>https://www.nhl.com/gamecenter/2026020557</link>
       <guid isPermaLink="false">nhl-player-2026020557-8478402</guid>
@@ -220,14 +228,6 @@
       <pubDate>Fri, 18 Dec 2026 00:00:00 +0000</pubDate>
       <description>&lt;p&gt;&lt;img src="https://assets.nhle.com/mugs/nhl/20262027/DET/8483464.png" width="96" alt="Marco Kasper"&gt;&lt;/p&gt;&lt;b&gt;Endergebnis (2026-12-17):&lt;/b&gt; DET - WSH 4:1&lt;br&gt;&lt;b&gt;Marco Kasper:&lt;/b&gt; 1 Tore, 0 Assists, 1 Punkte&lt;br&gt;&lt;b&gt;Details:&lt;/b&gt; +/- +2 | Schüsse: 2 | Eiszeit: 14:00</description>
       <enclosure url="https://assets.nhle.com/mugs/nhl/20262027/DET/8483464.png" type="image/png" length="0" />
-    </item>
-    <item>
-      <title>[ICEHL] VSV - Bozen 2:5</title>
-      <link>https://www.ice.hockey/stats/spielstats?gameId=8367</link>
-      <guid isPermaLink="false">icehl-game-8367</guid>
-      <pubDate>Fri, 18 Dec 2026 19:15:00 +0000</pubDate>
-      <description>Drittel: 1:1, 0:2, 1:2</description>
-      <enclosure url="https://ice.hockey/images/logos/ligen/ice.svg" type="image/svg+xml" length="0" />
     </item>
     <item>
       <title>[NHL ★] SJS - VGK 4:3 (SO)</title>
