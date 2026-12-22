@@ -4,23 +4,7 @@
     <title>Sports Custom Tracker (NHL &amp; ICEHL)</title>
     <link>https://www.nhl.com</link>
     <description>Post-Game Ergebnisse, Spieler-Stats, Transfers und Tagesüberblick</description>
-    <lastBuildDate>Tue, 22 Dec 2026 05:45:44 +0000</lastBuildDate>
-    <item>
-      <title>Heutige NHL-Spiele</title>
-      <link>https://www.nhl.com/scores</link>
-      <guid isPermaLink="false">daily-schedule-nhl-2026-12-22</guid>
-      <pubDate>Tue, 22 Dec 2026 05:45:44 +0000</pubDate>
-      <description>01:00 · STL @ TBL&lt;br&gt;01:00 · BOS @ NYI&lt;br&gt;01:00 · NJD @ NYR&lt;br&gt;01:00 · BUF @ PIT&lt;br&gt;01:00 · MTL @ CBJ&lt;br&gt;01:00 · TOR @ DET&lt;br&gt;02:00 · WPG @ NSH&lt;br&gt;02:00 · CGY @ DAL&lt;br&gt;02:00 · LAK @ MIN&lt;br&gt;03:30 · VGK @ ANA&lt;br&gt;03:40 · SJS @ SEA</description>
-      <enclosure url="https://assets.nhle.com/logos/nhl/svg/NHL_light.svg" type="image/svg+xml" length="0" />
-    </item>
-    <item>
-      <title>Heutige ICE-HL Spiele</title>
-      <link>https://ice.hockey/saison/gamecenter</link>
-      <guid isPermaLink="false">daily-schedule-icehl-2026-12-22</guid>
-      <pubDate>Tue, 22 Dec 2026 05:45:44 +0000</pubDate>
-      <description>18:30 · 99ers - Pustertal&lt;br&gt;19:15 · VSV - Fehérvár&lt;br&gt;19:15 · Innsbruck - Budapest&lt;br&gt;19:15 · Laibach - Caps&lt;br&gt;19:15 · Black Wings - MHC ★&lt;br&gt;19:30 · Pioneers - Bozen</description>
-      <enclosure url="https://ice.hockey/images/logos/ligen/ice.svg" type="image/svg+xml" length="0" />
-    </item>
+    <lastBuildDate>Tue, 22 Dec 2026 03:00:00 +0000</lastBuildDate>
     <item>
       <title>[NHL ★] CAR - VGK 1:4</title>
       <link>https://www.nhl.com/gamecenter/2026020589</link>
