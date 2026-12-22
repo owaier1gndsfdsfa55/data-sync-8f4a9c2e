@@ -38,6 +38,14 @@
       <enclosure url="https://assets.nhle.com/mugs/nhl/20262027/VAN/8482079.png" type="image/png" length="0" />
     </item>
     <item>
+      <title>[ICEHL] Pioneers - Bozen 4:3 n.P.</title>
+      <link>https://www.ice.hockey/stats/spielstats?gameId=8385</link>
+      <guid isPermaLink="false">icehl-game-8385</guid>
+      <pubDate>Tue, 22 Dec 2026 19:30:00 +0000</pubDate>
+      <description>Drittel: 0:1, 2:2, 1:0</description>
+      <enclosure url="https://ice.hockey/images/logos/ligen/ice.svg" type="image/svg+xml" length="0" />
+    </item>
+    <item>
       <title>[ICEHL] VSV - Fehérvár 1:3</title>
       <link>https://www.ice.hockey/stats/spielstats?gameId=8380</link>
       <guid isPermaLink="false">icehl-game-8380</guid>
@@ -60,6 +68,14 @@
       <pubDate>Tue, 22 Dec 2026 19:15:00 +0000</pubDate>
       <description>Drittel: 1:0, 2:2, 3:0</description>
       <enclosure url="https://ice.hockey/images/logos/ligen/ice.svg" type="image/svg+xml" length="0" />
+    </item>
+    <item>
+      <title>[ICEHL ★] Black Wings - MHC 5:4 n.P.</title>
+      <link>https://www.ice.hockey/stats/spielstats?gameId=8384</link>
+      <guid isPermaLink="false">icehl-game-8384</guid>
+      <pubDate>Tue, 22 Dec 2026 19:15:00 +0000</pubDate>
+      <description>Drittel: 3:1, 1:1, 0:2</description>
+      <enclosure url="https://ice.hockey/images/logos/teams/BWL.svg" type="image/svg+xml" length="0" />
     </item>
     <item>
       <title>[ICEHL] 99ers - Pustertal 2:3</title>
@@ -147,22 +163,6 @@
       <guid isPermaLink="false">icehl-game-8375</guid>
       <pubDate>Sun, 20 Dec 2026 17:00:00 +0000</pubDate>
       <description>Drittel: 1:0, 0:0, 0:1, OT 0:1</description>
-      <enclosure url="https://ice.hockey/images/logos/ligen/ice.svg" type="image/svg+xml" length="0" />
-    </item>
-    <item>
-      <title>[ICEHL] Fehérvár - Pustertal 1:5</title>
-      <link>https://www.ice.hockey/stats/spielstats?gameId=8373</link>
-      <guid isPermaLink="false">icehl-game-8373</guid>
-      <pubDate>Sun, 20 Dec 2026 16:00:00 +0000</pubDate>
-      <description>Drittel: 1:1, 0:4, 0:0</description>
-      <enclosure url="https://ice.hockey/images/logos/ligen/ice.svg" type="image/svg+xml" length="0" />
-    </item>
-    <item>
-      <title>[ICEHL] Caps - Salzburg 4:3</title>
-      <link>https://www.ice.hockey/stats/spielstats?gameId=8374</link>
-      <guid isPermaLink="false">icehl-game-8374</guid>
-      <pubDate>Sun, 20 Dec 2026 16:00:00 +0000</pubDate>
-      <description>Drittel: 2:1, 0:1, 2:1</description>
       <enclosure url="https://ice.hockey/images/logos/ligen/ice.svg" type="image/svg+xml" length="0" />
     </item>
     <item>
