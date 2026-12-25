@@ -4,7 +4,15 @@
     <title>Sports Custom Tracker (NHL &amp; ICEHL)</title>
     <link>https://www.nhl.com</link>
     <description>Post-Game Ergebnisse, Spieler-Stats, Transfers und Tagesüberblick</description>
-    <lastBuildDate>Wed, 23 Dec 2026 02:40:00 +0000</lastBuildDate>
+    <lastBuildDate>Fri, 25 Dec 2026 17:10:45 +0000</lastBuildDate>
+    <item>
+      <title>Heutige ICE-HL Spiele</title>
+      <link>https://ice.hockey/saison/gamecenter</link>
+      <guid isPermaLink="false">daily-schedule-icehl-2026-12-25</guid>
+      <pubDate>Fri, 25 Dec 2026 17:10:45 +0000</pubDate>
+      <description>17:30 · Caps - Budapest&lt;br&gt;18:00 · Pustertal - VSV&lt;br&gt;18:00 · Laibach - Salzburg&lt;br&gt;18:00 · Pioneers - MHC&lt;br&gt;18:00 · Black Wings - Fehérvár ★</description>
+      <enclosure url="https://ice.hockey/images/logos/ligen/ice.svg" type="image/svg+xml" length="0" />
+    </item>
     <item>
       <title>Macklin Celebrini: 1G, 1A (2 Pkt) | SJS @ SEA (SJS - SEA 5:2)</title>
       <link>https://www.nhl.com/gamecenter/2026020599</link>
