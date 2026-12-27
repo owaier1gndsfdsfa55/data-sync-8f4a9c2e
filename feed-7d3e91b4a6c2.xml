@@ -70,6 +70,14 @@
       <enclosure url="https://assets.nhle.com/mugs/nhl/20262027/DET/8483464.png" type="image/png" length="0" />
     </item>
     <item>
+      <title>[ICEHL] 99ers - KAC 2:6</title>
+      <link>https://www.ice.hockey/stats/spielstats?gameId=8392</link>
+      <guid isPermaLink="false">icehl-game-8392</guid>
+      <pubDate>Sun, 27 Dec 2026 15:30:00 +0000</pubDate>
+      <description>Drittel: 0:3, 1:2, 1:1</description>
+      <enclosure url="https://ice.hockey/images/logos/ligen/ice.svg" type="image/svg+xml" length="0" />
+    </item>
+    <item>
       <title>[ICEHL] Bozen - Innsbruck 2:1</title>
       <link>https://www.ice.hockey/stats/spielstats?gameId=8391</link>
       <guid isPermaLink="false">icehl-game-8391</guid>
@@ -195,14 +203,6 @@
       <guid isPermaLink="false">icehl-game-8382</guid>
       <pubDate>Tue, 22 Dec 2026 19:15:00 +0000</pubDate>
       <description>Drittel: 2:0, 1:0, 1:2</description>
-      <enclosure url="https://ice.hockey/images/logos/ligen/ice.svg" type="image/svg+xml" length="0" />
-    </item>
-    <item>
-      <title>[ICEHL] Laibach - Caps 6:2</title>
-      <link>https://www.ice.hockey/stats/spielstats?gameId=8383</link>
-      <guid isPermaLink="false">icehl-game-8383</guid>
-      <pubDate>Tue, 22 Dec 2026 19:15:00 +0000</pubDate>
-      <description>Drittel: 1:0, 2:2, 3:0</description>
       <enclosure url="https://ice.hockey/images/logos/ligen/ice.svg" type="image/svg+xml" length="0" />
     </item>
     <item>
