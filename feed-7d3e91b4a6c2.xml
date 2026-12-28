@@ -38,6 +38,22 @@
       <enclosure url="https://assets.nhle.com/mugs/nhl/20262027/MTL/8484220.png" type="image/png" length="0" />
     </item>
     <item>
+      <title>[ICEHL] Bozen - Salzburg 3:2</title>
+      <link>https://www.ice.hockey/stats/spielstats?gameId=8397</link>
+      <guid isPermaLink="false">icehl-game-8397</guid>
+      <pubDate>Mon, 28 Dec 2026 19:45:00 +0000</pubDate>
+      <description>Drittel: 1:1, 1:1, 1:0</description>
+      <enclosure url="https://ice.hockey/images/logos/ligen/ice.svg" type="image/svg+xml" length="0" />
+    </item>
+    <item>
+      <title>[ICEHL] MHC - Pustertal 2:3 n.P.</title>
+      <link>https://www.ice.hockey/stats/spielstats?gameId=8398</link>
+      <guid isPermaLink="false">icehl-game-8398</guid>
+      <pubDate>Mon, 28 Dec 2026 19:45:00 +0000</pubDate>
+      <description>Drittel: 1:1, 0:1, 1:0</description>
+      <enclosure url="https://ice.hockey/images/logos/ligen/ice.svg" type="image/svg+xml" length="0" />
+    </item>
+    <item>
       <title>[ICEHL] VSV - Caps 0:6</title>
       <link>https://www.ice.hockey/stats/spielstats?gameId=8394</link>
       <guid isPermaLink="false">icehl-game-8394</guid>
@@ -156,22 +172,6 @@
       <pubDate>Sat, 26 Dec 2026 18:00:00 +0000</pubDate>
       <description>Drittel: 1:0, 1:2, 2:2</description>
       <enclosure url="https://ice.hockey/images/logos/ligen/ice.svg" type="image/svg+xml" length="0" />
-    </item>
-    <item>
-      <title>[ICEHL] Pioneers - MHC 2:1</title>
-      <link>https://www.ice.hockey/stats/spielstats?gameId=8389</link>
-      <guid isPermaLink="false">icehl-game-8389</guid>
-      <pubDate>Sat, 26 Dec 2026 18:00:00 +0000</pubDate>
-      <description>Drittel: 1:0, 0:0, 1:1</description>
-      <enclosure url="https://ice.hockey/images/logos/ligen/ice.svg" type="image/svg+xml" length="0" />
-    </item>
-    <item>
-      <title>[ICEHL ★] Black Wings - Fehérvár 4:3 n.V.</title>
-      <link>https://www.ice.hockey/stats/spielstats?gameId=8390</link>
-      <guid isPermaLink="false">icehl-game-8390</guid>
-      <pubDate>Sat, 26 Dec 2026 18:00:00 +0000</pubDate>
-      <description>Drittel: 0:0, 1:2, 2:1, OT 1:0</description>
-      <enclosure url="https://ice.hockey/images/logos/teams/BWL.svg" type="image/svg+xml" length="0" />
     </item>
     <item>
       <title>Macklin Celebrini: 1G, 1A (2 Pkt) | SJS @ SEA (SJS - SEA 5:2)</title>
