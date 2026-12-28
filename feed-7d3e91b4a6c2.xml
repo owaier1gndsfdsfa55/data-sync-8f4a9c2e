@@ -38,6 +38,30 @@
       <enclosure url="https://assets.nhle.com/mugs/nhl/20262027/MTL/8484220.png" type="image/png" length="0" />
     </item>
     <item>
+      <title>[ICEHL] VSV - Caps 0:6</title>
+      <link>https://www.ice.hockey/stats/spielstats?gameId=8394</link>
+      <guid isPermaLink="false">icehl-game-8394</guid>
+      <pubDate>Mon, 28 Dec 2026 19:15:00 +0000</pubDate>
+      <description>Drittel: 0:1, 0:5, 0:0</description>
+      <enclosure url="https://ice.hockey/images/logos/ligen/ice.svg" type="image/svg+xml" length="0" />
+    </item>
+    <item>
+      <title>[ICEHL] Innsbruck - Pioneers 5:2</title>
+      <link>https://www.ice.hockey/stats/spielstats?gameId=8395</link>
+      <guid isPermaLink="false">icehl-game-8395</guid>
+      <pubDate>Mon, 28 Dec 2026 19:15:00 +0000</pubDate>
+      <description>Drittel: 1:0, 3:1, 1:1</description>
+      <enclosure url="https://ice.hockey/images/logos/ligen/ice.svg" type="image/svg+xml" length="0" />
+    </item>
+    <item>
+      <title>[ICEHL] Fehérvár - Budapest 4:3 n.V.</title>
+      <link>https://www.ice.hockey/stats/spielstats?gameId=8396</link>
+      <guid isPermaLink="false">icehl-game-8396</guid>
+      <pubDate>Mon, 28 Dec 2026 19:15:00 +0000</pubDate>
+      <description>Drittel: 1:2, 0:0, 2:1, OT 1:0</description>
+      <enclosure url="https://ice.hockey/images/logos/ligen/ice.svg" type="image/svg+xml" length="0" />
+    </item>
+    <item>
       <title>[ICEHL] 99ers - Laibach 4:2</title>
       <link>https://www.ice.hockey/stats/spielstats?gameId=8393</link>
       <guid isPermaLink="false">icehl-game-8393</guid>
@@ -150,14 +174,6 @@
       <enclosure url="https://ice.hockey/images/logos/teams/BWL.svg" type="image/svg+xml" length="0" />
     </item>
     <item>
-      <title>[ICEHL] Caps - Budapest 7:1</title>
-      <link>https://www.ice.hockey/stats/spielstats?gameId=8386</link>
-      <guid isPermaLink="false">icehl-game-8386</guid>
-      <pubDate>Sat, 26 Dec 2026 17:30:00 +0000</pubDate>
-      <description>Drittel: 2:0, 2:1, 3:0</description>
-      <enclosure url="https://ice.hockey/images/logos/ligen/ice.svg" type="image/svg+xml" length="0" />
-    </item>
-    <item>
       <title>Macklin Celebrini: 1G, 1A (2 Pkt) | SJS @ SEA (SJS - SEA 5:2)</title>
       <link>https://www.nhl.com/gamecenter/2026020599</link>
       <guid isPermaLink="false">nhl-player-2026020599-8484801</guid>
@@ -212,22 +228,6 @@
       <pubDate>Tue, 22 Dec 2026 02:00:00 +0000</pubDate>
       <description>&lt;p&gt;&lt;img src="https://assets.nhle.com/mugs/nhl/20262027/VAN/8482079.png" width="96" alt="Marco Rossi"&gt;&lt;/p&gt;&lt;b&gt;Endergebnis (2026-12-21):&lt;/b&gt; UTA - VAN 1:5&lt;br&gt;&lt;b&gt;Marco Rossi:&lt;/b&gt; 1 Tore, 1 Assists, 2 Punkte&lt;br&gt;&lt;b&gt;Details:&lt;/b&gt; +/- +2 | Schüsse: 2 | Eiszeit: 16:58</description>
       <enclosure url="https://assets.nhle.com/mugs/nhl/20262027/VAN/8482079.png" type="image/png" length="0" />
-    </item>
-    <item>
-      <title>[ICEHL] Pioneers - Bozen 4:3 n.P.</title>
-      <link>https://www.ice.hockey/stats/spielstats?gameId=8385</link>
-      <guid isPermaLink="false">icehl-game-8385</guid>
-      <pubDate>Tue, 22 Dec 2026 19:30:00 +0000</pubDate>
-      <description>Drittel: 0:1, 2:2, 1:0</description>
-      <enclosure url="https://ice.hockey/images/logos/ligen/ice.svg" type="image/svg+xml" length="0" />
-    </item>
-    <item>
-      <title>[ICEHL] VSV - Fehérvár 1:3</title>
-      <link>https://www.ice.hockey/stats/spielstats?gameId=8380</link>
-      <guid isPermaLink="false">icehl-game-8380</guid>
-      <pubDate>Tue, 22 Dec 2026 19:15:00 +0000</pubDate>
-      <description>Drittel: 1:1, 0:2, 0:0</description>
-      <enclosure url="https://ice.hockey/images/logos/ligen/ice.svg" type="image/svg+xml" length="0" />
     </item>
     <item>
       <title>Cale Makar: 0G, 3A (3 Pkt) | COL vs SEA (SEA - COL 4:5)</title>
