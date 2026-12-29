@@ -4,15 +4,7 @@
     <title>Sports Custom Tracker (NHL &amp; ICEHL)</title>
     <link>https://www.nhl.com</link>
     <description>Post-Game Ergebnisse, Spieler-Stats, Transfers und Tagesüberblick</description>
-    <lastBuildDate>Tue, 29 Dec 2026 17:40:53 +0000</lastBuildDate>
-    <item>
-      <title>Heutige ICE-HL Spiele</title>
-      <link>https://ice.hockey/saison/gamecenter</link>
-      <guid isPermaLink="false">daily-schedule-icehl-2026-12-29</guid>
-      <pubDate>Tue, 29 Dec 2026 17:40:53 +0000</pubDate>
-      <description>18:30 · Budapest - 99ers</description>
-      <enclosure url="https://ice.hockey/images/logos/ligen/ice.svg" type="image/svg+xml" length="0" />
-    </item>
+    <lastBuildDate>Tue, 29 Dec 2026 05:46:44 +0000</lastBuildDate>
     <item>
       <title>Heutige NHL-Spiele</title>
       <link>https://www.nhl.com/scores</link>
@@ -20,6 +12,14 @@
       <pubDate>Tue, 29 Dec 2026 05:46:44 +0000</pubDate>
       <description>01:00 · CBJ @ MTL&lt;br&gt;01:00 · DAL @ OTT&lt;br&gt;01:00 · NSH @ TBL&lt;br&gt;01:00 · DET @ NYR&lt;br&gt;01:00 · CAR @ PIT&lt;br&gt;02:00 · VGK @ CHI&lt;br&gt;02:00 · SJS @ CGY&lt;br&gt;03:00 · STL @ COL&lt;br&gt;03:00 · NJD @ UTA&lt;br&gt;03:40 · PHI @ SEA&lt;br&gt;04:00 · TOR @ ANA</description>
       <enclosure url="https://assets.nhle.com/logos/nhl/svg/NHL_light.svg" type="image/svg+xml" length="0" />
+    </item>
+    <item>
+      <title>Heutige ICE-HL Spiele</title>
+      <link>https://ice.hockey/saison/gamecenter</link>
+      <guid isPermaLink="false">daily-schedule-icehl-2026-12-29</guid>
+      <pubDate>Tue, 29 Dec 2026 17:40:53 +0000</pubDate>
+      <description>18:30 · Budapest - 99ers</description>
+      <enclosure url="https://ice.hockey/images/logos/ligen/ice.svg" type="image/svg+xml" length="0" />
     </item>
     <item>
       <title>Marco Rossi: 0G, 0A (0 Pkt) | VAN vs LAK (LAK - VAN 3:2)</title>
