@@ -54,6 +54,30 @@
       <enclosure url="https://assets.nhle.com/mugs/nhl/20262027/DET/8483464.png" type="image/png" length="0" />
     </item>
     <item>
+      <title>[ICEHL] MHC - Bozen 2:4</title>
+      <link>https://www.ice.hockey/stats/spielstats?gameId=8405</link>
+      <guid isPermaLink="false">icehl-game-8405</guid>
+      <pubDate>Wed, 30 Dec 2026 19:45:00 +0000</pubDate>
+      <description>Drittel: 0:3, 1:1, 1:0</description>
+      <enclosure url="https://ice.hockey/images/logos/ligen/ice.svg" type="image/svg+xml" length="0" />
+    </item>
+    <item>
+      <title>[ICEHL] Pioneers - Pustertal 5:2</title>
+      <link>https://www.ice.hockey/stats/spielstats?gameId=8404</link>
+      <guid isPermaLink="false">icehl-game-8404</guid>
+      <pubDate>Wed, 30 Dec 2026 19:30:00 +0000</pubDate>
+      <description>Drittel: 1:0, 1:1, 3:1</description>
+      <enclosure url="https://ice.hockey/images/logos/ligen/ice.svg" type="image/svg+xml" length="0" />
+    </item>
+    <item>
+      <title>[ICEHL] Salzburg - Innsbruck 8:0</title>
+      <link>https://www.ice.hockey/stats/spielstats?gameId=8401</link>
+      <guid isPermaLink="false">icehl-game-8401</guid>
+      <pubDate>Wed, 30 Dec 2026 19:15:00 +0000</pubDate>
+      <description>Drittel: 2:0, 2:0, 4:0</description>
+      <enclosure url="https://ice.hockey/images/logos/ligen/ice.svg" type="image/svg+xml" length="0" />
+    </item>
+    <item>
       <title>[ICEHL] Laibach - Fehérvár 2:5</title>
       <link>https://www.ice.hockey/stats/spielstats?gameId=8402</link>
       <guid isPermaLink="false">icehl-game-8402</guid>
@@ -171,30 +195,6 @@
       <guid isPermaLink="false">icehl-game-8394</guid>
       <pubDate>Mon, 28 Dec 2026 19:15:00 +0000</pubDate>
       <description>Drittel: 0:1, 0:5, 0:0</description>
-      <enclosure url="https://ice.hockey/images/logos/ligen/ice.svg" type="image/svg+xml" length="0" />
-    </item>
-    <item>
-      <title>[ICEHL] Innsbruck - Pioneers 5:2</title>
-      <link>https://www.ice.hockey/stats/spielstats?gameId=8395</link>
-      <guid isPermaLink="false">icehl-game-8395</guid>
-      <pubDate>Mon, 28 Dec 2026 19:15:00 +0000</pubDate>
-      <description>Drittel: 1:0, 3:1, 1:1</description>
-      <enclosure url="https://ice.hockey/images/logos/ligen/ice.svg" type="image/svg+xml" length="0" />
-    </item>
-    <item>
-      <title>[ICEHL] Fehérvár - Budapest 4:3 n.V.</title>
-      <link>https://www.ice.hockey/stats/spielstats?gameId=8396</link>
-      <guid isPermaLink="false">icehl-game-8396</guid>
-      <pubDate>Mon, 28 Dec 2026 19:15:00 +0000</pubDate>
-      <description>Drittel: 1:2, 0:0, 2:1, OT 1:0</description>
-      <enclosure url="https://ice.hockey/images/logos/ligen/ice.svg" type="image/svg+xml" length="0" />
-    </item>
-    <item>
-      <title>[ICEHL] 99ers - Laibach 4:2</title>
-      <link>https://www.ice.hockey/stats/spielstats?gameId=8393</link>
-      <guid isPermaLink="false">icehl-game-8393</guid>
-      <pubDate>Mon, 28 Dec 2026 18:30:00 +0000</pubDate>
-      <description>Drittel: 3:1, 0:0, 1:1</description>
       <enclosure url="https://ice.hockey/images/logos/ligen/ice.svg" type="image/svg+xml" length="0" />
     </item>
     <item>
