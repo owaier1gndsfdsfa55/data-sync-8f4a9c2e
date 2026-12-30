@@ -4,23 +4,7 @@
     <title>Sports Custom Tracker (NHL &amp; ICEHL)</title>
     <link>https://www.nhl.com</link>
     <description>Post-Game Ergebnisse, Spieler-Stats, Transfers und Tagesüberblick</description>
-    <lastBuildDate>Wed, 30 Dec 2026 05:49:35 +0000</lastBuildDate>
-    <item>
-      <title>Heutige NHL-Spiele</title>
-      <link>https://www.nhl.com/scores</link>
-      <guid isPermaLink="false">daily-schedule-nhl-2026-12-30</guid>
-      <pubDate>Wed, 30 Dec 2026 05:49:35 +0000</pubDate>
-      <description>22:00 · WSH @ NYI&lt;br&gt;01:00 · BUF @ FLA&lt;br&gt;01:30 · EDM @ BOS&lt;br&gt;03:30 · SEA @ VAN&lt;br&gt;04:00 · TOR @ LAK</description>
-      <enclosure url="https://assets.nhle.com/logos/nhl/svg/NHL_light.svg" type="image/svg+xml" length="0" />
-    </item>
-    <item>
-      <title>Heutige ICE-HL Spiele</title>
-      <link>https://ice.hockey/saison/gamecenter</link>
-      <guid isPermaLink="false">daily-schedule-icehl-2026-12-30</guid>
-      <pubDate>Wed, 30 Dec 2026 05:49:35 +0000</pubDate>
-      <description>18:30 · Budapest - 99ers&lt;br&gt;18:45 · Black Wings - VSV ★&lt;br&gt;19:15 · Salzburg - Innsbruck&lt;br&gt;19:15 · Laibach - Fehérvár&lt;br&gt;19:15 · Caps - KAC&lt;br&gt;19:30 · Pioneers - Pustertal&lt;br&gt;19:45 · MHC - Bozen</description>
-      <enclosure url="https://ice.hockey/images/logos/ligen/ice.svg" type="image/svg+xml" length="0" />
-    </item>
+    <lastBuildDate>Wed, 30 Dec 2026 02:00:00 +0000</lastBuildDate>
     <item>
       <title>Cale Makar: 1G, 0A (1 Pkt) | COL vs STL (STL - COL 3:5)</title>
       <link>https://www.nhl.com/gamecenter/2026020633</link>
