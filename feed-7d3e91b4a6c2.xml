@@ -4,7 +4,31 @@
     <title>Sports Custom Tracker (NHL &amp; ICEHL)</title>
     <link>https://www.nhl.com</link>
     <description>Post-Game Ergebnisse, Spieler-Stats, Transfers und Tagesüberblick</description>
-    <lastBuildDate>Wed, 30 Dec 2026 01:00:00 +0000</lastBuildDate>
+    <lastBuildDate>Wed, 30 Dec 2026 05:49:35 +0000</lastBuildDate>
+    <item>
+      <title>Heutige NHL-Spiele</title>
+      <link>https://www.nhl.com/scores</link>
+      <guid isPermaLink="false">daily-schedule-nhl-2026-12-30</guid>
+      <pubDate>Wed, 30 Dec 2026 05:49:35 +0000</pubDate>
+      <description>22:00 · WSH @ NYI&lt;br&gt;01:00 · BUF @ FLA&lt;br&gt;01:30 · EDM @ BOS&lt;br&gt;03:30 · SEA @ VAN&lt;br&gt;04:00 · TOR @ LAK</description>
+      <enclosure url="https://assets.nhle.com/logos/nhl/svg/NHL_light.svg" type="image/svg+xml" length="0" />
+    </item>
+    <item>
+      <title>Heutige ICE-HL Spiele</title>
+      <link>https://ice.hockey/saison/gamecenter</link>
+      <guid isPermaLink="false">daily-schedule-icehl-2026-12-30</guid>
+      <pubDate>Wed, 30 Dec 2026 05:49:35 +0000</pubDate>
+      <description>18:30 · Budapest - 99ers&lt;br&gt;18:45 · Black Wings - VSV ★&lt;br&gt;19:15 · Salzburg - Innsbruck&lt;br&gt;19:15 · Laibach - Fehérvár&lt;br&gt;19:15 · Caps - KAC&lt;br&gt;19:30 · Pioneers - Pustertal&lt;br&gt;19:45 · MHC - Bozen</description>
+      <enclosure url="https://ice.hockey/images/logos/ligen/ice.svg" type="image/svg+xml" length="0" />
+    </item>
+    <item>
+      <title>Cale Makar: 1G, 0A (1 Pkt) | COL vs STL (STL - COL 3:5)</title>
+      <link>https://www.nhl.com/gamecenter/2026020633</link>
+      <guid isPermaLink="false">nhl-player-2026020633-8480069</guid>
+      <pubDate>Wed, 30 Dec 2026 02:00:00 +0000</pubDate>
+      <description>&lt;p&gt;&lt;img src="https://assets.nhle.com/mugs/nhl/20262027/COL/8480069.png" width="96" alt="Cale Makar"&gt;&lt;/p&gt;&lt;b&gt;Endergebnis (2026-12-29):&lt;/b&gt; STL - COL 3:5&lt;br&gt;&lt;b&gt;Cale Makar:&lt;/b&gt; 1 Tore, 0 Assists, 1 Punkte&lt;br&gt;&lt;b&gt;Details:&lt;/b&gt; +/- 0 | Schüsse: 1 | Eiszeit: 23:42</description>
+      <enclosure url="https://assets.nhle.com/mugs/nhl/20262027/COL/8480069.png" type="image/png" length="0" />
+    </item>
     <item>
       <title>[NHL ★] VGK - CHI 5:2</title>
       <link>https://www.nhl.com/gamecenter/2026020631</link>
@@ -12,6 +36,14 @@
       <pubDate>Wed, 30 Dec 2026 01:00:00 +0000</pubDate>
       <description>&lt;p&gt;&lt;img src="https://assets.nhle.com/logos/nhl/svg/VGK_light.svg" height="48" alt="VGK"&gt; &lt;img src="https://assets.nhle.com/logos/nhl/svg/CHI_light.svg" height="48" alt="CHI"&gt;&lt;/p&gt;&lt;b&gt;NHL Endergebnis (2026-12-29):&lt;/b&gt; VGK - CHI 5:2&lt;br&gt;Spiel-ID: 2026020631</description>
       <enclosure url="https://assets.nhle.com/logos/nhl/svg/VGK_light.svg" type="image/svg+xml" length="0" />
+    </item>
+    <item>
+      <title>Macklin Celebrini: 0G, 1A (1 Pkt) | SJS @ CGY (SJS - CGY 1:5)</title>
+      <link>https://www.nhl.com/gamecenter/2026020632</link>
+      <guid isPermaLink="false">nhl-player-2026020632-8484801</guid>
+      <pubDate>Wed, 30 Dec 2026 01:00:00 +0000</pubDate>
+      <description>&lt;p&gt;&lt;img src="https://assets.nhle.com/mugs/nhl/20262027/SJS/8484801.png" width="96" alt="Macklin Celebrini"&gt;&lt;/p&gt;&lt;b&gt;Endergebnis (2026-12-29):&lt;/b&gt; SJS - CGY 1:5&lt;br&gt;&lt;b&gt;Macklin Celebrini:&lt;/b&gt; 0 Tore, 1 Assists, 1 Punkte&lt;br&gt;&lt;b&gt;Details:&lt;/b&gt; +/- 0 | Schüsse: 2 | Eiszeit: 19:09</description>
+      <enclosure url="https://assets.nhle.com/mugs/nhl/20262027/SJS/8484801.png" type="image/png" length="0" />
     </item>
     <item>
       <title>Marco Kasper: 0G, 0A (0 Pkt) | DET @ NYR (DET - NYR 4:5)</title>
@@ -222,14 +254,6 @@
       <enclosure url="https://ice.hockey/images/logos/ligen/ice.svg" type="image/svg+xml" length="0" />
     </item>
     <item>
-      <title>Macklin Celebrini: 1G, 1A (2 Pkt) | SJS @ SEA (SJS - SEA 5:2)</title>
-      <link>https://www.nhl.com/gamecenter/2026020599</link>
-      <guid isPermaLink="false">nhl-player-2026020599-8484801</guid>
-      <pubDate>Wed, 23 Dec 2026 02:40:00 +0000</pubDate>
-      <description>&lt;p&gt;&lt;img src="https://assets.nhle.com/mugs/nhl/20262027/SJS/8484801.png" width="96" alt="Macklin Celebrini"&gt;&lt;/p&gt;&lt;b&gt;Endergebnis (2026-12-22):&lt;/b&gt; SJS - SEA 5:2&lt;br&gt;&lt;b&gt;Macklin Celebrini:&lt;/b&gt; 1 Tore, 1 Assists, 2 Punkte&lt;br&gt;&lt;b&gt;Details:&lt;/b&gt; +/- 0 | Schüsse: 2 | Eiszeit: 22:40</description>
-      <enclosure url="https://assets.nhle.com/mugs/nhl/20262027/SJS/8484801.png" type="image/png" length="0" />
-    </item>
-    <item>
       <title>Rasmus Dahlin: 0G, 2A (2 Pkt) | BUF @ PIT (BUF - PIT 4:3)</title>
       <link>https://www.nhl.com/gamecenter/2026020593</link>
       <guid isPermaLink="false">nhl-player-2026020593-8480839</guid>
@@ -268,14 +292,6 @@
       <pubDate>Mon, 21 Dec 2026 00:00:00 +0000</pubDate>
       <description>&lt;p&gt;&lt;img src="https://assets.nhle.com/mugs/nhl/20262027/EDM/8478402.png" width="96" alt="Connor McDavid"&gt;&lt;/p&gt;&lt;b&gt;Endergebnis (2026-12-20):&lt;/b&gt; ANA - EDM 2:3&lt;br&gt;&lt;b&gt;Connor McDavid:&lt;/b&gt; 1 Tore, 1 Assists, 2 Punkte&lt;br&gt;&lt;b&gt;Details:&lt;/b&gt; +/- +2 | Schüsse: 4 | Eiszeit: 25:17</description>
       <enclosure url="https://assets.nhle.com/mugs/nhl/20262027/EDM/8478402.png" type="image/png" length="0" />
-    </item>
-    <item>
-      <title>Cale Makar: 1G, 0A (1 Pkt) | COL vs CAR (CAR - COL 4:3)</title>
-      <link>https://www.nhl.com/gamecenter/2026020565</link>
-      <guid isPermaLink="false">nhl-player-2026020565-8480069</guid>
-      <pubDate>Sat, 19 Dec 2026 02:00:00 +0000</pubDate>
-      <description>&lt;p&gt;&lt;img src="https://assets.nhle.com/mugs/nhl/20262027/COL/8480069.png" width="96" alt="Cale Makar"&gt;&lt;/p&gt;&lt;b&gt;Endergebnis (2026-12-18):&lt;/b&gt; CAR - COL 4:3&lt;br&gt;&lt;b&gt;Cale Makar:&lt;/b&gt; 1 Tore, 0 Assists, 1 Punkte&lt;br&gt;&lt;b&gt;Details:&lt;/b&gt; +/- -1 | Schüsse: 5 | Eiszeit: 27:26</description>
-      <enclosure url="https://assets.nhle.com/mugs/nhl/20262027/COL/8480069.png" type="image/png" length="0" />
     </item>
   </channel>
 </rss>
