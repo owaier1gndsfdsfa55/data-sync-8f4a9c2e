@@ -54,6 +54,30 @@
       <enclosure url="https://assets.nhle.com/mugs/nhl/20262027/DET/8483464.png" type="image/png" length="0" />
     </item>
     <item>
+      <title>[ICEHL] Laibach - Fehérvár 2:5</title>
+      <link>https://www.ice.hockey/stats/spielstats?gameId=8402</link>
+      <guid isPermaLink="false">icehl-game-8402</guid>
+      <pubDate>Wed, 30 Dec 2026 19:15:00 +0000</pubDate>
+      <description>Drittel: 0:2, 0:2, 2:1</description>
+      <enclosure url="https://ice.hockey/images/logos/ligen/ice.svg" type="image/svg+xml" length="0" />
+    </item>
+    <item>
+      <title>[ICEHL] Caps - KAC 2:3 n.V.</title>
+      <link>https://www.ice.hockey/stats/spielstats?gameId=8403</link>
+      <guid isPermaLink="false">icehl-game-8403</guid>
+      <pubDate>Wed, 30 Dec 2026 19:15:00 +0000</pubDate>
+      <description>Drittel: 1:1, 1:1, 0:0, OT 0:1</description>
+      <enclosure url="https://ice.hockey/images/logos/ligen/ice.svg" type="image/svg+xml" length="0" />
+    </item>
+    <item>
+      <title>[ICEHL ★] Black Wings - VSV 2:3 n.V.</title>
+      <link>https://www.ice.hockey/stats/spielstats?gameId=8400</link>
+      <guid isPermaLink="false">icehl-game-8400</guid>
+      <pubDate>Wed, 30 Dec 2026 18:45:00 +0000</pubDate>
+      <description>Drittel: 1:1, 0:1, 1:0, OT 0:1</description>
+      <enclosure url="https://ice.hockey/images/logos/teams/BWL.svg" type="image/svg+xml" length="0" />
+    </item>
+    <item>
       <title>[ICEHL] Budapest - 99ers 1:2</title>
       <link>https://www.ice.hockey/stats/spielstats?gameId=8399</link>
       <guid isPermaLink="false">icehl-game-8399</guid>
@@ -228,30 +252,6 @@
       <pubDate>Sun, 27 Dec 2026 00:00:00 +0000</pubDate>
       <description>&lt;p&gt;&lt;img src="https://assets.nhle.com/mugs/nhl/20262027/DET/8483464.png" width="96" alt="Marco Kasper"&gt;&lt;/p&gt;&lt;b&gt;Endergebnis (2026-12-26):&lt;/b&gt; DET - NSH 1:3&lt;br&gt;&lt;b&gt;Marco Kasper:&lt;/b&gt; 0 Tore, 0 Assists, 0 Punkte&lt;br&gt;&lt;b&gt;Details:&lt;/b&gt; +/- 0 | Schüsse: 1 | Eiszeit: 15:00</description>
       <enclosure url="https://assets.nhle.com/mugs/nhl/20262027/DET/8483464.png" type="image/png" length="0" />
-    </item>
-    <item>
-      <title>[ICEHL] 99ers - KAC 2:6</title>
-      <link>https://www.ice.hockey/stats/spielstats?gameId=8392</link>
-      <guid isPermaLink="false">icehl-game-8392</guid>
-      <pubDate>Sun, 27 Dec 2026 15:30:00 +0000</pubDate>
-      <description>Drittel: 0:3, 1:2, 1:1</description>
-      <enclosure url="https://ice.hockey/images/logos/ligen/ice.svg" type="image/svg+xml" length="0" />
-    </item>
-    <item>
-      <title>[ICEHL] Bozen - Innsbruck 2:1</title>
-      <link>https://www.ice.hockey/stats/spielstats?gameId=8391</link>
-      <guid isPermaLink="false">icehl-game-8391</guid>
-      <pubDate>Sat, 26 Dec 2026 19:45:00 +0000</pubDate>
-      <description>Drittel: 0:0, 1:1, 1:0</description>
-      <enclosure url="https://ice.hockey/images/logos/ligen/ice.svg" type="image/svg+xml" length="0" />
-    </item>
-    <item>
-      <title>[ICEHL] Pustertal - VSV 5:3</title>
-      <link>https://www.ice.hockey/stats/spielstats?gameId=8387</link>
-      <guid isPermaLink="false">icehl-game-8387</guid>
-      <pubDate>Sat, 26 Dec 2026 18:00:00 +0000</pubDate>
-      <description>Drittel: 2:0, 0:3, 3:0</description>
-      <enclosure url="https://ice.hockey/images/logos/ligen/ice.svg" type="image/svg+xml" length="0" />
     </item>
     <item>
       <title>Rasmus Dahlin: 0G, 2A (2 Pkt) | BUF @ PIT (BUF - PIT 4:3)</title>
