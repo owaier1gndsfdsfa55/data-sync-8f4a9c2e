@@ -54,6 +54,14 @@
       <enclosure url="https://assets.nhle.com/mugs/nhl/20262027/DET/8483464.png" type="image/png" length="0" />
     </item>
     <item>
+      <title>[ICEHL] Budapest - 99ers 1:2</title>
+      <link>https://www.ice.hockey/stats/spielstats?gameId=8399</link>
+      <guid isPermaLink="false">icehl-game-8399</guid>
+      <pubDate>Wed, 30 Dec 2026 18:30:00 +0000</pubDate>
+      <description>Drittel: 1:0, 0:0, 0:2</description>
+      <enclosure url="https://ice.hockey/images/logos/ligen/ice.svg" type="image/svg+xml" length="0" />
+    </item>
+    <item>
       <title>Marco Rossi: 0G, 0A (0 Pkt) | VAN vs LAK (LAK - VAN 3:2)</title>
       <link>https://www.nhl.com/gamecenter/2026020625</link>
       <guid isPermaLink="false">nhl-player-2026020625-8482079</guid>
@@ -243,14 +251,6 @@
       <guid isPermaLink="false">icehl-game-8387</guid>
       <pubDate>Sat, 26 Dec 2026 18:00:00 +0000</pubDate>
       <description>Drittel: 2:0, 0:3, 3:0</description>
-      <enclosure url="https://ice.hockey/images/logos/ligen/ice.svg" type="image/svg+xml" length="0" />
-    </item>
-    <item>
-      <title>[ICEHL] Laibach - Salzburg 5:4 n.P.</title>
-      <link>https://www.ice.hockey/stats/spielstats?gameId=8388</link>
-      <guid isPermaLink="false">icehl-game-8388</guid>
-      <pubDate>Sat, 26 Dec 2026 18:00:00 +0000</pubDate>
-      <description>Drittel: 1:0, 1:2, 2:2</description>
       <enclosure url="https://ice.hockey/images/logos/ligen/ice.svg" type="image/svg+xml" length="0" />
     </item>
     <item>
