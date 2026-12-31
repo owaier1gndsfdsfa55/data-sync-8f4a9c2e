@@ -4,15 +4,7 @@
     <title>Sports Custom Tracker (NHL &amp; ICEHL)</title>
     <link>https://www.nhl.com</link>
     <description>Post-Game Ergebnisse, Spieler-Stats, Transfers und Tagesüberblick</description>
-    <lastBuildDate>Thu, 31 Dec 2026 16:43:53 +0000</lastBuildDate>
-    <item>
-      <title>Heutige ICE-HL Spiele</title>
-      <link>https://ice.hockey/saison/gamecenter</link>
-      <guid isPermaLink="false">daily-schedule-icehl-2026-12-31</guid>
-      <pubDate>Thu, 31 Dec 2026 16:43:53 +0000</pubDate>
-      <description>17:30 · Innsbruck - Black Wings ★&lt;br&gt;17:30 · 99ers - Salzburg&lt;br&gt;17:30 · Caps - Fehérvár</description>
-      <enclosure url="https://ice.hockey/images/logos/ligen/ice.svg" type="image/svg+xml" length="0" />
-    </item>
+    <lastBuildDate>Thu, 31 Dec 2026 05:49:53 +0000</lastBuildDate>
     <item>
       <title>Heutige NHL-Spiele</title>
       <link>https://www.nhl.com/scores</link>
@@ -20,6 +12,14 @@
       <pubDate>Thu, 31 Dec 2026 05:49:53 +0000</pubDate>
       <description>20:00 · PIT @ OTT&lt;br&gt;20:00 · CAR @ DET&lt;br&gt;20:00 · MTL @ TBL&lt;br&gt;20:00 · WSH @ CBJ&lt;br&gt;21:00 · STL @ VGK&lt;br&gt;00:00 · COL @ UTA&lt;br&gt;02:00 · WPG @ CGY&lt;br&gt;03:00 · NYR @ DAL</description>
       <enclosure url="https://assets.nhle.com/logos/nhl/svg/NHL_light.svg" type="image/svg+xml" length="0" />
+    </item>
+    <item>
+      <title>Heutige ICE-HL Spiele</title>
+      <link>https://ice.hockey/saison/gamecenter</link>
+      <guid isPermaLink="false">daily-schedule-icehl-2026-12-31</guid>
+      <pubDate>Thu, 31 Dec 2026 16:43:53 +0000</pubDate>
+      <description>17:30 · Innsbruck - Black Wings ★&lt;br&gt;17:30 · 99ers - Salzburg&lt;br&gt;17:30 · Caps - Fehérvár</description>
+      <enclosure url="https://ice.hockey/images/logos/ligen/ice.svg" type="image/svg+xml" length="0" />
     </item>
     <item>
       <title>Marco Rossi: 0G, 1A (1 Pkt) | VAN vs SEA (SEA - VAN 1:3)</title>
