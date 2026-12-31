@@ -4,7 +4,23 @@
     <title>Sports Custom Tracker (NHL &amp; ICEHL)</title>
     <link>https://www.nhl.com</link>
     <description>Post-Game Ergebnisse, Spieler-Stats, Transfers und Tagesüberblick</description>
-    <lastBuildDate>Thu, 31 Dec 2026 00:30:00 +0000</lastBuildDate>
+    <lastBuildDate>Thu, 31 Dec 2026 05:49:53 +0000</lastBuildDate>
+    <item>
+      <title>Heutige NHL-Spiele</title>
+      <link>https://www.nhl.com/scores</link>
+      <guid isPermaLink="false">daily-schedule-nhl-2026-12-31</guid>
+      <pubDate>Thu, 31 Dec 2026 05:49:53 +0000</pubDate>
+      <description>20:00 · PIT @ OTT&lt;br&gt;20:00 · CAR @ DET&lt;br&gt;20:00 · MTL @ TBL&lt;br&gt;20:00 · WSH @ CBJ&lt;br&gt;21:00 · STL @ VGK&lt;br&gt;00:00 · COL @ UTA&lt;br&gt;02:00 · WPG @ CGY&lt;br&gt;03:00 · NYR @ DAL</description>
+      <enclosure url="https://assets.nhle.com/logos/nhl/svg/NHL_light.svg" type="image/svg+xml" length="0" />
+    </item>
+    <item>
+      <title>Marco Rossi: 0G, 1A (1 Pkt) | VAN vs SEA (SEA - VAN 1:3)</title>
+      <link>https://www.nhl.com/gamecenter/2026020640</link>
+      <guid isPermaLink="false">nhl-player-2026020640-8482079</guid>
+      <pubDate>Thu, 31 Dec 2026 02:30:00 +0000</pubDate>
+      <description>&lt;p&gt;&lt;img src="https://assets.nhle.com/mugs/nhl/20262027/VAN/8482079.png" width="96" alt="Marco Rossi"&gt;&lt;/p&gt;&lt;b&gt;Endergebnis (2026-12-30):&lt;/b&gt; SEA - VAN 1:3&lt;br&gt;&lt;b&gt;Marco Rossi:&lt;/b&gt; 0 Tore, 1 Assists, 1 Punkte&lt;br&gt;&lt;b&gt;Details:&lt;/b&gt; +/- +1 | Schüsse: 2 | Eiszeit: 19:28</description>
+      <enclosure url="https://assets.nhle.com/mugs/nhl/20262027/VAN/8482079.png" type="image/png" length="0" />
+    </item>
     <item>
       <title>Connor McDavid: 0G, 2A (2 Pkt) | EDM @ BOS (EDM - BOS 4:1)</title>
       <link>https://www.nhl.com/gamecenter/2026020639</link>
@@ -260,14 +276,6 @@
       <pubDate>Wed, 23 Dec 2026 00:00:00 +0000</pubDate>
       <description>&lt;p&gt;&lt;img src="https://assets.nhle.com/mugs/nhl/20262027/MTL/8484220.png" width="96" alt="David Reinbacher"&gt;&lt;/p&gt;&lt;b&gt;Endergebnis (2026-12-22):&lt;/b&gt; MTL - CBJ 3:4&lt;br&gt;&lt;b&gt;David Reinbacher:&lt;/b&gt; 0 Tore, 1 Assists, 1 Punkte&lt;br&gt;&lt;b&gt;Details:&lt;/b&gt; +/- +1 | Schüsse: 2 | Eiszeit: 17:55</description>
       <enclosure url="https://assets.nhle.com/mugs/nhl/20262027/MTL/8484220.png" type="image/png" length="0" />
-    </item>
-    <item>
-      <title>Marco Rossi: 1G, 1A (2 Pkt) | VAN vs UTA (UTA - VAN 1:5)</title>
-      <link>https://www.nhl.com/gamecenter/2026020588</link>
-      <guid isPermaLink="false">nhl-player-2026020588-8482079</guid>
-      <pubDate>Tue, 22 Dec 2026 02:00:00 +0000</pubDate>
-      <description>&lt;p&gt;&lt;img src="https://assets.nhle.com/mugs/nhl/20262027/VAN/8482079.png" width="96" alt="Marco Rossi"&gt;&lt;/p&gt;&lt;b&gt;Endergebnis (2026-12-21):&lt;/b&gt; UTA - VAN 1:5&lt;br&gt;&lt;b&gt;Marco Rossi:&lt;/b&gt; 1 Tore, 1 Assists, 2 Punkte&lt;br&gt;&lt;b&gt;Details:&lt;/b&gt; +/- +2 | Schüsse: 2 | Eiszeit: 16:58</description>
-      <enclosure url="https://assets.nhle.com/mugs/nhl/20262027/VAN/8482079.png" type="image/png" length="0" />
     </item>
     <item>
       <title>Cale Makar: 0G, 3A (3 Pkt) | COL vs SEA (SEA - COL 4:5)</title>
