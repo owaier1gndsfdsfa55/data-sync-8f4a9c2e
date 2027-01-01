@@ -4,23 +4,7 @@
     <title>Sports Custom Tracker (NHL &amp; ICEHL)</title>
     <link>https://www.nhl.com</link>
     <description>Post-Game Ergebnisse, Spieler-Stats, Transfers und Tagesüberblick</description>
-    <lastBuildDate>Fri, 01 Jan 2027 04:55:16 +0000</lastBuildDate>
-    <item>
-      <title>Heutige NHL-Spiele</title>
-      <link>https://www.nhl.com/scores</link>
-      <guid isPermaLink="false">daily-schedule-nhl-2027-01-01</guid>
-      <pubDate>Fri, 01 Jan 2027 04:55:16 +0000</pubDate>
-      <description>20:00 · FLA @ NSH&lt;br&gt;21:00 · BOS @ CHI&lt;br&gt;22:00 · NJD @ ANA&lt;br&gt;22:00 · PHI @ SJS&lt;br&gt;00:00 · MIN @ PIT</description>
-      <enclosure url="https://assets.nhle.com/logos/nhl/svg/NHL_light.svg" type="image/svg+xml" length="0" />
-    </item>
-    <item>
-      <title>Heutige ICE-HL Spiele</title>
-      <link>https://ice.hockey/saison/gamecenter</link>
-      <guid isPermaLink="false">daily-schedule-icehl-2027-01-01</guid>
-      <pubDate>Fri, 01 Jan 2027 04:55:16 +0000</pubDate>
-      <description>17:30 · Innsbruck - Black Wings ★&lt;br&gt;17:30 · 99ers - Salzburg&lt;br&gt;17:30 · Caps - Fehérvár&lt;br&gt;18:00 · VSV - Budapest&lt;br&gt;18:00 · Pustertal - Bozen&lt;br&gt;19:15 · KAC - Laibach</description>
-      <enclosure url="https://ice.hockey/images/logos/ligen/ice.svg" type="image/svg+xml" length="0" />
-    </item>
+    <lastBuildDate>Fri, 01 Jan 2027 19:15:00 +0000</lastBuildDate>
     <item>
       <title>[ICEHL] KAC - Laibach 3:0</title>
       <link>https://www.ice.hockey/stats/spielstats?gameId=8411</link>
