@@ -22,6 +22,14 @@
       <enclosure url="https://ice.hockey/images/logos/ligen/ice.svg" type="image/svg+xml" length="0" />
     </item>
     <item>
+      <title>[ICEHL] KAC - Laibach 3:0</title>
+      <link>https://www.ice.hockey/stats/spielstats?gameId=8411</link>
+      <guid isPermaLink="false">icehl-game-8411</guid>
+      <pubDate>Fri, 01 Jan 2027 19:15:00 +0000</pubDate>
+      <description>Drittel: 1:0, 0:0, 2:0</description>
+      <enclosure url="https://ice.hockey/images/logos/ligen/ice.svg" type="image/svg+xml" length="0" />
+    </item>
+    <item>
       <title>[ICEHL] VSV - Budapest 1:4</title>
       <link>https://www.ice.hockey/stats/spielstats?gameId=8409</link>
       <guid isPermaLink="false">icehl-game-8409</guid>
@@ -179,14 +187,6 @@
       <guid isPermaLink="false">icehl-game-8402</guid>
       <pubDate>Wed, 30 Dec 2026 19:15:00 +0000</pubDate>
       <description>Drittel: 0:2, 0:2, 2:1</description>
-      <enclosure url="https://ice.hockey/images/logos/ligen/ice.svg" type="image/svg+xml" length="0" />
-    </item>
-    <item>
-      <title>[ICEHL] Caps - KAC 2:3 n.V.</title>
-      <link>https://www.ice.hockey/stats/spielstats?gameId=8403</link>
-      <guid isPermaLink="false">icehl-game-8403</guid>
-      <pubDate>Wed, 30 Dec 2026 19:15:00 +0000</pubDate>
-      <description>Drittel: 1:1, 1:1, 0:0, OT 0:1</description>
       <enclosure url="https://ice.hockey/images/logos/ligen/ice.svg" type="image/svg+xml" length="0" />
     </item>
     <item>
