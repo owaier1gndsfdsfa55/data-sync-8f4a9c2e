@@ -4,7 +4,23 @@
     <title>Sports Custom Tracker (NHL &amp; ICEHL)</title>
     <link>https://www.nhl.com</link>
     <description>Post-Game Ergebnisse, Spieler-Stats, Transfers und Tagesüberblick</description>
-    <lastBuildDate>Fri, 01 Jan 2027 21:00:00 +0000</lastBuildDate>
+    <lastBuildDate>Sat, 02 Jan 2027 05:38:14 +0000</lastBuildDate>
+    <item>
+      <title>Heutige NHL-Spiele</title>
+      <link>https://www.nhl.com/scores</link>
+      <guid isPermaLink="false">daily-schedule-nhl-2027-01-02</guid>
+      <pubDate>Sat, 02 Jan 2027 05:38:14 +0000</pubDate>
+      <description>19:00 · MTL @ FLA&lt;br&gt;21:30 · EDM @ DET&lt;br&gt;01:00 · BUF @ TBL&lt;br&gt;01:00 · OTT @ WSH&lt;br&gt;01:00 · NSH @ CAR&lt;br&gt;01:00 · BOS @ CBJ&lt;br&gt;01:00 · STL @ MIN&lt;br&gt;01:00 · CGY @ WPG&lt;br&gt;01:00 · TOR @ SJS&lt;br&gt;02:00 · CHI @ DAL&lt;br&gt;03:00 · NJD @ LAK&lt;br&gt;04:00 · VAN @ UTA&lt;br&gt;04:00 · COL @ VGK&lt;br&gt;04:00 · NYI @ SEA</description>
+      <enclosure url="https://assets.nhle.com/logos/nhl/svg/NHL_light.svg" type="image/svg+xml" length="0" />
+    </item>
+    <item>
+      <title>Heutige ICE-HL Spiele</title>
+      <link>https://ice.hockey/saison/gamecenter</link>
+      <guid isPermaLink="false">daily-schedule-icehl-2027-01-02</guid>
+      <pubDate>Sat, 02 Jan 2027 05:38:14 +0000</pubDate>
+      <description>17:00 · MHC - Pioneers</description>
+      <enclosure url="https://ice.hockey/images/logos/ligen/ice.svg" type="image/svg+xml" length="0" />
+    </item>
     <item>
       <title>Macklin Celebrini: 0G, 0A (0 Pkt) | SJS vs PHI (PHI - SJS 2:1)</title>
       <link>https://www.nhl.com/gamecenter/2026020653</link>
